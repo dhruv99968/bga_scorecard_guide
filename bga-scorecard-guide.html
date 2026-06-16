@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BGA Scorecard Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght=300;400;500;600;700;800&family=Space+Grotesk:wght=400;500;600;700&family=JetBrains+Mono:wght=400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --brand:#15803d;--brand-dark:#166534;--brand-light:#22c55e;
+      --accent:#e8a020;--accent-light:#fef3e2;
+      --green:#16a34a;--green-soft:#dcfce7;
+      --red:#dc2626;--red-soft:#fee2e2;
+      --blue:#2563eb;--blue-soft:#eff6ff;
+      --yellow:#ffd966;--yellow-soft:#fffde7;
+      --ink:#0f172a;--ink-muted:#475569;--ink-faint:#94a3b8;
+      --bg:#f0f4f1;--surface:#ffffff;
+      --border:#e2e8e4;--border-soft:#f1f5f2;
+      --radius:10px;--radius-sm:6px;--radius-lg:14px;
+      --shadow-sm:0 1px 3px rgba(0,0,0,.08);
+      --shadow:0 4px 12px rgba(0,0,0,.1);
+      --shadow-lg:0 12px 32px rgba(0,0,0,.14);
+      --font:'Plus Jakarta Sans',sans-serif;
+      --font-alt:'Space Grotesk',sans-serif;
+      --font-mono:'JetBrains Mono',monospace;
+      --sidebar-w:262px;--navbar-h:56px;
+    }
+    html{scroll-behavior:smooth;font-size:14px}
+    body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.6}
+    a{color:var(--brand);text-decoration:none}
+    h1,h2,h3,h4,h5,h6{font-family:var(--font-alt);line-height:1.3}
+
+    /* ── NAVBAR ── */
+    .navbar{position:fixed;top:0;left:0;right:0;height:var(--navbar-h);background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 18px;z-index:400;gap:12px;box-shadow:var(--shadow-sm)}
+    .brand{display:flex;align-items:center;gap:9px;font-family:var(--font-alt);font-weight:700;font-size:1rem;color:var(--brand)}
+    .brand-icon{width:30px;height:30px;background:var(--brand);border-radius:7px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px}
+    .nav-badge{background:var(--green-soft);color:var(--green);font-size:.65rem;font-weight:700;padding:2px 8px;border-radius:99px}
+    .mob-toggle{display:none;background:none;border:1px solid var(--border);border-radius:var(--radius-sm);padding:5px 9px;cursor:pointer;font-size:18px;color:var(--ink-muted);margin-left:auto}
+
+    /* ── LAYOUT ── */
+    #app{display:flex;padding-top:var(--navbar-h);min-height:100vh}
+
+    /* ── SIDEBAR ── */
+    .sidebar{width:var(--sidebar-w);position:fixed;top:var(--navbar-h);left:0;bottom:0;overflow-y:auto;background:#fff;border-right:1px solid var(--border);z-index:200;display:flex;flex-direction:column;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+    .sidebar::-webkit-scrollbar{width:3px}
+    .sidebar::-webkit-scrollbar-thumb{background:var(--border)}
+    .sidebar-head{padding:12px 14px 8px;border-bottom:1px solid var(--border-soft)}
+    .sidebar-head h6{font-size:.68rem;font-weight:700;color:var(--ink-muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:7px}
+    .sidebar-search{position:relative}
+    .sidebar-search input{width:100%;padding:6px 10px 6px 27px;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:.78rem;font-family:var(--font);outline:none;background:var(--bg)}
+    .sidebar-search input:focus{border-color:var(--brand);background:#fff}
+    .s-icon{position:absolute;left:8px;top:50%;transform:translateY(-50%);color:var(--ink-faint);font-size:11px}
+    .snav{padding:6px 0 24px}
+    .snav-label{display:block;padding:8px 14px 3px;font-size:.66rem;font-weight:700;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.1em}
+    .snav-link{display:flex;align-items:center;gap:7px;padding:6px 14px;font-size:.81rem;font-weight:500;color:var(--ink-muted);border-left:3px solid transparent;transition:all .15s;text-decoration:none;cursor:pointer}
+    .snav-link:hover,.snav-link.active{background:var(--green-soft);color:var(--brand);border-left-color:var(--brand);font-weight:600}
+    .snav-link i{font-size:13px;width:15px;text-align:center;flex-shrink:0}
+
+    /* game-type sub-items */
+    .snav-sub{padding-left:34px;font-size:.77rem}
+    .snav-sub .snav-link{padding:5px 14px 5px 8px;font-size:.77rem}
+
+    /* ── MAIN ── */
+    .main{margin-left:var(--sidebar-w);flex:1;min-width:0}
+    .content{padding:26px 34px;max-width:980px}
+
+    /* ── HERO ── */
+    .hero{background:linear-gradient(135deg,var(--brand-dark) 0%,var(--brand) 60%,#34d399 100%);padding:44px 38px;position:relative;overflow:hidden}
+    .hero::before{content:'';position:absolute;width:380px;height:380px;border-radius:50%;background:rgba(255,255,255,.04);top:-140px;right:-70px}
+    .hero-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.14);color:rgba(255,255,255,.9);font-size:.7rem;font-weight:600;padding:4px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.2);margin-bottom:12px}
+    .hero h1{font-size:1.9rem;color:#fff;font-weight:800;margin-bottom:8px}
+    .hero h1 em{color:#bbf7d0;font-style:normal}
+    .hero p{color:rgba(255,255,255,.75);font-size:.9rem;max-width:510px;line-height:1.7;margin-bottom:18px}
+    .hero-pills{display:flex;gap:8px;flex-wrap:wrap}
+    .hero-pill{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);padding:4px 12px;border-radius:99px;font-size:.74rem;font-weight:600;display:flex;align-items:center;gap:5px}
+
+    /* ── SECTION ── */
+    .doc-section{margin-bottom:42px;scroll-margin-top:70px}
+    .section-header{display:flex;align-items:flex-start;gap:13px;margin-bottom:16px;padding-bottom:13px;border-bottom:1px solid var(--border)}
+    .section-icon{width:38px;height:38px;background:var(--green-soft);color:var(--brand);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+    .section-header h2{font-size:1.3rem;font-weight:700;color:var(--ink);margin-bottom:3px}
+    .section-subtitle{font-size:.82rem;color:var(--ink-muted);line-height:1.5}
+
+    /* ── CARD ── */
+    .card{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;box-shadow:var(--shadow-sm)}
+    .card+.card{margin-top:13px}
+    .card-title{font-size:.92rem;font-weight:700;color:var(--ink);margin-bottom:9px;display:flex;align-items:center;gap:7px}
+    .card-title i{color:var(--brand)}
+
+    /* ── INFO BOX ── */
+    .info-box{display:flex;align-items:flex-start;gap:11px;border-radius:var(--radius);padding:11px 13px;margin:11px 0;border:1px solid transparent;font-size:.81rem}
+    .ib-green{background:var(--green-soft);border-color:#bbf7d0}
+    .ib-yellow{background:var(--accent-light);border-color:#fde68a}
+    .ib-blue{background:var(--blue-soft);border-color:#bfdbfe}
+    .ib-red{background:var(--red-soft);border-color:#fecaca}
+    .info-box i{font-size:15px;flex-shrink:0;margin-top:1px}
+    .ib-green i{color:var(--green)}
+    .ib-yellow i{color:#b45309}
+    .ib-blue i{color:var(--blue)}
+    .ib-red i{color:var(--red)}
+    .info-box h5{font-size:.82rem;font-weight:700;margin-bottom:2px}
+    .info-box p{color:var(--ink-muted);margin:0;line-height:1.55}
+
+    /* ── BADGE ── */
+    .badge{display:inline-flex;align-items:center;gap:3px;font-size:.68rem;font-weight:700;padding:2px 7px;border-radius:4px;text-transform:uppercase;letter-spacing:.04em}
+    .b-green{background:var(--green-soft);color:var(--green)}
+    .b-red{background:var(--red-soft);color:var(--red)}
+    .b-yellow{background:#fef9c3;color:#92400e}
+    .b-blue{background:var(--blue-soft);color:var(--blue)}
+    .b-gray{background:#f1f5f9;color:var(--ink-muted)}
+    .b-purple{background:#f5f3ff;color:#6d28d9}
+
+    /* ── LEGEND GRID ── */
+    .legend-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:9px;margin:12px 0}
+    .legend-item{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px;display:flex;align-items:center;gap:9px}
+    .legend-sym{min-width:32px;text-align:center;flex-shrink:0}
+    .legend-info strong{display:block;font-size:.82rem;font-weight:700;color:var(--ink);margin-bottom:2px}
+    .legend-info span{font-size:.73rem;color:var(--ink-muted);line-height:1.35}
+
+    /* score circle */
+    .sc-dot{width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:800;border:2px solid transparent}
+    .sc-eagle{background:#fef9c3;border-color:#ca8a04;color:#92400e}
+    .sc-birdie{background:var(--green-soft);border-color:var(--green);color:var(--green)}
+    .sc-par{background:#fff;border-color:var(--ink-faint);color:var(--ink-muted)}
+    .sc-bogey{background:var(--red-soft);border-color:var(--red);color:var(--red)}
+    .sc-double{background:#fecaca;border-color:#991b1b;color:#991b1b}
+
+    /* ── TAB BAR ── */
+    .tab-bar{display:flex;gap:3px;margin-bottom:14px;background:var(--bg);padding:3px;border-radius:var(--radius);border:1px solid var(--border);overflow-x:auto}
+    .tab-btn{flex:none;padding:6px 12px;border:none;border-radius:5px;font-size:.78rem;font-weight:600;cursor:pointer;font-family:var(--font);color:var(--ink-muted);background:transparent;transition:all .16s;white-space:nowrap}
+    .tab-btn.active{background:#fff;color:var(--brand);box-shadow:var(--shadow-sm)}
+    .tab-pane{display:none}
+    .tab-pane.active{display:block}
+
+    /* ── MODE TOGGLE ── */
+    .mode-bar{display:flex;align-items:center;gap:10px;margin-bottom:13px;padding:9px 13px;background:var(--bg);border-radius:var(--radius);border:1px solid var(--border);flex-wrap:wrap}
+    .mode-bar span{font-size:.8rem;font-weight:600;color:var(--ink-muted)}
+    .toggle-sw{position:relative;display:inline-block;width:42px;height:22px;cursor:pointer}
+    .toggle-sw input{opacity:0;width:0;height:0}
+    .toggle-track{position:absolute;inset:0;background:#cbd5e1;border-radius:99px;transition:.28s}
+    .toggle-track::before{content:'';position:absolute;width:16px;height:16px;background:#fff;border-radius:50%;top:3px;left:3px;transition:.28s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+    input:checked+.toggle-track{background:var(--brand)}
+    input:checked+.toggle-track::before{left:23px}
+    .mode-active-label{font-size:.78rem;font-weight:700;color:var(--brand);display:none}
+    .mode-active-label.show{display:flex;align-items:center;gap:5px}
+
+    /* ── EXCEL-STYLE SCORECARD ── */
+    .excel-wrap{overflow-x:auto;border-radius:var(--radius);border:1px solid #c8d3ca;background:#fff;margin:12px 0}
+    .excel-table{border-collapse:collapse;font-size:.78rem;font-family:var(--font-mono);min-width:850px;width:100%;table-layout:fixed}
+    .excel-table th,.excel-table td{border:1px solid #999;padding:2px;text-align:center;white-space:nowrap;position:relative;height:28px}
+    /* col header row */
+    .col-header th, .col-header td { background:#fff; font-weight:700; color:#1a3320; }
+    /* row label cells */
+    .row-label-cell{text-align:center!important;background:#fff;font-weight:700;font-size:.85rem;color:var(--ink);width:90px!important;border-right:1px solid #999}
+    .row-sublabel{text-align:left!important;background:#fff;font-size:.78rem;color:var(--ink);font-weight:700;width:90px!important;padding-left:6px!important}
+    .spacer-col { width:12px!important; border-left:none!important; border-right:none!important; background:#fff; }
+    /* special rows */
+    .par-row td{color:#c2410c;font-weight:700}
+    .hcp-row td{color:var(--ink-muted)}
+    .out-cell, .in-cell, .total-cell { background:#b6d7a8!important; font-weight:800; color:var(--ink)!important; width:45px!important; }
+    /* Stableford Gross / Net summary columns */
+    .g-cell{background:#cde7f5!important;font-weight:800;color:#0c5a72!important;width:46px!important}
+    .n-cell{background:#e3d7f5!important;font-weight:800;color:#5b3b8c!important;width:46px!important}
+    /* Excel BG colors matching file */
+    .bg-gray{background:#d9d9d9}
+    .bg-yellow{background:#ffd966}
+    .bg-green-light{background:#b6d7a8}
+    .bg-white{background:#ffffff}
+    /* score coloring */
+    .s-eagle{background:#fef9c3!important;color:#7a5c00!important;font-weight:800}
+    .s-birdie{background:#d0f0d0!important;color:#166534!important;font-weight:800;border-radius:50%}
+    .s-par{background:#d9d9d9;color:#374151;font-weight:700}
+    .s-bogey{background:#ffc7c7!important;color:#991b1b!important;font-weight:700}
+    .s-double{background:#fca5a5!important;color:#7f1d1d!important;font-weight:700}
+    /* skins row styling */
+    .skins-val { color: #d63384; font-weight: 700; }
+    .carry-row td { background: #f8faf9!important; color: #2563eb; font-size: .75rem; font-weight: 700; }
+    .skins-seq-row td { background: #fff; color: var(--ink); font-weight: 700; font-size: .75rem; }
+    .blue-text { color: #2563eb; font-weight: 700; }
+    /* points cells */
+    .pts-cell{background:#dcfce7; color:#15803d!important; font-weight:800;}
+    .pts-val{color:#155724;font-weight:700}
+    .pts-zero{color:#94a3b8;font-style:italic}
+    /* hcp applied highlight */
+    .hcp-applied{background:#ffd966!important}
+    /* capped hole (score exceeded the cap) */
+    .capped{box-shadow:inset 0 -3px 0 #ea580c}
+    /* editable */
+    .cell-input{width:100%;border:none;background:transparent;text-align:center;font-size:.74rem;font-family:var(--font-mono);font-weight:700;padding:0;outline:none;cursor:default;color:inherit}
+    .edit-mode .cell-input{border-bottom:2px dashed var(--brand);cursor:text;background:#f0fdf4}
+    .edit-mode .cell-input:focus{background:#dcfce7;border-color:var(--brand-dark)}
+    /* match section */
+    .match-section{margin-top:16px;background:#fff;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+    .match-header{background:#0f4d0f;color:#fff;padding:8px 14px;font-weight:700;font-size:.82rem;display:flex;align-items:center;gap:7px}
+    .match-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;padding:12px}
+    .match-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px}
+    .match-card .mc-label{font-size:#68rem;font-weight:700;color:var(--ink-faint);text-transform:uppercase;margin-bottom:4px}
+    .match-card .mc-players{font-size:.82rem;font-weight:700;color:var(--ink);margin-bottom:4px}
+    .match-card .mc-points{font-size:.78rem;color:var(--green);font-weight:700}
+    .match-result-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.8rem}
+    .match-result-table th{background:var(--green-soft);color:var(--brand);padding:6px 10px;text-align:left;font-weight:700}
+    .match-result-table td{padding:6px 10px;border-bottom:1px solid var(--border-soft)}
+    .match-result-table tr:last-child td{border-bottom:none}
+    .match-result-table tr:nth-child(even) td{background:#fafafa}
+
+    /* ── GAME TYPE SELECTOR ── */
+    .gt-selector{display:flex;gap:0;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:14px;flex-wrap:wrap}
+    .gt-btn{flex:1;min-width:120px;padding:10px 8px;border:none;background:#fff;cursor:pointer;font-family:var(--font);font-size:.78rem;font-weight:600;color:var(--ink-muted);border-right:1px solid var(--border);transition:all .18s;display:flex;flex-direction:column;align-items:center;gap:4px}
+    .gt-btn:last-child{border-right:none}
+    .gt-btn i{font-size:18px}
+    .gt-btn:hover{background:var(--green-soft);color:var(--brand)}
+    .gt-btn.active{background:var(--brand);color:#fff}
+    .gt-btn .gt-sub{font-size:.67rem;font-weight:400;opacity:.8}
+
+    /* ── PLAYER SELECTOR ── */
+    .player-selector{display:flex;gap:0;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:12px}
+    .player-btn{flex:1;padding:8px 10px;border:none;background:#fff;cursor:pointer;font-family:var(--font);font-size:.8rem;font-weight:600;color:var(--ink-muted);border-right:1px solid var(--border);transition:all .18s;display:flex;flex-direction:column;align-items:center;gap:2px}
+    .player-btn:last-child{border-right:none}
+    .player-btn .pb-hcp{font-size:.65rem;font-weight:400;color:var(--ink-faint)}
+    .player-btn:hover{background:var(--green-soft);color:var(--brand)}
+    .player-btn.active{background:var(--brand);color:#fff}
+    .player-btn.active .pb-hcp{color:rgba(255,255,255,.75)}
+
+    /* ── STEPS ── */
+    .steps{display:flex;flex-direction:column;gap:0}
+    .step{display:flex;gap:13px;padding:11px 0;border-bottom:1px dashed var(--border-soft)}
+    .step:last-child{border-bottom:none}
+    .step-num{width:26px;height:26px;background:var(--brand);color:#fff;font-size:.74rem;font-weight:700;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+    .step h4{font-size:.88rem;font-weight:700;color:var(--ink);margin-bottom:3px}
+    .step p{font-size:.8rem;color:var(--ink-muted);line-height:1.55;margin:0}
+
+    /* ── POINTS TABLE ── */
+    .pts-table{width:100%;border-collapse:collapse;margin:10px 0;font-size:.79rem}
+    .pts-table th{background:var(--green-soft);color:var(--brand);padding:6px 9px;text-align:left;font-weight:700;font-size:.73rem}
+    .pts-table td{padding:6px 9px;border-bottom:1px solid var(--border-soft)}
+    .pts-table tr:last-child td{border-bottom:none}
+    .pts-table tr:nth-child(even) td{background:#fafafa}
+
+    /* ── HOLE DETAIL ── */
+    .hole-detail{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;margin:10px 0}
+    .hole-hdr{background:linear-gradient(135deg,var(--brand-dark),var(--brand));color:#fff;padding:12px 16px;display:flex;align-items:center;justify-content:space-between}
+    .hole-num-big{font-size:1.5rem;font-weight:800;font-family:var(--font-alt)}
+    .hole-meta-right{text-align:right;font-size:.74rem;opacity:.85;line-height:1.6}
+    .hole-body{padding:14px 16px}
+    .hole-row{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--border-soft)}
+    .hole-row:last-child{border-bottom:none}
+    .hole-row-label{font-size:.8rem;color:var(--ink-muted);font-weight:500}
+    .hole-row-val{display:flex;align-items:center;gap:6px;font-weight:700;font-size:.82rem}
+
+    /* ── SKIN TIMELINE ── */
+    .skin-timeline{margin:12px 0}
+    .skin-hole{display:flex;align-items:center;gap:9px;padding:7px 11px;background:#fff;border:1px solid var(--border);border-radius:7px;margin-bottom:5px;font-size:.78rem}
+    .skin-hole-num{width:26px;height:26px;background:var(--brand);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.74rem;flex-shrink:0}
+    .skin-hole.tied{border-left:3px solid var(--ink-faint)}
+    .skin-hole.carried{border-left:3px solid var(--accent);background:#fffbeb}
+    .skin-hole.won{border-left:3px solid var(--green);background:var(--green-soft)}
+    .skin-val{margin-left:auto;font-weight:700}
+    .skin-val.won{color:var(--green)}
+    .skin-val.carried{color:var(--accent)}
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:800px){
+      .sidebar{transform:translateX(-100%);transition:transform .28s}
+      .sidebar.open{transform:translateX(0)}
+      .main{margin-left:0}
+      .content{padding:16px 14px}
+      .hero{padding:28px 18px}
+      .hero h1{font-size:1.4rem}
+      .mob-toggle{display:flex}
+      .mob-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:199}
+      .mob-overlay.show{display:block}
+      .legend-grid{grid-template-columns:1fr 1fr}
+      .gt-selector{flex-wrap:wrap}
+      .gt-btn{min-width:90px}
+      .player-selector{flex-wrap:wrap}
+    }
+    /* ── START HOLE BUTTONS ── */
+    .sh-btn{padding:4px 12px;border:1px solid var(--border);background:#fff;border-radius:var(--radius-sm);font-family:var(--font);font-size:.76rem;font-weight:600;color:var(--ink-muted);cursor:pointer;transition:all .15s}
+    .sh-btn:hover{background:var(--green-soft);color:var(--brand)}
+    .sh-btn.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+  </style>
+</head>
+<body>
+<nav class="navbar">
+  <div class="brand"><div class="brand-icon"><i class="bi bi-flag-fill"></i></div>BGA Scorecard Guide</div>
+  <span class="nav-badge">Interactive Docs</span>
+  <button class="mob-toggle" onclick="toggleSidebar()"><i class="bi bi-list"></i></button>
+</nav>
+<div id="mob-overlay" class="mob-overlay" onclick="toggleSidebar()"></div>
+
+<div id="app">
+  <!-- ═══ SIDEBAR ═══ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-head">
+      <h6>Documentation</h6>
+      <div class="sidebar-search">
+        <i class="bi bi-search s-icon"></i>
+        <input type="text" placeholder="Search topics…" oninput="filterNav(this.value)" id="nav-search"/>
+      </div>
+    </div>
+    <nav class="snav" id="sidenav">
+      <span class="snav-label">Overview</span>
+      <a class="snav-link" href="#intro"><i class="bi bi-info-circle"></i> Introduction</a>
+      <a class="snav-link" href="#legends"><i class="bi bi-tag"></i> Legends & Symbols</a>
+
+      <span class="snav-label" style="margin-top:6px">Game Types</span>
+      <a class="snav-link" href="#game-types"><i class="bi bi-controller"></i> All Game Types</a>
+      <div class="snav-sub" id="gt-subnav">
+        <a class="snav-link" href="#game-types" onclick="selectGameType('progskins')"><i class="bi bi-arrow-up-circle"></i> Progressive Skins</a>
+        <a class="snav-link" href="#game-types" onclick="selectGameType('regular_skins')"><i class="bi bi-circle"></i> Regular Skins</a>
+        <a class="snav-link" href="#game-types" onclick="selectGameType('calcutta')"><i class="bi bi-bank"></i> Calcutta</a>
+        <a class="snav-link" href="#game-types" onclick="selectGameType('ryder')"><i class="bi bi-shield-fill"></i> Ryder Cup</a>
+        <a class="snav-link" href="#game-types" onclick="selectGameType('stableford')"><i class="bi bi-bar-chart-fill"></i> Stableford</a>
+        <a class="snav-link" href="#game-types" onclick="selectGameType('stroke')"><i class="bi bi-pencil-fill"></i> Stroke Play</a>
+      </div>
+
+      <span class="snav-label" style="margin-top:6px">Live Scorecard</span>
+      <a class="snav-link" href="#live-scorecard"><i class="bi bi-table"></i> View / Edit Scorecard</a>
+      <a class="snav-link" href="#hole-walkthrough"><i class="bi bi-123"></i> 3-Hole Walkthrough</a>
+
+      <span class="snav-label" style="margin-top:6px">Scoring</span>
+      <a class="snav-link" href="#points"><i class="bi bi-star"></i> Points System</a>
+      <a class="snav-link" href="#skins"><i class="bi bi-currency-dollar"></i> Skins</a>
+      <a class="snav-link" href="#putts"><i class="bi bi-bullseye"></i> Putts</a>
+      <a class="snav-link" href="#skode-junk"><i class="bi bi-trophy"></i> Skode & Junk</a>
+      <a class="snav-link" href="#rabbit-chicken"><i class="bi bi-dot"></i> Rabbit & Chicken Dots</a>
+      <a class="snav-link" href="#game-pts"><i class="bi bi-people"></i> Game Points (Team)</a>
+      <a class="snav-link" href="#fairways"><i class="bi bi-arrow-right-circle"></i> Fairways</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-badge"><i class="bi bi-patch-check-fill"></i> BGA Golf App</div>
+      <h1>Scorecard <em>Explained</em></h1>
+      <p>Every symbol, row, and number on a BGA scorecard — decoded. Includes a live Excel-style editable scorecard for all game types.</p>
+      <div class="hero-pills">
+        <div class="hero-pill"><i class="bi bi-trophy"></i> All Game Types</div>
+        <div class="hero-pill"><i class="bi bi-pencil-square"></i> Edit & View Mode</div>
+        <div class="hero-pill"><i class="bi bi-lightning"></i> Live Recalculation</div>
+        <div class="hero-pill"><i class="bi bi-book"></i> Hole Walkthrough</div>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- ═══ INTRO ═══ -->
+      <section class="doc-section" id="intro">
+        <div class="section-header">
+          <div class="section-icon"><i class="bi bi-info-circle-fill"></i></div>
+          <div><h2>Introduction</h2><p class="section-subtitle">What every row on a BGA scorecard tracks.</p></div>
+        </div>
+        <div class="card">
+          <p style="font-size:.86rem;color:var(--ink-muted);line-height:1.7;margin-bottom:13px">A <strong>BGA Scorecard</strong> goes beyond raw strokes — it captures every scoring event, side game, team point, and reward event hole by hole.</p>
+          <div class="steps">
+            <div class="step"><div class="step-num">1</div><div><h4>HCP & PAR rows</h4><p>Reference rows: PAR = expected strokes per hole; HCP = difficulty index (1 = hardest). These drive net score and handicap-stroke allocation.</p></div></div>
+            <div class="step"><div class="step-num">2</div><div><h4>Score (Stroke) row</h4><p>Raw gross stroke count per hole per player. Yellow background = HCP stroke applied on that hole (as in your Excel). D9D9D9 grey = standard cells.</p></div></div>
+            <div class="step"><div class="step-num">3</div><div><h4>Points row</h4><p>Stableford-style points per hole based on net score vs par. Birdie=1, Par=0.5, Bogey/worse=0. Sums across OUT / IN / TOTAL.</p></div></div>
+            <div class="step"><div class="step-num">4</div><div><h4>Skode & Junk row</h4><p>Symbol-coded side reward events (B=Birdie, E=Eagle, NT=Nearest To Pin, GG=Good Game, N=Net event) recorded hole by hole.</p></div></div>
+            <div class="step"><div class="step-num">5</div><div><h4>Putts row</h4><p>Number of putts on the green each hole. Drives one-putt side bets and three-putt penalty bets.</p></div></div>
+            <div class="step"><div class="step-num">6</div><div><h4>Rabbit & Chicken Dots row</h4><p>Tracks which player holds the Rabbit/Chicken Dot after each hole — shows C1/R1 on holes where dot changes hands.</p></div></div>
+            <div class="step"><div class="step-num">7</div><div><h4>Game Points row</h4><p>Team match-play points per hole for Ryder Cup / Across Foursome. Win=1.0, Halve=0.5, Loss=0.0.</p></div></div>
+            <div class="step"><div class="step-num">8</div><div><h4>Fairways row</h4><p>1=hit, 0=missed, —=par 3 (no fairway). Used for Fairways in Regulation stats and fairway-hit side bets.</p></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ LEGENDS ═══ -->
+      <section class="doc-section" id="legends">
+        <div class="section-header">
+          <div class="section-icon"><i class="bi bi-tag-fill"></i></div>
+          <div><h2>Legends & Symbols</h2><p class="section-subtitle">Every colour, letter, and icon decoded.</p></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><i class="bi bi-palette"></i> Excel Colour Coding</div>
+          <div class="legend-grid">
+            <div class="legend-item"><div class="legend-sym"><span style="display:inline-block;width:28px;height:20px;background:#ffd966;border:1px solid #b8960c;border-radius:3px"></span></div><div class="legend-info"><strong>Yellow (#FFD966)</strong><span>HCP stroke applied on this hole</span></div></div>
+            <div class="legend-item"><div class="legend-sym"><span style="display:inline-block;width:28px;height:20px;background:#d9d9d9;border:1px solid #b0b0b0;border-radius:3px"></span></div><div class="legend-info"><strong>Grey (#D9D9D9)</strong><span>Standard stroke / points cell</span></div></div>
+            <div class="legend-item"><div class="legend-sym"><span style="display:inline-block;width:28px;height:20px;background:#b6d7a8;border:1px solid #6aa84f;border-radius:3px"></span></div><div class="legend-info"><strong>Green (#B6D7A8)</strong><span>OUT / IN / TOTAL summary column</span></div></div>
+            <div class="legend-item"><div class="legend-sym"><span style="display:inline-block;width:28px;height:20px;background:#e8f0fb;border:1px solid #4a7bc4;border-radius:3px"></span></div><div class="legend-info"><strong>Light Blue</strong><span>PAR row cells</span></div></div>
+          </div>
+          <div class="card-title" style="margin-top:14px"><i class="bi bi-circle-half"></i> Score Cell Result Colours</div>
+          <div class="legend-grid">
+            <div class="legend-item"><div class="legend-sym"><span class="sc-dot sc-eagle">−2</span></div><div class="legend-info"><strong>Eagle (−2 or better)</strong><span>Yellow circle — 2 under par gross</span></div></div>
+            <div class="legend-item"><div class="legend-sym"><span class="sc-dot sc-birdie">−1</span></div><div class="legend-info"><strong>Birdie (−1)</strong><span>Green circle — 1 under par gross</span></div></div>
+            <div class="legend-item"><div class="legend-sym"><span class="sc-dot sc-par">E</span></div><div class="legend-info"><strong>Par (Even)</strong><span>Grey — exactly on par</span></div></div>
+            <div class="legend-item"><div class="legend-sym"><span class="sc-dot sc-bogey">+1</span></div><div class="legend-info"><strong>Bogey (+1)</strong><span>Light red — 1 over par</span></div></div>
+            <div class="legend-item"><div class="legend-sym"><span class="sc-dot sc-double">+2</span></div><div class="legend-info"><strong>Double+ (+2 or worse)</strong><span>Dark red — 2+ over par</span></div></div>
+          </div>
+          <div class="card-title" style="margin-top:14px"><i class="bi bi-type"></i> Skode & Junk Symbol Letters</div>
+          <div class="legend-grid">
+            <div class="legend-item"><div class="legend-sym"><span class="badge b-green">B</span></div><div class="legend-info"><strong>B — Birdie</strong><span>Scored 1 under par (gross)</span></div></div>
+            <div class="legend-item"><div class="legend-sym"><span class="badge b-yellow">E</span></div><div class="legend-info"><strong>E — Eagle</strong><span>Scored 2 under par (gross)</span></div></div>
+            <div class="legend-item"><div class="legend-sym"><span class="badge b-blue">N</span></div><div class="legend-info"><strong>N — Net Event</strong><span>Birdie/eagle after HCP stroke</span></div></div>
+            <div class="legend-item"><div class="legend-sym"><span class="badge b-purple">GG</span></div><div class="legend-info"><strong>GG — Good Game</strong><span>Special organiser recognition</span></div></div>
+            <div class="legend-item"><div class="legend-sym"><span class="badge b-gray">NT</span></div><div class="legend-info"><strong>NT — Nearest To Pin</strong><span>Closest on par-3 tee shot (Junk)</span></div></div>
+            <div class="legend-item"><div class="legend-sym"><span class="badge b-gray">★</span></div><div class="legend-info"><strong>★ Made / Missed</strong><span>Green=Made, Red=Missed (Skode row)</span></div></div>
+          </div>
+          <div class="card-title" style="margin-top:14px"><i class="bi bi-grid-3x3"></i> Column Summary Cells</div>
+          <div class="legend-grid">
+            <div class="legend-item"><div class="legend-sym"><span class="badge" style="background:#d6eac8;color:#1a5c1a">OUT</span></div><div class="legend-info"><strong>OUT</strong><span>Sum of holes 1–9 for that row</span></div></div>
+            <div class="legend-item"><div class="legend-sym"><span class="badge" style="background:#d6eac8;color:#1a5c1a">IN</span></div><div class="legend-info"><strong>IN</strong><span>Sum of holes 10–18 for that row</span></div></div>
+            <div class="legend-item"><div class="legend-sym"><span class="badge" style="background:#c3dfb4;color:#0f4d0f">TOTAL</span></div><div class="legend-info"><strong>TOTAL</strong><span>OUT + IN = full round total</span></div></div>
+            <div class="legend-item"><div class="legend-sym"><span class="badge b-yellow">HCP</span></div><div class="legend-info"><strong>HCP Applied (●)</strong><span>Dot in score cell = stroke received</span></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ GAME TYPES ═══ -->
+      <section class="doc-section" id="game-types">
+        <div class="section-header">
+          <div class="section-icon"><i class="bi bi-controller"></i></div>
+          <div><h2>Game Types</h2><p class="section-subtitle">Select any game type to see its full scoring rules, active scorecard rows, and how payouts work.</p></div>
+        </div>
+        <div class="card">
+          <!-- Game type selector buttons -->
+          <div class="gt-selector" id="gt-selector">
+            <button class="gt-btn active" id="gt-progskins" onclick="selectGameType('progskins',this)"><i class="bi bi-arrow-up-circle-fill"></i>Progressive Skins<span class="gt-sub">Carry-over</span></button>
+            <button class="gt-btn" id="gt-regular_skins" onclick="selectGameType('regular_skins',this)"><i class="bi bi-circle-fill"></i>Regular Skins<span class="gt-sub">Fixed value</span></button>
+            <button class="gt-btn" id="gt-calcutta" onclick="selectGameType('calcutta',this)"><i class="bi bi-bank"></i>Calcutta<span class="gt-sub">Auction+Skins</span></button>
+            <button class="gt-btn" id="gt-ryder" onclick="selectGameType('ryder',this)"><i class="bi bi-shield-fill"></i>Ryder Cup<span class="gt-sub">Team match</span></button>
+            <button class="gt-btn" id="gt-stableford" onclick="selectGameType('stableford',this)"><i class="bi bi-bar-chart-fill"></i>Stableford<span class="gt-sub">Points only</span></button>
+            <button class="gt-btn" id="gt-stroke" onclick="selectGameType('stroke',this)"><i class="bi bi-pencil-fill"></i>Stroke Play<span class="gt-sub">Lowest total</span></button>
+          </div>
+          <!-- Rules panel -->
+          <div id="gt-rules-panel"></div>
+        </div>
+      </section>
+
+
+      <!-- ═══ LIVE SCORECARD ═══ -->
+      <section class="doc-section" id="live-scorecard">
+        <div class="section-header">
+          <div class="section-icon"><i class="bi bi-table"></i></div>
+          <div><h2>Live Scorecard</h2><p class="section-subtitle">Every row and value is driven by the selected game type's config. Pick a game type above to switch the whole card.</p></div>
+        </div>
+        <div class="card">
+          <!-- Game type note -->
+          <div id="sc-gt-note" style="font-size:.76rem;color:var(--ink-muted);margin-bottom:10px;display:flex;align-items:center;gap:6px"><i class="bi bi-arrow-up-circle-fill" style="color:var(--brand)"></i><span>Scorecard scoring: <strong id="sc-gt-name">Progressive Skins</strong> <span style="color:var(--ink-faint)">(select a game type above to view its rules)</span></span></div>
+
+          <!-- Start hole selector -->
+          <div id="start-hole-bar" style="display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:.78rem;flex-wrap:wrap">
+            <span style="font-weight:700;color:var(--ink-muted)"><i class="bi bi-flag-fill" style="color:var(--brand)"></i> Start scoring at:</span>
+            <button id="start-hole-1" class="sh-btn active" onclick="setStartHole(1)">Start with 1st hole</button>
+            <button id="start-hole-4" class="sh-btn" onclick="setStartHole(4)">Start with 4th hole</button>
+            <!--                        <span style="color:var(&#45;&#45;ink-faint)">(purple cell = starting hole)</span>-->
+          </div>
+          <!-- Ryder Cup match format toggle -->
+          <div id="ryder-format-bar" style="display:none;align-items:center;gap:8px;margin-bottom:12px;font-size:.78rem;flex-wrap:wrap">
+            <span style="font-weight:700;color:var(--ink-muted)"><i class="bi bi-shield-fill" style="color:#1d4ed8"></i> Match format:</span>
+            <button id="ryder-fmt-9" class="sh-btn active" onclick="setRyderFormat('9hole')">9-hole matches</button>
+            <button id="ryder-fmt-6" class="sh-btn" onclick="setRyderFormat('6hole')">6-hole matches</button>
+            <!--                        <span style="color:var(&#45;&#45;ink-faint)">(3 matches &middot; net &middot; win = 1, tie = &frac12;)</span>-->
+            <span style="color:var(--ink-faint)">(3 matches &middot; net &middot; win = 1, tie = 0.5)</span>
+          </div>
+          <!-- Scorecard Grid -->
+          <div class="excel-wrap" id="excel-wrap">
+            <table class="excel-table" id="excel-table"></table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ HOLE WALKTHROUGH ═══ -->
+      <section class="doc-section" id="hole-walkthrough">
+        <div class="section-header">
+          <div class="section-icon"><i class="bi bi-123"></i></div>
+          <div><h2>3-Hole Walkthrough</h2><p class="section-subtitle">Step-by-step scoring for 3 holes from the Myrtle Beach scorecard.</p></div>
+        </div>
+        <div class="card">
+          <p style="font-size:.82rem;color:var(--ink-muted);margin-bottom:13px;line-height:1.6">Following <strong>Das2 (HCP 2)</strong> through holes 1, 7, and 15 — showing exactly how each score → points.</p>
+          <div class="tab-bar">
+            <button class="tab-btn active" onclick="showHoleTab(0,this)">Hole 1 (Par 4)</button>
+            <button class="tab-btn" onclick="showHoleTab(1,this)">Hole 7 (Par 3)</button>
+            <button class="tab-btn" onclick="showHoleTab(2,this)">Hole 15 (Par 4)</button>
+          </div>
+
+          <div class="tab-pane active" id="wt-0">
+            <div class="hole-detail">
+              <div class="hole-hdr"><div><div style="font-size:.72rem;opacity:.8">Hole</div><div class="hole-num-big">1</div></div><div class="hole-meta-right">HCP Index: 14 · Par: 4<br/>Das2 gross: 4 · HCP: 2</div></div>
+              <div class="hole-body">
+                <div class="hole-row"><div class="hole-row-label">Gross Score</div><div class="hole-row-val"><span style="font-size:1.1rem;font-weight:800">4</span> <span class="badge b-gray">Par</span></div></div>
+                <div class="hole-row"><div class="hole-row-label">HCP Strokes on Hole 1</div><div class="hole-row-val">0 strokes — HCP index 14, player HCP 2 only reaches holes with index ≤ 2</div></div>
+                <div class="hole-row"><div class="hole-row-label">Net Score</div><div class="hole-row-val">4 − 0 = <strong>4</strong> (even par)</div></div>
+                <div class="hole-row"><div class="hole-row-label">Points</div><div class="hole-row-val"><strong style="color:var(--blue);font-size:1rem">1.0 pt</strong> <span class="badge b-blue">Par = 1.0</span></div></div>
+                <div class="hole-row"><div class="hole-row-label">Excel Cell Colour</div><div class="hole-row-val"><span style="background:#d9d9d9;border-radius:3px;padding:2px 8px;font-size:.75rem">Grey — no HCP stroke</span></div></div>
+              </div>
+            </div>
+            <div class="info-box ib-blue"><i class="bi bi-info-circle-fill"></i><div><h5>HCP index 14 → no stroke for HCP-2 player</h5><p>Das2 has handicap 2. Strokes go to the 2 hardest holes (index 1 and 2). Hole 1 has index 14 — Das2 gets no extra stroke here. Gross 4 = net 4 = par = 1.0 pt. Cell stays grey in Excel.</p></div></div>
+          </div>
+
+          <div class="tab-pane" id="wt-1">
+            <div class="hole-detail">
+              <div class="hole-hdr"><div><div style="font-size:.72rem;opacity:.8">Hole</div><div class="hole-num-big">7</div></div><div class="hole-meta-right">HCP Index: 2 · Par: 3<br/>Das2 gross: 4 · HCP: 2</div></div>
+              <div class="hole-body">
+                <div class="hole-row"><div class="hole-row-label">Gross Score</div><div class="hole-row-val"><span style="font-size:1.1rem;font-weight:800">4</span> <span class="badge b-red">Bogey</span></div></div>
+                <div class="hole-row"><div class="hole-row-label">HCP Strokes on Hole 7</div><div class="hole-row-val">1 stroke — HCP index 2, player HCP 2 → <strong>YELLOW cell!</strong></div></div>
+                <div class="hole-row"><div class="hole-row-label">Net Score</div><div class="hole-row-val">4 − 1 = <strong>3</strong> (even par on par 3)</div></div>
+                <div class="hole-row"><div class="hole-row-label">Points</div><div class="hole-row-val"><strong style="color:var(--blue);font-size:1rem">1.0 pt</strong> <span class="badge b-blue">Net Par = 1.0</span></div></div>
+                <div class="hole-row"><div class="hole-row-label">Excel Cell Colour</div><div class="hole-row-val"><span style="background:#ffd966;border-radius:3px;padding:2px 8px;font-size:.75rem">Yellow — HCP stroke applied</span></div></div>
+              </div>
+            </div>
+            <div class="info-box ib-yellow"><i class="bi bi-exclamation-triangle-fill"></i><div><h5>Yellow = the magic transform</h5><p>Gross 4 on par 3 would normally be a bogey = 0.0 pts. But HCP index 2 means Das2 (HCP 2) gets a stroke here. Net = 3 = par = <strong>1.0 pt</strong>. The yellow background in Excel signals this transformation.</p></div></div>
+          </div>
+
+          <div class="tab-pane" id="wt-2">
+            <div class="hole-detail">
+              <div class="hole-hdr"><div><div style="font-size:.72rem;opacity:.8">Hole</div><div class="hole-num-big">15</div></div><div class="hole-meta-right">HCP Index: 1 · Par: 4<br/>Das2 gross: 5 · HCP: 2</div></div>
+              <div class="hole-body">
+                <div class="hole-row"><div class="hole-row-label">Gross Score</div><div class="hole-row-val"><span style="font-size:1.1rem;font-weight:800">5</span> <span class="badge b-red">Bogey gross</span></div></div>
+                <div class="hole-row"><div class="hole-row-label">HCP Strokes on Hole 15</div><div class="hole-row-val">1 stroke — HCP index 1 (hardest hole!) · YELLOW cell</div></div>
+                <div class="hole-row"><div class="hole-row-label">Net Score</div><div class="hole-row-val">5 − 1 = <strong>4</strong> (even par)</div></div>
+                <div class="hole-row"><div class="hole-row-label">Points</div><div class="hole-row-val"><strong style="color:var(--blue);font-size:1rem">0.5 pt</strong> <span class="badge b-blue">Net Par = 0.5</span></div></div>
+                <div class="hole-row"><div class="hole-row-label">Skode</div><div class="hole-row-val">No Birdie/Eagle — no skode event this hole</div></div>
+              </div>
+            </div>
+            <div class="info-box ib-green"><i class="bi bi-lightbulb-fill"></i><div><h5>Hole 15 = HCP index 1 — hardest hole</h5><p>Every player with any handicap gets a stroke here. Das2's gross 5 (bogey) becomes net 4 (par) = 0.5 pts. The Excel shows 0.5 in the points cell for hole 15, confirming the calculation.</p></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ POINTS ═══ -->
+      <section class="doc-section" id="points">
+        <div class="section-header">
+          <div class="section-icon"><i class="bi bi-star-fill"></i></div>
+          <div><h2>Points System</h2><p class="section-subtitle">How the Pts. row is calculated for every hole.</p></div>
+        </div>
+        <div class="card">
+          <p style="font-size:.82rem;color:var(--ink-muted);margin-bottom:11px;line-height:1.6">Points are Stableford-based: compare the player's <strong>net score</strong> (gross minus HCP strokes on that hole) against par.</p>
+          <table class="pts-table">
+            <tr><th>Net vs Par</th><th>Name</th><th>Points</th><th>Example (Par 4)</th></tr>
+            <tr><td>3+ under</td><td>Albatross</td><td><strong style="color:#92400e">3.0</strong></td><td>Hole-in-one on par 4</td></tr>
+            <tr><td>2 under</td><td>Eagle</td><td><strong style="color:#ca8a04">2.0</strong></td><td>Score 2, no HCP stroke</td></tr>
+            <tr><td>1 under</td><td>Birdie</td><td><strong style="color:var(--green)">1.0</strong></td><td>Score 3, no HCP stroke</td></tr>
+            <tr><td>Even (Par)</td><td>Par</td><td><strong style="color:var(--blue)">0.5</strong></td><td>Score 4, no HCP stroke</td></tr>
+            <tr><td>1 over</td><td>Bogey</td><td><strong style="color:var(--ink-faint)">0.0</strong></td><td>Score 5, no HCP stroke</td></tr>
+            <tr><td>2+ over</td><td>Double+</td><td><strong style="color:var(--red)">0.0</strong></td><td>Score 6+, no HCP stroke</td></tr>
+          </table>
+          <div class="info-box ib-yellow">
+            <i class="bi bi-exclamation-triangle-fill"></i>
+            <div><h5>Yellow cell = HCP stroke applied</h5><p>From your Excel: a <strong>yellow background</strong> (FFD966) on a stroke cell means the player received a handicap stroke on that hole. Their net score = gross − 1. So a 5 on par 4 with 1 HCP stroke = net 4 = Par = 0.5 pts (not 0.0 for bogey).</p></div>
+          </div>
+          <div class="info-box ib-blue">
+            <i class="bi bi-info-circle-fill"></i>
+            <div><h5>Which holes get HCP strokes?</h5><p>Holes are ranked by HCP Index (1=hardest). A player with HCP 3 gets one stroke on HCP-index holes 1, 2, and 3. In your Excel, Hole HCP row shows index 3 is Hole 16 (back 9), index 2 is Hole 7, index 1 is Hole 16 — those yellow cells for each player confirm where they received strokes.</p></div>
+          </div>
+          <div class="info-box ib-red">
+            <i class="bi bi-shield-exclamation"></i>
+            <div><h5>Score Cap Rule</h5><p>Each hole has a maximum score: <strong>double par</strong> on par 3 (6) and par 4 (8), and a flat <strong>8</strong> on par 5. When a player's score hits the cap, the <strong>handicap stroke on that hole is removed</strong> — so the net score equals the cap. Capped cells are marked with an orange underline on the scorecard.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ SKINS ═══ -->
+      <section class="doc-section" id="skins">
+        <div class="section-header">
+          <div class="section-icon"><i class="bi bi-currency-dollar"></i></div>
+          <div><h2>Skins</h2><p class="section-subtitle">Progressive vs Regular — how carry-over works hole by hole.</p></div>
+        </div>
+        <div class="card">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:14px">
+            <div style="background:var(--green-soft);border:1px solid #bbf7d0;border-radius:var(--radius);padding:13px">
+              <div style="font-weight:700;font-size:.86rem;color:var(--brand);margin-bottom:7px"><i class="bi bi-arrow-up-circle-fill"></i> Progressive Skins</div>
+              <div style="font-size:.78rem;color:var(--ink-muted);line-height:1.6">Tied hole → value <strong>carries forward</strong> to next hole. Skins accumulate until someone wins outright. Big payouts possible on late holes.</div>
+            </div>
+            <div style="background:#f8fafc;border:1px solid var(--border);border-radius:var(--radius);padding:13px">
+              <div style="font-weight:700;font-size:.86rem;color:var(--ink);margin-bottom:7px"><i class="bi bi-dash-circle"></i> Regular Skins</div>
+              <div style="font-size:.78rem;color:var(--ink-muted);line-height:1.6">Tied hole → skin is <strong>lost</strong> (no carryover). Each hole has a fixed value = total pot ÷ 18. Simpler but no drama.</div>
+            </div>
+          </div>
+          <div class="card-title"><i class="bi bi-diagram-3"></i> Progressive Carry-over Example</div>
+          <div class="skin-timeline">
+            <div class="skin-hole tied"><div class="skin-hole-num">1</div><div style="flex:1"><strong>Hole 1</strong> — Tied (two players both net 4)</div><div class="skin-val carried">↑ ₹100 carries</div></div>
+            <div class="skin-hole carried"><div class="skin-hole-num">2</div><div style="flex:1"><strong>Hole 2</strong> — Tied again</div><div class="skin-val carried">↑ ₹200 carries</div></div>
+            <div class="skin-hole won"><div class="skin-hole-num">3</div><div style="flex:1"><strong>Hole 3</strong> — Das2 wins outright (net 3 vs others net 4+)</div><div class="skin-val won">✓ Wins ₹300!</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ PUTTS ═══ -->
+      <section class="doc-section" id="putts">
+        <div class="section-header">
+          <div class="section-icon"><i class="bi bi-bullseye"></i></div>
+          <div><h2>Putts</h2><p class="section-subtitle">Green-putting count tracked hole by hole.</p></div>
+        </div>
+        <div class="card">
+          <table class="pts-table">
+            <tr><th>Putts</th><th>Meaning</th><th>Bet relevance</th></tr>
+            <tr><td><strong>0</strong></td><td>Chip-in or holed from off green</td><td>Special reward event</td></tr>
+            <tr><td><strong>1</strong></td><td>Single putt — excellent green play</td><td>One-putt side bet wins</td></tr>
+            <tr><td><strong>2</strong></td><td>Standard two-putt</td><td>No bet implication typically</td></tr>
+            <tr><td><strong>3+</strong></td><td>Three-putt — penalty territory</td><td>Three-putt penalty bets</td></tr>
+          </table>
+        </div>
+      </section>
+
+      <!-- ═══ SKODE & JUNK ═══ -->
+      <section class="doc-section" id="skode-junk">
+        <div class="section-header">
+          <div class="section-icon"><i class="bi bi-trophy-fill"></i></div>
+          <div><h2>Skode & Junk</h2><p class="section-subtitle">Side reward events — recorded after each hole score is saved.</p></div>
+        </div>
+        <div class="card">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:13px">
+            <div style="background:var(--green-soft);border:1px solid #bbf7d0;border-radius:var(--radius);padding:13px">
+              <div style="font-weight:700;font-size:.86rem;color:var(--brand);margin-bottom:6px"><i class="bi bi-star-fill"></i> SKODE</div>
+              <div style="font-size:.78rem;color:var(--ink-muted);line-height:1.6">Score-based: <strong>Birdie (B)</strong>, <strong>Eagle (E)</strong>, <strong>Net Birdie (N)</strong>, <strong>Good Game (GG)</strong>. Pool winner = most Skode events in the round.</div>
+            </div>
+            <div style="background:var(--accent-light);border:1px solid #fde68a;border-radius:var(--radius);padding:13px">
+              <div style="font-weight:700;font-size:.86rem;color:#92400e;margin-bottom:6px"><i class="bi bi-gem"></i> JUNK</div>
+              <div style="font-size:.78rem;color:var(--ink-muted);line-height:1.6">Physical: <strong>Nearest To Pin (NT)</strong>, <strong>Longest Drive (LD)</strong>, <strong>Sandy</strong> (bunker par), <strong>Greenie</strong> (par-3 on green in 1). Won per hole.</div>
+            </div>
+          </div>
+          <table class="pts-table">
+            <tr><th>Symbol</th><th>Event</th><th>Type</th><th>Trigger</th></tr>
+            <tr><td><span class="badge b-green">B</span></td><td>Birdie</td><td>Skode</td><td>1 under par (gross)</td></tr>
+            <tr><td><span class="badge b-yellow">E</span></td><td>Eagle</td><td>Skode</td><td>2 under par (gross)</td></tr>
+            <tr><td><span class="badge b-blue">N</span></td><td>Net Event</td><td>Skode</td><td>1 under par after HCP stroke</td></tr>
+            <tr><td><span class="badge b-purple">GG</span></td><td>Good Game</td><td>Skode</td><td>Organiser assigned</td></tr>
+            <tr><td><span class="badge b-gray">NT</span></td><td>Nearest To Pin</td><td>Junk</td><td>Closest to hole on par-3</td></tr>
+            <tr><td><i class="bi bi-flag-fill" style="color:var(--brand)"></i></td><td>Longest Drive</td><td>Junk</td><td>Furthest tee shot in fairway</td></tr>
+          </table>
+          <div class="info-box ib-yellow"><i class="bi bi-exclamation-triangle-fill"></i><div><h5>Add bets before scores!</h5><p>Skode & Junk events only generate payout amounts if bets are configured <strong>before scores are entered</strong>.</p></div></div>
+        </div>
+      </section>
+
+      <!-- ═══ RABBIT & CHICKEN ═══ -->
+      <section class="doc-section" id="rabbit-chicken">
+        <div class="section-header">
+          <div class="section-icon"><i class="bi bi-dot"></i></div>
+          <div><h2>Rabbit & Chicken Dots</h2><p class="section-subtitle">Two popular side games tracked in their own row.</p></div>
+        </div>
+        <div class="card">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:11px">
+            <div style="background:#fdf4ff;border:1px solid #e9d5ff;border-radius:var(--radius);padding:13px">
+              <div style="font-weight:700;font-size:.86rem;color:#7c3aed;margin-bottom:7px">RABBIT</div>
+              <div style="font-size:.78rem;color:var(--ink-muted);line-height:1.65"><strong>Goal:</strong> Hold the Rabbit when the round ends.<br/><br/><strong>Win:</strong> Low score on any hole catches the Rabbit. Must defend it on the next hole. Tied hole = Rabbit is freed.<br/><br/><strong>Payout:</strong> Holder at end of 9/18 holes wins the pot.</div>
+            </div>
+            <div style="background:#fefce8;border:1px solid #fde68a;border-radius:var(--radius);padding:13px">
+              <div style="font-weight:700;font-size:.86rem;color:#ca8a04;margin-bottom:7px">CHICKEN DOTS</div>
+              <div style="font-size:.78rem;color:var(--ink-muted);line-height:1.65"><strong>Goal:</strong> Avoid holding the Dot at the end.<br/><br/><strong>Gets dot:</strong> Highest score on hole gets the Chicken Dot. Moves each hole to whoever scored highest.<br/><br/><strong>Payout:</strong> Holder at end <em>owes</em> the pot to the rest.</div>
+            </div>
+          </div>
+          <div class="info-box ib-blue" style="margin-top:12px"><i class="bi bi-info-circle-fill"></i><div><h5>Scorecard row</h5><p><code>C1, R1</code> (etc.) appear on holes where the dot changed hands. A dash (—) means no change. This row only shows when these side games are configured for the foursome.</p></div></div>
+        </div>
+      </section>
+
+      <!-- ═══ GAME POINTS ═══ -->
+      <section class="doc-section" id="game-pts">
+        <div class="section-header">
+          <div class="section-icon"><i class="bi bi-people-fill"></i></div>
+          <div><h2>Game Points (Team Match)</h2><p class="section-subtitle">Ryder Cup / Across Foursome match-play results per hole.</p></div>
+        </div>
+        <div class="card">
+          <table class="pts-table">
+            <tr><th>Hole result</th><th>Team 1 Points</th><th>Team 2 Points</th></tr>
+            <tr><td>Team 1 wins outright</td><td><span class="badge b-green">1.0</span></td><td><span class="badge b-gray">0.0</span></td></tr>
+            <tr><td>Hole halved (tie)</td><td><span class="badge b-blue">0.5</span></td><td><span class="badge b-blue">0.5</span></td></tr>
+            <tr><td>Team 2 wins outright</td><td><span class="badge b-gray">0.0</span></td><td><span class="badge b-green">1.0</span></td></tr>
+          </table>
+          <div class="info-box ib-green"><i class="bi bi-lightbulb-fill"></i><div><h5>Match Bonus (from your Excel)</h5><p>Your Excel adds <strong>3 bonus points per match win</strong>. Max team points = total Stableford points + 3. E.g., "2.5 + 3 = 5.5" shown in the match section. 6 matches total (M1–M6) across 18 holes.</p></div></div>
+        </div>
+      </section>
+
+      <!-- ═══ FAIRWAYS ═══ -->
+      <section class="doc-section" id="fairways">
+        <div class="section-header">
+          <div class="section-icon"><i class="bi bi-arrow-right-circle-fill"></i></div>
+          <div><h2>Fairways</h2><p class="section-subtitle">Tee shot accuracy tracked for stats and side bets.</p></div>
+        </div>
+        .card">
+        <div class="legend-grid">
+          <div class="legend-item"><div class="legend-sym"><span class="badge b-green">1</span></div><div class="legend-info"><strong>Hit</strong><span>Tee shot landed in fairway</span></div></div>
+          <div class="legend-item"><div class="legend-sym"><span class="badge b-red">0</span></div><div class="legend-info"><strong>Missed</strong><span>Tee shot missed the fairway</span></div></div>
+          <div class="legend-item"><div class="legend-sym" style="color:var(--ink-faint)">—</div><div class="legend-info"><strong>N/A</strong><span>Par-3 hole — no fairway to track</span></div></div>
+        </div>
+    </div>
+    </section>
+
+
+</div><!-- /content -->
+</main>
+</div><!-- /app -->
+
+<script>
+  // ══════════════════════════════════════════
+  // DATA (from Excel)
+  // ══════════════════════════════════════════
+  const GAME_TYPES = {
+    defaults: {
+      labels: { skinsSeq:'Skins', hole:'Hole', par:'Par', holeHcp:'Hole HCP', stroke:'stroke', skins:'skins', carry:'Carry forwarded sum', points:'point' },
+      show:   { skinsSeq:true, holeHcp:true, skins:true, carry:true },
+      points: { albatross:3, eagle:2, birdie:1, par:0.5, bogeyOrWorse:0 }
+    },
+    base: {
+      course:'Myrtle Beach',
+      par:      [4,3,4,3,4,4,3,5,5,3,4,3,4,3,4,3,4,4],
+      hcpIndex: [14,6,18,4,16,10,2,8,12,3,17,15,5,13,1,9,7,11],
+      players:{
+        J:{name:'Das 1',hcp:3,scores:[4,2,6,4,4,4,5,5,3,4,5,4,4,5,5,2,4,4]},
+        C:{name:'Das 2',hcp:1,scores:[4,3,6,4,3,5,6,3,4,5,4,3,3,4,7,3,5,4]},
+        E:{name:'Das 3',hcp:2,scores:[5,4,4,5,5,4,3,4,5,4,6,4,4,3,6,3,4,3]},
+        D:{name:'Das 4',hcp:4,scores:[5,2,4,4,3,4,4,4,4,3,5,5,4,3,7,3,4,4]}
+      }
+    }
+  };
+
+  GAME_TYPES.clone = () => JSON.parse(JSON.stringify(GAME_TYPES.base));
+
+  GAME_TYPES.types = {
+    progskins:{
+      title:'Progressive Skins', icon:'bi-arrow-up-circle-fill', color:'var(--brand)',
+      desc:'Tied holes carry forward — unclaimed skins accumulate until someone wins outright. Creates explosive late-round payouts.',
+      activeRows:['Score','Skins (carry on tie)','Carry forward'],
+      sections:[
+        {title:'How Skins Work',icon:'bi-trophy-fill',items:['Lowest NET score on a hole wins that skin.','If two+ players tie, NO skin is awarded — value carries to next hole.','Skins accumulate across tied holes until one player wins outright.']},
+        {title:'Skin Value',icon:'bi-bullseye',items:['Each hole has a value set by its place in a repeating 6-hole cycle: holes 1-6 are worth 1,2,3,4,5,6, then it restarts.','Holes 7 and 13 reset to 1; holes 6, 12 and 18 are worth the full 6.','Top "Skins" row shows the sequence: 1 2 3 4 5 6 1 2 3 4 5 6 1 2 3 4 5 6.','Tied holes carry forward (tracked in the "Carry forwarded sum" row).']}
+      ],
+      scorecard: Object.assign(GAME_TYPES.clone(), {
+        mode:'skins',
+        skins:{ carry:true, values:[1,2,3,4,5,6,1,2,3,4,5,6,1,2,3,4,5,6] },
+        show:{ ...GAME_TYPES.defaults.show },
+        labels:{ ...GAME_TYPES.defaults.labels }
+      })
+    },
+
+    regular_skins:{
+      title:'Regular Skins', icon:'bi-circle-fill', color:'#374151',
+      desc:'Fixed value per hole. Every hole is worth a single skin, and tied holes carry that skin forward.',
+      activeRows:['Score','Skins (1/hole)','Carry forward'],
+      sections:[
+        {title:'How Skins Work',icon:'bi-trophy',items:['Lowest NET score wins that hole.','Every hole is worth a fixed 1 skin (no 1-6 escalation).','Tied holes carry their skin forward onto the next hole.']}
+      ],
+      scorecard: Object.assign(GAME_TYPES.clone(), {
+        mode:'skins',
+        skins:{ carry:true, values:[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1] },
+        show:{ ...GAME_TYPES.defaults.show },
+        labels:{ ...GAME_TYPES.defaults.labels }
+      })
+    },
+
+    calcutta:{
+      title:'Calcutta', icon:'bi-bank', color:'#7c3aed',
+      desc:'Players are auctioned before the round, then scored on rotating head-to-head matches (net, with handicap strokes applied). Pairings change every 3 holes; each match is worth 1 point (win = 1, tie = 0.5 / 0.5).',
+      activeRows:['Score','Match points'],
+      sections:[
+        {title:'The Auction',icon:'bi-hammer',
+        items:[
+        '<strong>Buying Players:</strong> Before teeing off, players are auctioned off to the highest bidder.',
+        '<strong>The Prize Pot:</strong> All auction money goes into a central pool. The money is paid out at the end to the bidders whose players finish with the highest total points.'
+        ]},
+        {
+        title:'Rotating Matches (Every 3 Holes)',icon:'bi-arrow-repeat',
+<!--          title:'Rotating Matches (net)',icon:'bi-arrow-repeat',-->
+        items:[
+        'Holes 1-3 & 10-12: Das 1 v Das 2, Das 3 v Das 4.',
+        'Holes 4-6 & 13-15: Das 1 v Das 3, Das 2 v Das 4.',
+        'Holes 7-9 & 16-18: Das 1 v Das 4, Das 2 v Das 3.',
+        'Lower NET wins the match (1); a tie splits it (0.5 each). Each player\'s TOTAL = match points.',
+        '<strong>The Schedule:</strong> Your opponent changes every 3 holes on both the Front and Back 9, ensuring you play against everyone in your group.',
+      '<strong>Winning a Match:</strong> You go head-to-head against one opponent using your net score. Lowest net score over that 3-hole stretch wins.',
+      '<strong>The Points:</strong> <span class="badge b-green">Win = 1 Point</span> | <span class="badge b-yellow">Tie = 0.5 Points each</span> | <span class="badge b-red">Loss = 0 Points</span>',
+      '<strong>Final Standings:</strong> The player with the most match points at the end of the 18 holes wins the Calcutta for their owner.'
+        ]}
+      ],
+      scorecard: Object.assign(GAME_TYPES.clone(), {
+        mode:'teammatch',
+        useNet:true,
+        matchRotation:[
+          [['J','C'],['E','D']],
+          [['J','E'],['C','D']],
+          [['J','D'],['C','E']]
+        ],
+        pointBg:'#FFF2CC',
+        pointBgAlt:'#F9CB9C',
+        matchBlocks:true,
+        show:{ holeHcp:true },
+        labels:{ ...GAME_TYPES.defaults.labels, match:'point' }
+      })
+    },
+
+    ryder:{
+      title:'Ryder Cup', icon:'bi-shield-fill', color:'#1d4ed8',
+      desc:'Clean layout displaying strictly strokes and calculation points. Each hole scores points based on match pairing performance (Win = 1, Tie = 0.5 / 0.5, Loss = 0).',
+      activeRows:['stroke','point'],
+      sections:[
+        {title:'9-hole matches (3 matches)',icon:'bi-shield-fill',
+        items:[
+        'Front 9: two singles — Das 1 v Das 3 and Das 2 v Das 4 (1v1).',
+        'Back 9: one 2v2 — Team 1 (Das 1 & 2) v Team 2 (Das 3 & 4).',
+        '<strong>How it works:</strong> The round is split into two halves. You play two 1v1 matches on the Front 9, and one 2v2 team match on the Back 9.',
+        '<strong>Winning a hole:</strong> The player or team with the lowest net score wins that hole.',
+        '<strong>Winning the match:</strong> Whoever wins the most holes out of the 9 wins the match.',
+        '<strong>The Points:</strong> <span class="badge b-green">Win = 1 Point</span> | <span class="badge b-yellow">Tie = 0.5 Points each</span> | <span class="badge b-red">Loss = 0 Points</span>'
+
+        ]},
+        {title:'6-hole matches (3 matches)',icon:'bi-grid-3x3',
+        items:[
+        'Holes 1-6: Team 1 v Team 2 (2v2).',
+        'Holes 7-12: Team 1 v Team 2 (2v2).',
+        'Holes 13-18: Team 1 v Team 2 (2v2).',
+        '<strong>How it works:</strong> The 18 holes are broken down into three short mini-matches: Holes 1-6, Holes 7-12, and Holes 13-18.',
+        '<strong>The Reset:</strong> Every 6 holes, the score resets back to 0-0. What happened in the last 6 holes doesn’t affect the next 6.',
+        '<strong>Winning the match:</strong> Whoever wins the most holes inside that specific 6-hole block wins that match.',
+        '<strong>The Points:</strong> <span class="badge b-green">Win = 1 Point</span> | <span class="badge b-yellow">Tie = 0.5 Points each</span> | <span class="badge b-red">Loss = 0 Points</span>'
+
+        ]},
+      ],
+      scorecard: Object.assign(GAME_TYPES.clone(), {
+        mode:'rydermatch',
+        useNet:true,
+        teams:{
+          t1:{ name:'Team 1', players:['J','C'], color:'#1d4ed8' },
+          t2:{ name:'Team 2', players:['E','D'], color:'#dc2626' }
+        },
+        ryderFormats:{
+          '9hole':{ label:'9-hole matches', matches:[
+            { name:'Front Singles: Das 1 v Das 3', from:1,  to:9,  a:['J'],     b:['E'] },
+            { name:'Front Singles: Das 2 v Das 4', from:1,  to:9,  a:['C'],     b:['D'] },
+            { name:'Back 2v2: Team 1 v Team 2',    from:10, to:18, a:['J','C'], b:['E','D'] }
+          ]},
+          '6hole':{ label:'6-hole matches', matches:[
+            { name:'Holes 1-6: Team 1 v Team 2',   from:1,  to:6,  a:['J','C'], b:['E','D'] },
+            { name:'Holes 7-12: Team 1 v Team 2',  from:7,  to:12, a:['J','C'], b:['E','D'] },
+            { name:'Holes 13-18: Team 1 v Team 2', from:13, to:18, a:['J','C'], b:['E','D'] }
+          ]}
+        },
+        show:{ holeHcp:true },
+        labels:{ ...GAME_TYPES.defaults.labels }
+      })
+    },
+
+    stableford:{
+      title:'Stableford', icon:'bi-bar-chart-fill', color:'#0891b2',
+      desc:'Pure points format — most Stableford points wins. Double Eagle / Albatross = 5, Eagle=4, Birdie=3, Par=2, Bogey=1, Double+=0 (scored on gross). The Net column re-totals after handicap strokes.',
+      activeRows:['Score','Points','Gross total','Net total'],
+      sections:[
+        {title:'Points System',icon:'bi-star-fill',items:[
+          'Double Eagle / Albatross = 5, Eagle = 4, Birdie = 3, Par = 2, Bogey = 1, Double bogey or worse = 0.',
+          'Per-hole points are scored on the gross score vs par.',
+          'The Net column re-totals points after each player\'s handicap strokes are applied to their hardest holes (yellow cells).',
+          'Highest Net total wins the Stableford.'
+        ]}
+      ],
+      scorecard:{
+        mode:'stableford',
+        course:'Myrtle Beach',
+        par:      [4,3,4,3,4,4,3,5,5,3,4,3,4,3,4,3,4,4],
+        hcpIndex: [14,6,18,4,16,10,2,8,12,3,17,15,5,13,1,9,7,11],
+        show:{ holeHcp:true },
+        labels:{ ...GAME_TYPES.defaults.labels },
+        // Stableford-specific data (matches the BGA Excel Stableford tab).
+        // Per-hole points are gross; strokeNet/pointNet are stored explicitly to match the sheet.
+        sfPlayers:[
+          { name:'Das 1', hcp:3,
+              scores:[5,4,5,4,5,5,4,3,5, 4,4,4,5,4,7,5,6,6], strokeGross:85, strokeNet:85,
+              points:[1,1,1,1,1,1,1,4,2, 1,2,1,1,1,0,0,0,0], pointGross:19, pointNet:22 },
+            { name:'Das 4', hcp:1,
+              scores:[3,3,4,4,5,5,5,5,4, 5,5,4,5,5,8,7,3,5], strokeGross:85, strokeNet:84,
+              points:[3,2,2,1,1,1,0,2,3, 0,1,1,1,0,0,0,3,1], pointGross:22, pointNet:23 },
+            { name:'Das 2', hcp:2,
+              scores:[4,4,3,3,4,4,4,4,3, 3,3,5,5,6,5,4,4,5], strokeGross:73, strokeNet:73,
+              points:[2,1,3,2,2,2,1,3,4, 2,3,0,1,0,1,1,2,1], pointGross:31, pointNet:33 },
+            { name:'Das 3', hcp:4,
+              scores:[4,4,5,6,2,2,5,5,5, 5,4,5,3,3,5,4,5,4], strokeGross:76, strokeNet:76,
+              points:[2,1,1,0,4,4,0,2,2, 0,2,0,3,2,1,1,1,2], pointGross:28, pointNet:32 }
+        ]
+      }
+    },
+
+    stroke:{
+      title:'Stroke Play', icon:'bi-pencil-fill', color:'#0f172a',
+      desc:'Lowest total strokes wins. Shown here with a points row for reference.',
+      activeRows:['Score (TOTAL = result)','Points'],
+      sections:[
+        {title:'Rules',icon:'bi-flag-fill',items:['Count every stroke on every hole.','Lowest gross (or net) total wins.','NET = Gross minus handicap allowance.']}
+      ],
+      scorecard: Object.assign(GAME_TYPES.clone(), {
+        mode:'points',
+        points:{ ...GAME_TYPES.defaults.points },
+        show:{ ...GAME_TYPES.defaults.show },
+        labels:{ ...GAME_TYPES.defaults.labels }
+      })
+    }
+  };
+
+  let editMode = false;
+  let currentGameType = 'progskins';
+  let startHole = 1;
+  let ryderFormat = '9hole';
+
+  function setStartHole(h) { startHole = h; renderScorecard(); }
+  function setRyderFormat(f) { ryderFormat = f; renderScorecard(); }
+
+  function activeGame() { return GAME_TYPES.types[currentGameType] || GAME_TYPES.types.progskins; }
+  function activeCard() { return activeGame().scorecard; }
+
+  function hcpStroke(holeIdx, playerHcp, hcpIndex) {
+    return hcpIndex[holeIdx] <= playerHcp ? 1 : 0;
+  }
+
+  // ── Score cap rule ──
+  // Max score per hole: Par 3 → 6, Par 4 → 8, Par 5 → 8 (double par, except par 5 is a flat 8).
+  function holeCap(par) { return par === 5 ? 8 : par * 2; }
+  function isCapped(raw, par) { return raw > holeCap(par); }
+  // Net score for one hole. When a hole is capped, the handicap stroke is removed.
+  function netScore(raw, par, hcpStrk) {
+    const cap = holeCap(par);
+    return raw > cap ? cap : (raw - hcpStrk);
+  }
+
+  function scoreClass(gross, par) {
+    const d = gross - par;
+    if (d <= -3) return 's-albatross';
+    if (d <= -2) return 's-eagle';
+    if (d === -1) return 's-birdie';
+    if (d === 1)  return 's-bogey';
+    if (d >= 2)   return 's-double';
+    return 's-par';
+  }
+
+  function computeSkins(sc, startHole) {
+    const s0 = ((startHole || 1) - 1) % 18;
+    const keys = Object.keys(sc.players);
+    const skinWins = keys.reduce((acc, k) => { acc[k] = new Array(18).fill(0); return acc; }, {});
+    const carryRow = new Array(18).fill(0);
+    let carry = 0;
+    for (let pp = 0; pp < 18; pp++) {
+      const i   = (s0 + pp) % 18;
+      const val = sc.skins.values[pp];
+      const hs  = keys.map(k => ({ k, net: netScore(sc.players[k].scores[i], sc.par[i], hcpStroke(i, sc.players[k].hcp, sc.hcpIndex)) }));
+      hs.sort((a, b) => a.net - b.net);
+      if (hs[0].net < hs[1].net) {
+        skinWins[hs[0].k][i] = (sc.skins.carry ? carry : 0) + val;
+        carry = 0; carryRow[i] = 0;
+      } else if (sc.skins.carry) {
+        carry += val; carryRow[i] = carry;
+      } else {
+        carryRow[i] = 0;
+      }
+    }
+    return { skinWins, carryRow };
+  }
+
+  function computePoints(sc) {
+    const keys = Object.keys(sc.players);
+    const cfg  = sc.points || { albatross:3, eagle:2, birdie:1, par:0.5, bogeyOrWorse:0 };
+    const score = diff => diff >= 3 ? cfg.albatross
+                        : diff === 2 ? cfg.eagle
+                        : diff === 1 ? cfg.birdie
+                        : diff === 0 ? cfg.par
+                        : cfg.bogeyOrWorse;
+    const pts      = {};   // per-hole NET points (displayed)
+    const grossPts = {};   // per-hole GROSS points (capped score, no handicap)
+    keys.forEach(k => { pts[k] = new Array(18).fill(0); grossPts[k] = new Array(18).fill(0); });
+    for (let i = 0; i < 18; i++) {
+      keys.forEach(k => {
+        const p      = sc.players[k];
+        const capped = Math.min(p.scores[i], holeCap(sc.par[i]));
+        const net    = netScore(p.scores[i], sc.par[i], hcpStroke(i, p.hcp, sc.hcpIndex));
+        pts[k][i]      = score(sc.par[i] - net);
+        grossPts[k][i] = score(sc.par[i] - capped);
+      });
+    }
+    return { points: pts, grossPoints: grossPts };
+  }
+
+  function computeTeamMatch(sc) {
+    const rot = sc.matchRotation;
+    const useNet = sc.useNet !== false;
+    const scoreOf = (k, i) => useNet
+      ? netScore(sc.players[k].scores[i], sc.par[i], hcpStroke(i, sc.players[k].hcp, sc.hcpIndex))
+      : Math.min(sc.players[k].scores[i], holeCap(sc.par[i]));
+    const pairsFor = i => (rot && rot.length)
+      ? (rot[Math.floor(i / 3) % rot.length] || [])
+      : (sc.matchups || []);
+    const playerPts = {};
+    Object.keys(sc.players).forEach(k => playerPts[k] = new Array(18).fill(0));
+    for (let i = 0; i < 18; i++) {
+      pairsFor(i).forEach(([a, b]) => {
+        const na = scoreOf(a, i), nb = scoreOf(b, i);
+        if (na < nb)      { playerPts[a][i] = 1;   playerPts[b][i] = 0; }
+        else if (na > nb) { playerPts[a][i] = 0;   playerPts[b][i] = 1; }
+        else              { playerPts[a][i] = 0.5; playerPts[b][i] = 0.5; }
+      });
+    }
+    const teamPts = {};
+    if (sc.teams) {
+      for (const [tid, team] of Object.entries(sc.teams)) {
+        teamPts[tid] = new Array(18).fill(0);
+        for (let i = 0; i < 18; i++)
+          teamPts[tid][i] = team.players.reduce((s, pk) => s + playerPts[pk][i], 0);
+      }
+    }
+    return { playerPts, teamPts };
+  }
+
+  // Dynamic Ryder calculation mapped to match structure configurations
+  function getRyderPlayerHolePoint(sc, fmtKey, pk, i) {
+    const fmts = sc.ryderFormats || {};
+    const fmt = fmts[fmtKey] || Object.values(fmts)[0];
+    if (!fmt || !fmt.matches) return 0;
+
+    const h = i + 1;
+    const m = fmt.matches.find(match => h >= match.from && h <= match.to && (match.a.includes(pk) || match.b.includes(pk)));
+    if (!m) return 0;
+
+    const useNet = sc.useNet !== false;
+    const netOf = (k) => useNet
+      ? netScore(sc.players[k].scores[i], sc.par[i], hcpStroke(i, sc.players[k].hcp, sc.hcpIndex))
+      : Math.min(sc.players[k].scores[i], holeCap(sc.par[i]));
+
+    const netA = Math.min(...m.a.map(k => netOf(k)));
+    const netB = Math.min(...m.b.map(k => netOf(k)));
+
+    if (m.a.includes(pk)) {
+      if (netA < netB) return 1;
+      if (netB < netA) return 0;
+      return 0.5;
+    } else {
+      if (netB < netA) return 1;
+      if (netA < netB) return 0;
+      return 0.5;
+    }
+  }
+
+  function computeRyder(sc, fmtKey) {
+    const fmts = sc.ryderFormats || {};
+    const fmt  = fmts[fmtKey] || Object.values(fmts)[0];
+    const useNet = sc.useNet !== false;
+    const netOf  = (k, i) => useNet
+      ? netScore(sc.players[k].scores[i], sc.par[i], hcpStroke(i, sc.players[k].hcp, sc.hcpIndex))
+      : Math.min(sc.players[k].scores[i], holeCap(sc.par[i]));
+    const sideNet = (side, i) => Math.min(...side.map(k => netOf(k, i)));
+    const matches = fmt.matches.map(m => {
+      let aHoles = 0, bHoles = 0;
+      for (let h = m.from; h <= m.to; h++) {
+        const i = h - 1;
+        const an = sideNet(m.a, i), bn = sideNet(m.b, i);
+        if (an < bn) aHoles++;
+        else if (an > bn) bHoles++;
+      }
+      let aPts, bPts;
+      if (aHoles > bHoles)      { aPts = 1;   bPts = 0; }
+      else if (aHoles < bHoles) { aPts = 0;   bPts = 1; }
+      else                      { aPts = 0.5; bPts = 0.5; }
+      return { ...m, aHoles, bHoles, aPts, bPts };
+    });
+    const t1 = matches.reduce((s, m) => s + m.aPts, 0);
+    const t2 = matches.reduce((s, m) => s + m.bPts, 0);
+    return { fmt, matches, t1, t2 };
+  }
+
+  // ── Dedicated Stableford renderer (stroke + point rows, Gross / Net totals) ──
+  function renderStablefordCard(sc, tbl) {
+    // Hide skins / ryder control bars — not relevant for Stableford
+    const shBar = document.getElementById('start-hole-bar');
+    if (shBar) shBar.style.display = 'none';
+    const rfBar = document.getElementById('ryder-format-bar');
+    if (rfBar) rfBar.style.display = 'none';
+
+    const PARc = sc.par, HCPc = sc.hcpIndex;
+    const players = sc.sfPlayers || [];
+    const front = Array.from({length:9},(_,i)=>i);
+    const back  = Array.from({length:9},(_,i)=>i+9);
+    const sumAt = (arr, idx) => idx.reduce((a,i)=>a+arr[i],0);
+
+    let html = '<colgroup><col style="width:92px"/><col style="width:92px"/></colgroup><tbody>';
+
+    // Hole header
+    html += '<tr class="col-header"><td></td><td class="row-sublabel">Hole</td>';
+    front.forEach(i => html += `<td>${i+1}</td>`);
+    html += '<th class="out-cell">OUT</th>';
+    back.forEach(i => html += `<td>${i+1}</td>`);
+    html += '<th class="in-cell">IN</th><th class="g-cell">Gross</th><th class="n-cell">Net</th></tr>';
+
+    // Par row
+    html += '<tr class="par-row"><td></td><td class="row-sublabel">Par</td>';
+    front.forEach(i => html += `<td>${PARc[i]}</td>`);
+    html += `<td class="out-cell">${sumAt(PARc,front)}</td>`;
+    back.forEach(i => html += `<td>${PARc[i]}</td>`);
+    html += `<td class="in-cell">${sumAt(PARc,back)}</td><td class="g-cell">${sumAt(PARc,front)+sumAt(PARc,back)}</td><td class="n-cell"></td></tr>`;
+
+    // Hole HCP row
+    html += '<tr class="hcp-row"><td></td><td class="row-sublabel">Hole HCP</td>';
+    front.forEach(i => html += `<td class="blue-text">${HCPc[i]}</td>`);
+    html += '<td class="out-cell"></td>';
+    back.forEach(i => html += `<td class="blue-text">${HCPc[i]}</td>`);
+    html += '<td class="in-cell"></td><td class="g-cell"></td><td class="n-cell"></td></tr>';
+
+    // Player rows: stroke + point
+    players.forEach(p => {
+      const gets = i => hcpStroke(i, p.hcp, HCPc);
+      const sCell = i => {
+        const capped = isCapped(p.scores[i], PARc[i]);
+        let cls = (gets(i) && !capped) ? 'hcp-applied' : '';
+        if (capped) cls += (cls ? ' ' : '') + 'capped';
+        const tip = capped ? ` title="Capped at ${holeCap(PARc[i])} — handicap removed"` : '';
+        return `<td class="${cls}" style="font-weight:800"${tip}>${p.scores[i]}</td>`;
+      };
+
+      // stroke row
+      html += '<tr>';
+      html += `<td rowspan="2" class="row-label-cell" style="color:#0891b2;padding:2px">${p.name}<br/><span style="font-size:.68rem;font-weight:700;color:var(--ink-muted)">hcp:${p.hcp}</span></td>`;
+      html += '<td class="row-sublabel">stroke</td>';
+      front.forEach(i => html += sCell(i));
+      html += `<td class="out-cell">${sumAt(p.scores,front)}</td>`;
+      back.forEach(i => html += sCell(i));
+      html += `<td class="in-cell">${sumAt(p.scores,back)}</td>`;
+      html += `<td class="g-cell">${p.strokeGross}</td><td class="n-cell">${p.strokeNet}</td></tr>`;
+
+      // point row
+      const ptCell = i => {
+        const v = p.points[i];
+        const style = v>0 ? 'color:#15803d;font-weight:700' : 'color:#9ca3af;font-style:italic';
+        return `<td style="${style}">${v}</td>`;
+      };
+      html += '<tr><td class="row-sublabel" style="color:#15803d">point</td>';
+      front.forEach(i => html += ptCell(i));
+      html += `<td class="out-cell">${sumAt(p.points,front)}</td>`;
+      back.forEach(i => html += ptCell(i));
+      html += `<td class="in-cell">${sumAt(p.points,back)}</td>`;
+      html += `<td class="g-cell">${p.pointGross}</td><td class="n-cell">${p.pointNet}</td></tr>`;
+    });
+
+    // Legend row
+    html += `<tr><td colspan="2" style="text-align:left!important;font-size:.7rem;border:none">
+      <span><span style="display:inline-block;width:10px;height:10px;background:#ffd966;border:1px solid #b8960c;border-radius:2px;margin-right:3px;vertical-align:middle"></span> HCP applied</span>
+      <span style="margin-left:10px"><span style="display:inline-block;width:10px;height:10px;background:#fff;border:1px solid #999;border-bottom:3px solid #ea580c;border-radius:2px;margin-right:3px;vertical-align:middle"></span> Capped</span>
+      <span style="margin-left:12px"><span style="display:inline-block;width:10px;height:10px;background:#cde7f5;border:1px solid #4a7bc4;border-radius:2px;margin-right:3px;vertical-align:middle"></span> Gross</span>
+      <span style="margin-left:8px"><span style="display:inline-block;width:10px;height:10px;background:#e3d7f5;border:1px solid #7c3aed;border-radius:2px;margin-right:3px;vertical-align:middle"></span> Net</span>
+      <span style="margin-left:12px;color:var(--ink-faint)">Albatross 5 &middot; Eagle 4 &middot; Birdie 3 &middot; Par 2 &middot; Bogey 1 &middot; Double+ 0 (gross). Net re-totals after HCP strokes.</span>
+    </td><td colspan="22" style="border:none"></td></tr>`;
+
+    html += '</tbody>';
+    tbl.innerHTML = html;
+  }
+
+  function renderScorecard() {
+    const tbl = document.getElementById('excel-table');
+    if (!tbl) return;
+    const edWrap = document.getElementById('excel-wrap');
+    if (edWrap) edWrap.classList.toggle('edit-mode', editMode);
+
+    const sc      = activeCard();
+
+    // Stableford uses its own layout (stroke + point rows, Gross & Net totals).
+    if ((sc.mode || '') === 'stableford') { renderStablefordCard(sc, tbl); return; }
+
+    const L       = sc.labels || {};
+    const SHOW    = sc.show    || {};
+    const players = sc.players;
+    const keys    = Object.keys(players);
+    const PARc    = sc.par;
+    const HCPc    = sc.hcpIndex;
+
+    const mode     = sc.mode || 'skins';
+    const isSkins  = mode === 'skins';
+    const isPoints = mode === 'points';
+    const isTeam   = mode === 'teammatch';
+    const isRyder  = mode === 'rydermatch';
+    const SKV      = (sc.skins && sc.skins.values) || [];
+
+    const s0 = ((startHole || 1) - 1) % 18;
+    const skinValAt = i => SKV[((i - s0) % 18 + 18) % 18];
+
+    const shBar = document.getElementById('start-hole-bar');
+    if (shBar) shBar.style.display = isSkins ? 'flex' : 'none';
+    const b1 = document.getElementById('start-hole-1');
+    const b4 = document.getElementById('start-hole-4');
+    if (b1) b1.classList.toggle('active', startHole === 1);
+    if (b4) b4.classList.toggle('active', startHole === 4);
+
+    const rfBar = document.getElementById('ryder-format-bar');
+    if (rfBar) rfBar.style.display = isRyder ? 'flex' : 'none';
+    const rf9 = document.getElementById('ryder-fmt-9');
+    const rf6 = document.getElementById('ryder-fmt-6');
+    if (rf9) rf9.classList.toggle('active', ryderFormat === '9hole');
+    if (rf6) rf6.classList.toggle('active', ryderFormat === '6hole');
+
+    const skinRes = isSkins  ? computeSkins(sc, startHole) : null;
+    const ptsRes  = isPoints ? computePoints(sc) : null;
+    const tmRes   = isTeam   ? computeTeamMatch(sc) : null;
+    const ryRes   = isRyder  ? computeRyder(sc, ryderFormat) : null;
+
+    const front = Array.from({length:9},(_,i)=>i);
+    const back  = Array.from({length:9},(_,i)=>i+9);
+    const allH  = front.concat(back);
+
+    let html = '<colgroup><col style="width:92px"/><col style="width:92px"/></colgroup><tbody>';
+
+    if (isSkins && SHOW.skinsSeq) {
+      html += '<tr class="skins-seq-row"><td></td><td class="row-sublabel">'+ (L.skinsSeq||'Skins') +'</td>';
+      front.forEach(i => html += `<td>${skinValAt(i)}</td>`);
+      html += '<td class="out-cell"></td>';
+      back.forEach(i => html += `<td>${skinValAt(i)}</td>`);
+      html += '<td class="in-cell"></td><td class="g-cell"></td><td class="n-cell"></td></tr>';
+    }
+
+    const holeCell = i => (isSkins && (i+1) === startHole)
+      ? `<td style="background:#9575cd;color:#fff;font-weight:800">${i+1}</td>`
+      : `<td>${i+1}</td>`;
+    html += '<tr class="col-header"><td></td><td class="row-sublabel">'+ (L.hole||'Hole') +'</td>';
+    front.forEach(i => html += holeCell(i));
+    html += '<th class="out-cell">OUT</th>';
+    back.forEach(i => html += holeCell(i));
+    html += '<th class="in-cell">IN</th><th class="g-cell">Gross</th><th class="n-cell">Net</th></tr>';
+
+    html += '<tr class="par-row"><td></td><td class="row-sublabel">'+ (L.par||'Par') +'</td>';
+    front.forEach(i => html += `<td>${PARc[i]}</td>`);
+    const outPar = front.reduce((a,i)=>a+PARc[i],0);
+    html += `<td class="out-cell">${outPar}</td>`;
+    back.forEach(i => html += `<td>${PARc[i]}</td>`);
+    const inPar = back.reduce((a,i)=>a+PARc[i],0);
+    html += `<td class="in-cell">${inPar}</td><td class="g-cell">${outPar+inPar}</td><td class="n-cell">${outPar+inPar}</td></tr>`;
+
+    if (SHOW.holeHcp) {
+      html += '<tr class="hcp-row"><td></td><td class="row-sublabel">'+ (L.holeHcp||'Hole HCP') +'</td>';
+      front.forEach(i => html += `<td class="blue-text">${HCPc[i]}</td>`);
+      html += '<td class="out-cell"></td>';
+      back.forEach(i => html += `<td class="blue-text">${HCPc[i]}</td>`);
+      html += '<td class="in-cell"></td><td class="g-cell"></td><td class="n-cell"></td></tr>';
+    }
+
+    keys.forEach((pk, pIdx) => {
+      const p = players[pk];
+      const matchBg = i => {
+        if (!sc.pointBg) return '';
+        if (!sc.matchBlocks) return `background:${sc.pointBg};`;
+        const block = Math.floor(i / 3);
+        const isMatch = pIdx === 0 || block === (pIdx - 1) || block === (pIdx - 1 + 3);
+        return `background:${isMatch ? sc.pointBg : (sc.pointBgAlt || sc.pointBg)};`;
+      };
+      const strokeCell = i => {
+        const capped = isCapped(p.scores[i], PARc[i]);
+        const hasHcp = hcpStroke(i, p.hcp, HCPc) && !capped;   // capped → handicap removed
+        let cls = hasHcp ? 'hcp-applied' : '';
+        if (capped) cls += (cls ? ' ' : '') + 'capped';
+        const bg = hasHcp ? '' : matchBg(i);
+        const tip = capped ? ` title="Capped at ${holeCap(PARc[i])} — handicap removed"` : '';
+        return `<td class="${cls}" style="${bg}font-weight:800"${tip}>${p.scores[i]}</td>`;
+      };
+
+      html += '<tr>';
+      const teamColor = (() => {
+        if (!isRyder || !sc.teams) return 'var(--blue)';
+        for (const t of Object.values(sc.teams)) if (t.players.includes(pk)) return t.color || 'var(--blue)';
+        return 'var(--blue)';
+      })();
+      html += `<td rowspan="2" class="row-label-cell" style="color:${teamColor};padding:2px">${p.name}<br/><span style="font-size:.68rem;font-weight:700">hcp:${p.hcp}</span></td>`;
+      html += '<td class="row-sublabel">'+ (L.stroke||'stroke') +'</td>';
+      front.forEach(i => html += strokeCell(i));
+      const outG = front.reduce((a,i)=>a+p.scores[i],0);
+      html += `<td class="out-cell">${outG}</td>`;
+      back.forEach(i => html += strokeCell(i));
+      const inG = back.reduce((a,i)=>a+p.scores[i],0);
+      const grossTot = outG + inG;
+      const netTot   = allH.reduce((a,i)=>a+netScore(p.scores[i], PARc[i], hcpStroke(i, p.hcp, HCPc)), 0);
+      html += `<td class="in-cell">${inG}</td><td class="g-cell">${grossTot}</td><td class="n-cell">${netTot}</td></tr>`;
+
+      if (isSkins) {
+        const sw = skinRes.skinWins[pk];
+        html += '<tr><td class="row-sublabel" style="color:#d63384">'+ (L.skins||'skins') +'</td>';
+        front.forEach(i => html += `<td class="skins-val">${sw[i]}</td>`);
+        const outS = front.reduce((a,i)=>a+sw[i],0);
+        html += `<td class="out-cell skins-val">${outS}</td>`;
+        back.forEach(i => html += `<td class="skins-val">${sw[i]}</td>`);
+        const inS = back.reduce((a,i)=>a+sw[i],0);
+        html += `<td class="in-cell skins-val">${inS}</td><td class="g-cell">${outS+inS}</td><td class="n-cell">${outS+inS}</td></tr>`;
+      } else if (isPoints) {
+        const pv  = ptsRes.points[pk];        // net points (handicap applied)
+        const gv  = ptsRes.grossPoints[pk];   // gross points (displayed per hole, like Stableford)
+        const fmt = v => Number.isInteger(v) ? v : v.toFixed(1);
+        html += '<tr><td class="row-sublabel" style="color:#2563eb">'+ (L.points||'point') +'</td>';
+        front.forEach(i => html += `<td style="${matchBg(i)}color:${gv[i]>0?'#155724':'#9ca3af'};font-weight:700">${fmt(gv[i])}</td>`);
+        const outGp = front.reduce((a,i)=>a+gv[i],0);
+        html += `<td class="out-cell">${fmt(outGp)}</td>`;
+        back.forEach(i => html += `<td style="${matchBg(i)}color:${gv[i]>0?'#155724':'#9ca3af'};font-weight:700">${fmt(gv[i])}</td>`);
+        const inGp  = back.reduce((a,i)=>a+gv[i],0);
+        const netP  = pv.reduce((a,b)=>a+b,0);
+        html += `<td class="in-cell">${fmt(inGp)}</td><td class="g-cell">${fmt(outGp+inGp)}</td><td class="n-cell">${fmt(netP)}</td></tr>`;
+      } else if (isTeam) {
+        const mp  = tmRes.playerPts[pk];
+        const fmt = v => Number.isInteger(v) ? v : v.toFixed(1);
+        const col = i => mp[i] >= 1 ? '#155724' : (mp[i] > 0 ? '#b45309' : '#9ca3af');
+        html += '<tr><td class="row-sublabel" style="color:#7c3aed">'+ (L.match||'pt') +'</td>';
+        front.forEach(i => html += `<td style="${matchBg(i)}color:${col(i)};font-weight:700">${fmt(mp[i])}</td>`);
+        const outM = front.reduce((a,i)=>a+mp[i],0);
+        html += `<td class="out-cell">${fmt(outM)}</td>`;
+        back.forEach(i => html += `<td style="${matchBg(i)}color:${col(i)};font-weight:700">${fmt(mp[i])}</td>`);
+        const inM = back.reduce((a,i)=>a+mp[i],0);
+        html += `<td class="in-cell">${fmt(inM)}</td><td class="g-cell">${fmt(outM+inM)}</td><td class="n-cell">${fmt(outM+inM)}</td></tr>`;
+      } else if (isRyder) {
+        html += '<tr><td class="row-sublabel" style="color:#1d4ed8">'+ (L.points||'point') +'</td>';
+        front.forEach(i => {
+          const pVal = getRyderPlayerHolePoint(sc, ryderFormat, pk, i);
+          const cls = pVal > 0 ? 'pts-cell' : 'pts-zero';
+          html += `<td class="${cls}">${pVal}</td>`;
+        });
+        const outP = front.reduce((sum, i) => sum + getRyderPlayerHolePoint(sc, ryderFormat, pk, i), 0);
+        html += `<td class="out-cell">${outP % 1 === 0 ? outP : outP.toFixed(1)}</td>`;
+        back.forEach(i => {
+          const pVal = getRyderPlayerHolePoint(sc, ryderFormat, pk, i);
+          const cls = pVal > 0 ? 'pts-cell' : 'pts-zero';
+          html += `<td class="${cls}">${pVal}</td>`;
+        });
+        const inP = back.reduce((sum, i) => sum + getRyderPlayerHolePoint(sc, ryderFormat, pk, i), 0);
+        const totalP = outP + inP;
+        html += `<td class="in-cell">${inP % 1 === 0 ? inP : inP.toFixed(1)}</td>`;
+        html += `<td class="g-cell">${totalP % 1 === 0 ? totalP : totalP.toFixed(1)}</td><td class="n-cell">${totalP % 1 === 0 ? totalP : totalP.toFixed(1)}</td></tr>`;
+      }
+    });
+
+    if (isTeam && sc.teams && Object.keys(sc.teams).length) {
+      const fmt = v => Number.isInteger(v) ? v : v.toFixed(1);
+      for (const [tid, team] of Object.entries(sc.teams || {})) {
+        const tp = tmRes.teamPts[tid];
+        html += `<tr><td class="row-label-cell" style="color:${team.color||'var(--ink)'};padding:2px">${team.name}</td>`;
+        html += `<td class="row-sublabel" style="color:${team.color||'var(--ink)'}">points</td>`;
+        front.forEach(i => html += `<td style="background:#eef2ff;font-weight:800;color:${team.color||'var(--ink)'}">${fmt(tp[i])}</td>`);
+        const outT = front.reduce((a,i)=>a+tp[i],0);
+        html += `<td class="out-cell">${fmt(outT)}</td>`;
+        back.forEach(i => html += `<td style="background:#eef2ff;font-weight:800;color:${team.color||'var(--ink)'}">${fmt(tp[i])}</td>`);
+        const inT = back.reduce((a,i)=>a+tp[i],0);
+        html += `<td class="in-cell">${fmt(inT)}</td><td class="g-cell"></td><td class="n-cell">${fmt(outT+inT)}</td></tr>`;
+      }
+    }
+
+    if (isSkins && SHOW.carry) {
+      html += '<tr class="carry-row"><td></td><td class="row-sublabel" style="font-weight:400">'+ (L.carry||'Carry forwarded sum') +'</td>';
+      front.forEach(i => html += `<td>${skinRes.carryRow[i] || '0'}</td>`);
+      html += '<td class="out-cell"></td>';
+      back.forEach(i => html += `<td>${skinRes.carryRow[i] || '0'}</td>`);
+      html += '<td class="in-cell"></td><td class="g-cell"></td><td class="n-cell"></td></tr>';
+    }
+
+    html += `<tr><td colspan="2" style="text-align:left!important;font-size:.7rem;border:none">
+  <span>Cell : <span style="display:inline-block;width:10px;height:10px;background:#ffd966;border:1px solid #b8960c;border-radius:2px;margin-right:3px;vertical-align:middle"></span> HCP applied</span>
+  <span style="margin-left:10px"><span style="display:inline-block;width:10px;height:10px;background:#fff;border:1px solid #999;border-bottom:3px solid #ea580c;border-radius:2px;margin-right:3px;vertical-align:middle"></span> Capped (HCP removed)</span>
+  <span style="margin-left:12px"><span style="display:inline-block;width:10px;height:10px;background:#cde7f5;border:1px solid #4a7bc4;border-radius:2px;margin-right:3px;vertical-align:middle"></span> Gross</span>
+  <span style="margin-left:8px"><span style="display:inline-block;width:10px;height:10px;background:#e3d7f5;border:1px solid #7c3aed;border-radius:2px;margin-right:3px;vertical-align:middle"></span> Net (gross &minus; HCP strokes)</span>
+  ${isRyder ? `
+    <span id="ryder_cup_win_color" style="margin-left: 12px;">
+      <span style="display:inline-block;width:10px;height:10px;background:#dcfce7;border:1px solid #15803d;border-radius:2px;margin-right:3px;vertical-align:middle"></span> Win Point
+    </span>
+  ` : (isSkins) ? `
+    <span id="calcutta_start_color" style="margin-left: 12px;">
+      <span style="display:inline-block;width:10px;height:10px;background:#9a70cc;border:1px solid #6d28d9;border-radius:2px;margin-right:3px;vertical-align:middle"></span> Starting Hole
+    </span>
+  ` : ''}
+</td>
+<td colspan="22" style="border:none"></td>
+</tr>`;
+    html += '</tbody>';
+    tbl.innerHTML = html;
+  }
+
+  function updateScore(el) {
+    const pk = el.dataset.player;
+    const hi = parseInt(el.dataset.hole);
+    const v  = parseInt(el.value);
+    if (!isNaN(v) && v >= 1 && v <= 15) {
+      activeCard().players[pk].scores[hi] = v;
+      renderScorecard();
+    }
+  }
+
+  function toggleEditMode(el) {
+    editMode = el.checked;
+    const lbl = document.getElementById('mode-active-label');
+    if (lbl) lbl.classList.toggle('show', editMode);
+    renderScorecard();
+  }
+
+  function selectGameType(key, btnEl) {
+    document.querySelectorAll('#gt-selector .gt-btn').forEach(b=>b.classList.remove('active'));
+    const mainBtn = document.getElementById('gt-'+key);
+    if (mainBtn) mainBtn.classList.add('active');
+
+    const r = GAME_TYPES.types[key];
+    if (!r) return;
+
+    let html = `<div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--border)">
+      <div style="width:38px;height:38px;background:var(--green-soft);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:17px;color:${r.color}"><i class="bi ${r.icon}"></i></div>
+      <div><div style="font-weight:700;font-size:1.02rem;color:var(--ink)">${r.title}</div><div style="font-size:.8rem;color:var(--ink-muted);margin-top:2px">${r.desc}</div></div>
+    </div>`;
+
+    html += `<div style="margin-bottom:13px"><div style="font-size:.75rem;font-weight:700;color:var(--ink-muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:7px">Active Scorecard Rows</div>
+    <div style="display:flex;flex-wrap:wrap;gap:5px">${r.activeRows.map(row=>`<span class="badge b-green">${row}</span>`).join('')}</div></div>`;
+
+    r.sections.forEach(s=>{
+      html += `<div style="margin-bottom:13px"><div style="font-size:.85rem;font-weight:700;color:var(--brand);margin-bottom:7px;display:flex;align-items:center;gap:5px"><i class="bi ${s.icon}"></i> ${s.title}</div>
+      ${s.items.map(item=>`<div style="display:flex;align-items:flex-start;gap:7px;margin-bottom:5px;font-size:.8rem;color:var(--ink-muted)"><i class="bi bi-check-circle-fill" style="color:var(--brand);margin-top:2px;flex-shrink:0"></i><span>${item}</span></div>`).join('')}
+      </div>`;
+    });
+
+    document.getElementById('gt-rules-panel').innerHTML = html;
+
+    currentGameType = key;
+    const scName = document.getElementById('sc-gt-name');
+    if (scName) scName.textContent = r.title;
+    renderScorecard();
+  }
+
+  function showHoleTab(idx, el) {
+    document.querySelectorAll('#hole-walkthrough .tab-btn').forEach(b=>b.classList.remove('active'));
+    el.classList.add('active');
+    document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));
+    document.getElementById('wt-'+idx).classList.add('active');
+  }
+
+  document.addEventListener('DOMContentLoaded', ()=>{
+    selectGameType('progskins');
+  });
+</script>
+</body>
+</html>
