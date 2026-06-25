@@ -467,6 +467,12 @@
             <!--                        <span style="color:var(&#45;&#45;ink-faint)">(3 matches &middot; net &middot; win = 1, tie = &frac12;)</span>-->
             <span style="color:var(--ink-faint)">(3 matches &middot; net &middot; win = 1, tie = 0.5)</span>
           </div>
+          <!-- Vegas variant toggle -->
+          <div id="vegas-variant-bar" style="display:none;align-items:center;gap:8px;margin-bottom:12px;padding:8px 12px;background:var(--bg);border-radius:var(--radius);border:1px solid var(--border);flex-wrap:wrap;font-size:.78rem">
+            <span style="font-weight:700;color:var(--ink-muted)"><i class="bi bi-suit-spade-fill" style="color:#9333ea"></i> Mode:</span>
+            <button class="sh-btn active" data-variant="vegas" onclick="setVegasVariant('vegas')">Vegas</button>
+            <button class="sh-btn" data-variant="ultra_vegas" onclick="setVegasVariant('ultra_vegas')">Ultra Vegas</button>
+          </div>
           <!-- Scorecard Grid -->
           <div class="excel-wrap" id="excel-wrap">
             <table class="excel-table" id="excel-table"></table>
@@ -1042,6 +1048,9 @@
         hcpIndex: [13,3,9,15,5,1,11,17,7,8,18,2,4,10,14,6,16,12],
         show:{ holeHcp:true },
         labels:{ ...GAME_TYPES.defaults.labels },
+        pointBg:'#d9d9d9',
+        pointBgAlt:'#ffffff',
+        matchBlocks:true,
         sfPlayers:[
           { name:'Das 1', hcp:1, scores:[3,4,5,4,5,5,6,4,3,6,4,6,4,6,3,5,4,4], points:[0,0,1,11,29,19,54,0,12,0,21,0,0,0,30,0,0,0] },
           { name:'Das 2', hcp:2, scores:[4,5,3,5,4,5,5,4,6,4,4,5,5,6,6,5,4,3], points:[0,0,1,0,0,0,0,0,0,0,21,0,0,0,0,19,1,29] },
@@ -1051,42 +1060,114 @@
       }
     },
 
-    horse_race:{
-      title:'Horse Race', icon:'bi-trophy-fill', color:'#b45309',
-      desc:'Elimination shoot-out. On each hole the player with the worst net score is knocked out, until one player is left standing.',
-      activeRows:['Score','Points','Elimination'],
+    ultra_vegas:{
+      title:'Ultra Vegas', icon:'bi-suit-club-fill', color:'#7c3aed',
+      desc:'Enhanced Vegas format using the base course handicap. Each player scores points hole by hole based on their net score.',
+      activeRows:['Score','Putts','Points'],
       sections:[
-        {title:'How the Horse Race Works',icon:'bi-flag-fill',items:[
-          'All players begin "in the race".',
-          'After each hole, the player with the <strong>highest (worst) net score</strong> is eliminated (✗).',
-          'On a tie for worst, the player on the harder hole-HCP hole is knocked out (tiebreak).',
-          'The last player standing wins — the Net column shows where each player dropped out.'
+        {title:'How Ultra Vegas Scoring Works',icon:'bi-suit-club-fill',items:[
+          'Points are awarded per hole based on each player\'s <strong>net score</strong> (gross minus HCP stroke on that hole).',
+          'The point values shown are the hole-by-hole results with HCP already factored in.',
+          'The player with the <strong>most total points at the end wins</strong>.'
         ]}
       ],
-      scorecard: Object.assign(GAME_TYPES.clone(), {
-        mode:'horserace',
+      scorecard:{
+        mode:'vegas',
+        course:'Myrtle Beach',
+        par:      [5,5,3,4,3,4,5,4,3,4,4,4,4,3,4,5,3,5],
+        hcpIndex: [13,3,9,15,5,1,11,17,7,8,18,2,4,10,14,6,16,12],
         show:{ holeHcp:true },
-        labels:{ ...GAME_TYPES.defaults.labels }
-      })
+        labels:{ ...GAME_TYPES.defaults.labels },
+        pointBg:'#d9d9d9',
+        pointBgAlt:'#ffffff',
+        matchBlocks:true,
+        sfPlayers:[
+          { name:'Das 4', hcp:8, scores:[6,5,4,5,3,5,6,4,4,6,4,4,5,3,5,7,3,7], putts:[2,2,2,1,1,2,2,1,2,2,1,1,2,2,2,2,2,2], points:[0,0,10,12,20,0,41,11,0,0,20,29,19,0,10,0,0,0] },
+          { name:'Das 1', hcp:14, scores:[6,7,4,7,4,5,8,5,4,8,5,6,7,3,6,6,5,7], putts:[2,3,2,2,2,2,3,2,2,3,2,2,2,2,2,2,1,2], points:[0,0,10,0,0,9,0,0,0,0,20,29,0,20,0,12,9,1] },
+          { name:'Das 2', hcp:2, scores:[5,5,4,4,3,5,6,4,4,5,5,5,6,3,4,5,3,5], putts:[2,2,2,2,2,2,3,2,2,2,2,3,2,2,2,2,2,2], points:[0,21,0,12,20,0,0,0,0,31,0,0,19,0,10,12,9,1] },
+          { name:'Das 3', hcp:0, scores:[6,4,4,4,3,5,5,4,4,4,5,4,5,3,5,6,4,5], putts:[2,1,2,2,2,1,1,2,2,2,2,2,2,1,2,3,2,2], points:[0,21,0,0,0,9,41,11,0,31,0,0,0,20,0,0,0,0] }
+        ]
+      }
+    },
+
+    horse_race:{
+      title:'Horse Race', icon:'bi-trophy-fill', color:'#b45309',
+      desc:'27-hole Stableford-style scoring with three distinct formats: Hi-Lo (1-9), SIB (10-18), and Chapman (19-27).',
+      activeRows:['Score','Points'],
+      sections:[
+        {title:'How the Horse Race Works',icon:'bi-flag-fill',items:[
+          '27 holes divided into three 9-hole segments with different formats:',
+          '<strong>Holes 1-9 — Hi-Lo (High-Low)</strong>: The high and low scores on each hole are used for points.',
+          '<strong>Holes 10-18 — SIB (Sucker in the Bucket)</strong>: A special format where the "sucker" (worst score) is in the bucket.',
+          '<strong>Holes 19-27 — Chapman</strong>: Chapman format scoring.',
+          'Points are awarded per hole based on net score within each format.',
+          'The player with the <strong>most total points after 27 holes</strong> wins.'
+        ]}
+      ],
+      scorecard:{
+        mode:'horserace',
+        course:'Myrtle Beach',
+        par:[5,5,3,4,3,4,5,4,3,4,4,4,4,3,4,5,3,5,5,5,3,4,3,4,5,4,3],
+        show:{ holeHcp:false },
+        labels:{ ...GAME_TYPES.defaults.labels },
+        segLabels:['Hi-Lo','SIB','Chapman'],
+        playerBg:['#FFF4D3','#FFF4D3','#C9D6FA','#C9D6FA'],
+        sfPlayers:[
+          { name:'Player 1', hcp:0, scores:[6,5,4,5,3,6,6,4,4,6,5,3,4,4,6,5,5,5,4,6,5,5,4,6,5,3,7], bg1:[false,false,false,false,false,false,false,false,false,false,true,true,true,false,false,false,true,true,false,false,false,false,false,false,false,false,false], points:[0.5,0,0,1,0.5,1,0.5,0.5,0,0,1,1,1,0,0,0,0.5,0,1,0,0.5,1,0,0.5,0.5,0.5,0] },
+          { name:'Player 2', hcp:0, scores:[5,7,6,3,4,5,5,5,6,5,6,5,7,3,5,4,6,6,4,6,5,5,4,6,5,3,7], bg1:[false,false,false,false,false,false,false,false,false,true,false,false,false,true,true,true,false,false,false,false,false,false,false,false,false,false,false], points:[0.5,0,0,1,1,0.5,0.5,1,0,0,0,0,0,1,0,0.5,0,0,1,0,0.5,1,0,0.5,0.5,0.5,0] },
+          { name:'Player 3', hcp:0, scores:[5,5,4,6,3,5,5,4,3,5,6,5,5,5,4,4,5,6,5,5,5,6,3,6,5,3,5], bg2:[false,false,false,false,false,false,false,false,false,false,true,false,true,false,true,true,true,false,false,false,false,false,false,false,false,false,false], points:[0.5,1,1,0,0.5,0.5,0.5,0.5,1,0,0,0,0,0,1,0.5,0.5,0,0,1,0.5,0,1,0.5,0.5,0.5,1] },
+          { name:'Player 4', hcp:0, scores:[6,4,3,7,5,7,6,6,4,4,7,4,6,4,5,6,7,4,5,5,5,6,3,6,5,3,5], bg2:[false,false,false,false,false,false,false,false,false,true,false,true,false,true,false,false,false,true,false,false,false,false,false,false,false,false,false], points:[0.5,1,1,0,0,0,0.5,0,1,1,0,0,0,0,0,0,0,1,0,1,0.5,0,1,0.5,0.5,0.5,1] }
+        ]
+      }
     },
 
     wolf:{
       title:'Wolf', icon:'bi-moon-stars-fill', color:'#4338ca',
-      desc:'A rotating "Wolf" each hole goes it alone against the other three. Beat them all and the Wolf scores big; lose and everyone else scores.',
-      activeRows:['Score','Wolf points'],
+      desc:'Four-player Wolf format with Captain, Partner, and CH (Challenged) mechanics. Wolf points increment by 6 each time (max 18). Lowest-point player becomes Captain on the last 2 holes.',
+      activeRows:['Score','Points'],
       sections:[
-        {title:'How Wolf Works',icon:'bi-moon-stars-fill',items:[
-          'The Wolf rotates each hole in player order: Das 1 → 2 → 3 → 4 → repeat (shaded cell marks the Wolf).',
-          'Here the Wolf always plays "Lone Wolf" against the other three on NET score.',
-          'Lone Wolf has the best net on the hole → <span class="badge b-green">Wolf +3</span>. Otherwise each opponent scores <span class="badge b-blue">+1</span>.',
-          'Highest total after 18 holes wins.'
+        {title:'Wolf Scoring',icon:'bi-moon-stars-fill',items:[
+          'If the <strong>Wolf wins</strong>: earns <strong>6 points</strong> first time, <strong>12</strong> second time, <strong>18</strong> third time (increment of 6, max 18).',
+          'If the <strong>Wolf loses</strong>: opponents each earn <strong>6/6/6</strong> first time, <strong>12/12/12</strong> second time, <strong>18/18/18</strong> third time.',
+          'If there is a <strong>tie</strong>, no one gets points.',
+          'The 6-point increment is the default set from the backend. Max Wolf point = <strong>18</strong>.'
+        ]},
+        {title:'Captain & Partner',icon:'bi-person-fill',items:[
+          'Each hole has a <strong>Captain</strong> <span style="display:inline-block;width:10px;height:10px;background:#FF0000;vertical-align:middle;border-radius:2px"></span> and optionally a <strong>Partner</strong> <span style="display:inline-block;width:10px;height:10px;background:#22c55e;vertical-align:middle;border-radius:2px"></span>.',
+          'The <strong>lowest-point player</strong> on the 1-16 hole total column becomes Captain on the <strong>last 2 holes</strong> (17 & 18).',
+          'A hole marked <strong>CH</strong> <span style="display:inline-block;width:10px;height:10px;background:#c7d2fe;vertical-align:middle;border-radius:2px"></span> is "Challenged".',
+          '<strong>UnChallenged</strong> = <strong>1 point</strong> (hole win).',
+          '<strong>CH (Challenged)</strong> = <strong>1 + 1 = 2 points</strong> (1 for hole win + 1 extra for being challenged).'
+        ]},
+        {title:'Wolf Indicator',icon:'bi-fire',items:[
+          'Wolf rotation order: <strong>Das 4 → Das 2 → Das 3 → Das 1</strong>.',
+          'Cells with <strong>+W</strong> mark the Wolf hole.',
+          'Highest total points after 18 holes wins.'
         ]}
       ],
-      scorecard: Object.assign(GAME_TYPES.clone(), {
+      scorecard:{
         mode:'wolf',
+        course:'Myrtle Beach',
+        par:[4,3,4,3,4,4,3,5,5,3,4,3,4,3,4,3,4,4],
+        hcpIndex:[14,6,18,4,16,10,2,8,12,3,17,15,5,13,1,9,7,11],
         show:{ holeHcp:true },
-        labels:{ ...GAME_TYPES.defaults.labels }
-      })
+        showHcp:false,
+        labels:{ ...GAME_TYPES.defaults.labels },
+        segments:[[0,1,2,3,4,5,6,7,8],[9,10,11,12,13,14,15],[16,17]],
+        segLabels:['OUT','Total','IN'],
+        hideStrokeTotalsAt:[1],
+        cumulativeAt:[1],
+        hideParTotalsAt:[1],
+        strokeTotalRanges:[null, [0,15], [9,17]],
+        pointTotalRanges:[null, null, [9,17]],
+        chHoles:[true,true,false,false,false,false,false,false,false,true,false,false,true,false,false,false,false,false],
+        sfPlayers:[
+          { name:'Das 1', hcp:3, scores:[4,5,5,5,6,6,4,5,5,5,6,5,5,5,5,4,4,4], captainHoles:[false,false,false,true,false,false,false,true,false,false,false,true,false,false,false,true,false,false], partnerHoles:[false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false], wolfSuffix:["","","","w","","","","w","","","","w","","","","w","",""], points:[0,2,6,0,0,0,18,0,0,2,12,0,0,0,0,0,18,18] },
+          { name:'Das 4', hcp:4, scores:[5,3,4,5,4,5,6,5,4,4,4,4,4,5,5,4,4,4], captainHoles:[true,false,false,false,true,false,false,false,true,false,false,false,true,false,false,false,false,false], partnerHoles:[false,false,false,false,false,true,true,false,false,false,false,false,false,false,true,false,false,false], wolfSuffix:["","","","","w","w","w","","w","","","","","","","","",""], points:[0,2,6,0,6,0,0,0,18,2,12,18,2,0,1,0,18,18] },
+          { name:'Das 2', hcp:1, scores:[6,6,5,6,5,5,5,5,5,5,4,4,5,4,6,4,4,4], captainHoles:[false,true,false,false,false,true,false,false,false,true,false,false,false,true,false,false,false,false], partnerHoles:[false,false,false,false,false,false,false,false,false,false,false,false,true,false,false,false,false,false], wolfSuffix:["","","","","","","","","","","","","","w","","","",""], points:[0,0,6,0,0,0,18,0,0,0,12,18,2,6,0,0,18,18] },
+          { name:'Das 3', hcp:2, scores:[4,4,6,6,6,6,5,5,5,6,5,5,6,6,4,5,5,5], captainHoles:[false,false,true,false,false,false,true,false,false,false,true,false,false,false,true,false,true,true], partnerHoles:[true,true,false,false,false,false,false,false,false,true,false,false,false,false,false,false,false,false], wolfSuffix:["","","w","","","","","","","","w","","","","","","W","W"], points:[0,0,0,0,0,0,18,0,0,0,0,18,0,0,1,0,0,0] }
+        ]
+      }
     }
   };
 
@@ -1094,6 +1175,17 @@
   let currentGameType = 'progskins';
   let startHole = 1;
   let ryderFormat = '9hole';
+  let vegasVariant = 'vegas';
+
+  function setVegasVariant(v) {
+    vegasVariant = v;
+    document.querySelectorAll('#vegas-variant-bar .sh-btn').forEach(b => b.classList.toggle('active', b.dataset.variant === v));
+    currentGameType = v;
+    const r = GAME_TYPES.types[v];
+    const scName = document.getElementById('sc-gt-name');
+    if (scName) scName.textContent = r.title;
+    renderScorecard();
+  }
 
   function setStartHole(h) { startHole = h; renderScorecard(); }
   function setRyderFormat(f) { ryderFormat = f; renderScorecard(); }
@@ -1270,41 +1362,77 @@
 
     const PARc = sc.par, HCPc = sc.hcpIndex;
     const players = sc.sfPlayers || [];
-    const front = Array.from({length:9},(_,i)=>i);
-    const back  = Array.from({length:9},(_,i)=>i+9);
-    const allH  = front.concat(back);
+    const nHoles = PARc ? PARc.length : 18;
+    const segSize = 9;
+    const segs = sc.segments || Array.from({length:Math.ceil(nHoles / segSize)}, (_, si) => Array.from({length:segSize}, (_, i) => si * segSize + i));
+    const allH = [].concat(...segs);
+    const nSegs = segs.length;
+    const segLabels = sc.segLabels || (nHoles >= 27 ? ['OUT','IN','OUT'] : ['OUT','IN']);
+    const segCls = ['out-cell', 'in-cell', 'out-cell'];
     const sumAt = (arr, idx) => idx.reduce((a,i)=>a+arr[i],0);
     const fmt = v => (v === '' || v == null) ? '' : (Number.isInteger(v) ? v : v.toFixed(1));
     const showHcp = sc.showHcp !== false;        // when OFF: no yellow, and net = gross (no handicap)
     const showCap = sc.showCap !== false;        // when OFF: no cap marker (plain gross card)
     const accent  = sc.accent || '#0891b2';
     const ptLegend = sc.pointLegend || '';
+    const showTotals = sc.showTotals !== false;
     const blockBg      = sc.pointBg     || null;
     const blockBgAlt   = sc.pointBgAlt  || '#ffffff';
     const useMatchBlocks = sc.matchBlocks || false;
+
+    // For 27 holes: wider min-width so columns match 18-hole width, scrollbar appears
+    if (nHoles >= 27) {
+      tbl.style.minWidth = '1300px';
+      tbl.style.width = '';
+      tbl.style.tableLayout = '';
+    } else if (sc.mode === 'wolf') {
+      tbl.style.minWidth = '950px';
+      tbl.style.width = '';
+      tbl.style.tableLayout = '';
+    } else {
+      tbl.style.minWidth = '';
+      tbl.style.width = '';
+      tbl.style.tableLayout = '';
+    }
 
     let html = '<colgroup><col style="width:92px"/><col style="width:92px"/></colgroup><tbody>';
 
     // Hole header
     html += '<tr class="col-header"><td></td><td class="row-sublabel">Hole</td>';
-    front.forEach(i => html += `<td>${i+1}</td>`);
-    html += '<th class="out-cell">OUT</th>';
-    back.forEach(i => html += `<td>${i+1}</td>`);
-    html += '<th class="in-cell">IN</th><th class="g-cell">Gross</th><th class="n-cell">Net</th></tr>';
+    segs.forEach((seg, si) => {
+      seg.forEach(i => html += `<td>${i+1}</td>`);
+      html += `<th class="${segCls[si]}">${segLabels[si]}</th>`;
+    });
+    html += (showTotals ? '<th class="g-cell">Gross</th><th class="n-cell">Net</th>' : '') + '</tr>';
 
     // Par row
     html += '<tr class="par-row"><td></td><td class="row-sublabel">Par</td>';
-    front.forEach(i => html += `<td>${PARc[i]}</td>`);
-    html += `<td class="out-cell">${sumAt(PARc,front)}</td>`;
-    back.forEach(i => html += `<td>${PARc[i]}</td>`);
-    html += `<td class="in-cell">${sumAt(PARc,back)}</td><td class="g-cell">${sumAt(PARc,front)+sumAt(PARc,back)}</td><td class="n-cell"></td></tr>`;
+    segs.forEach((seg, si) => {
+      seg.forEach(i => html += `<td>${PARc[i]}</td>`);
+      const hidePar = sc.hideParTotalsAt && sc.hideParTotalsAt.includes(si);
+      if (hidePar) {
+        html += `<td class="${segCls[si]}"></td>`;
+      } else {
+        const str = sc.strokeTotalRanges && sc.strokeTotalRanges[si];
+        if (str) {
+          const rng = Array.from({length:str[1]-str[0]+1}, (_,j)=>str[0]+j);
+          html += `<td class="${segCls[si]}">${sumAt(PARc, rng)}</td>`;
+        } else {
+          html += `<td class="${segCls[si]}">${sumAt(PARc,seg)}</td>`;
+        }
+      }
+    });
+    html += (showTotals ? `<td class="g-cell">${sumAt(PARc,allH)}</td><td class="n-cell">${sumAt(PARc,allH)}</td>` : '') + '</tr>';
 
-    // Hole HCP row
-    html += '<tr class="hcp-row"><td></td><td class="row-sublabel">Hole HCP</td>';
-    front.forEach(i => html += `<td class="blue-text">${HCPc[i]}</td>`);
-    html += '<td class="out-cell"></td>';
-    back.forEach(i => html += `<td class="blue-text">${HCPc[i]}</td>`);
-    html += '<td class="in-cell"></td><td class="g-cell"></td><td class="n-cell"></td></tr>';
+    // Hole HCP row (only if hcpIndex data exists)
+    if (HCPc) {
+      html += '<tr class="hcp-row"><td></td><td class="row-sublabel">Hole HCP</td>';
+      segs.forEach((seg, si) => {
+        seg.forEach(i => html += `<td class="blue-text">${HCPc[i]}</td>`);
+        html += `<td class="${segCls[si]}"></td>`;
+      });
+      html += (showTotals ? '<td class="g-cell"></td><td class="n-cell"></td>' : '') + '</tr>';
+    }
 
     // Player rows: stroke + point
     players.forEach((p, pIdx) => {
@@ -1318,32 +1446,61 @@
       };
       const sCell = i => {
         const capped = showCap && isCapped(p.scores[i], PARc[i]);
-        const hasHcp = showHcp && hcpStroke(i, p.hcp, HCPc) && !capped;
+        const hasHcp = HCPc && showHcp && hcpStroke(i, p.hcp, HCPc) && !capped;
         let cls = hasHcp ? 'hcp-applied' : '';
         if (capped) cls += (cls ? ' ' : '') + 'capped';
         const tip = capped ? ` title="Capped at ${holeCap(PARc[i])}"` : '';
-        const bg = hasHcp ? '' : blockColor(i);
-        return `<td class="${cls}" style="${bg}font-weight:800"${tip}>${p.scores[i]}</td>`;
+        const isCap = p.captainHoles && p.captainHoles[i];
+        const isPartner = !isCap && p.partnerHoles && p.partnerHoles[i];
+        const bg = hasHcp ? '' : (isCap ? 'background:#FF0000;' : isPartner ? 'background:#22c55e;' : (p.bg1 && p.bg1[i] ? 'background:#FFF4D3;' : (p.bg2 && p.bg2[i] ? 'background:#C9D6FA;' : blockColor(i))));
+        let s = '' + p.scores[i];
+        if (p.wolfSuffix && p.wolfSuffix[i]) s += '+' + p.wolfSuffix[i];
+        return `<td class="${cls}" style="${bg}font-weight:800"${tip}>${s}</td>`;
       };
 
       // Totals: use explicit overrides when provided, else compute.
       const pointSum    = sumAt(p.points, allH);
       const strokeGross = (p.strokeGross != null) ? p.strokeGross : sumAt(p.scores, allH);
       const strokeNet   = (p.strokeNet != null) ? p.strokeNet
-                         : showHcp ? allH.reduce((a,i)=>a+netScore(p.scores[i], PARc[i], hcpStroke(i, p.hcp, HCPc)), 0)
+                         : (HCPc && showHcp) ? allH.reduce((a,i)=>a+netScore(p.scores[i], PARc[i], hcpStroke(i, p.hcp, HCPc)), 0)
                          : sumAt(p.scores, allH);   // no handicap → net = gross
       const pointGross  = (p.pointGross != null) ? p.pointGross : pointSum;
       const pointNet    = (p.pointNet   != null) ? p.pointNet   : pointSum;
 
       // stroke row
       html += '<tr>';
-      html += `<td rowspan="2" class="row-label-cell" style="color:${accent};padding:2px">${p.name}<br/><span style="font-size:.68rem;font-weight:700;color:var(--ink-muted)">hcp:${p.hcp}</span></td>`;
+      const pBg = sc.playerBg && sc.playerBg[pIdx] ? `background:${sc.playerBg[pIdx]};` : '';
+      html += `<td rowspan="${p.putts ? 3 : 2}" class="row-label-cell" style="${pBg}color:${accent};padding:2px">${p.name}<br/><span style="font-size:.68rem;font-weight:700;color:var(--ink-muted)">hcp:${p.hcp}</span></td>`;
       html += '<td class="row-sublabel">stroke</td>';
-      front.forEach(i => html += sCell(i));
-      html += `<td class="out-cell">${sumAt(p.scores,front)}</td>`;
-      back.forEach(i => html += sCell(i));
-      html += `<td class="in-cell">${sumAt(p.scores,back)}</td>`;
-      html += `<td class="g-cell">${fmt(strokeGross)}</td><td class="n-cell">${fmt(strokeNet)}</td></tr>`;
+      segs.forEach((seg, si) => {
+        seg.forEach(i => html += sCell(i));
+        const hide = sc.hideStrokeTotalsAt && sc.hideStrokeTotalsAt.includes(si);
+        const str = sc.strokeTotalRanges && sc.strokeTotalRanges[si];
+        if (hide) {
+          html += `<td class="${segCls[si]}"></td>`;
+        } else if (str) {
+          const rng = Array.from({length:str[1]-str[0]+1}, (_,j)=>str[0]+j);
+          html += `<td class="${segCls[si]}">${sumAt(p.scores, rng)}</td>`;
+        } else {
+          html += `<td class="${segCls[si]}">${sumAt(p.scores,seg)}</td>`;
+        }
+      });
+      html += (showTotals ? `<td class="g-cell">${fmt(strokeGross)}</td><td class="n-cell">${fmt(strokeNet)}</td>` : '') + '</tr>';
+
+      // putts row (optional)
+      if (p.putts) {
+        const puttCell = i => {
+          const v = p.putts[i];
+          const col = 'color:#0f3b5e;font-weight:700';
+          return `<td style="${blockColor(i)}${col}">${fmt(v)}</td>`;
+        };
+        html += '<tr><td class="row-sublabel" style="color:#0f3b5e">putts</td>';
+        segs.forEach((seg, si) => {
+          seg.forEach(i => html += puttCell(i));
+          html += `<td class="${segCls[si]}">${sumAt(p.putts,seg)}</td>`;
+        });
+        html += (showTotals ? `<td class="g-cell">${sumAt(p.putts,allH)}</td><td class="n-cell"></td>` : '') + '</tr>';
+      }
 
       // point row
       const ptCell = i => {
@@ -1352,21 +1509,43 @@
         return `<td style="${blockColor(i)}${col}">${fmt(v)}</td>`;
       };
       html += '<tr><td class="row-sublabel" style="color:#15803d">point</td>';
-      front.forEach(i => html += ptCell(i));
-      html += `<td class="out-cell">${fmt(sumAt(p.points,front))}</td>`;
-      back.forEach(i => html += ptCell(i));
-      html += `<td class="in-cell">${fmt(sumAt(p.points,back))}</td>`;
-      html += `<td class="g-cell">${fmt(pointGross)}</td><td class="n-cell">${fmt(pointNet)}</td></tr>`;
+      segs.forEach((seg, si) => {
+        seg.forEach(i => html += ptCell(i));
+        const ptr = sc.pointTotalRanges && sc.pointTotalRanges[si];
+        if (ptr) {
+          const rng = Array.from({length:ptr[1]-ptr[0]+1}, (_,j)=>ptr[0]+j);
+          html += `<td class="${segCls[si]}">${fmt(sumAt(p.points, rng))}</td>`;
+        } else {
+          const cumul = sc.cumulativeAt && sc.cumulativeAt.includes(si);
+          html += `<td class="${segCls[si]}">${fmt(cumul ? sumAt(p.points, allH.slice(0, seg[seg.length-1]+1)) : sumAt(p.points,seg))}</td>`;
+        }
+      });
+      html += (showTotals ? `<td class="g-cell">${fmt(pointGross)}</td><td class="n-cell">${fmt(pointNet)}</td>` : '') + '</tr>';
     });
+
+    // CH holes row (Wolf)
+    if (sc.chHoles) {
+      html += '<tr><td></td><td class="row-sublabel">CH</td>';
+      segs.forEach((seg, si) => {
+        seg.forEach(i => html += sc.chHoles[i] ? '<td style="background:#c7d2fe;font-weight:700">CH</td>' : '<td></td>');
+        html += `<td class="${segCls[si]}"></td>`;
+      });
+      html += (showTotals ? '<td class="g-cell"></td><td class="n-cell"></td>' : '') + '</tr>';
+    }
 
     // Legend row (HCP swatch only when handicap is applied)
     let leg = '';
-    if (showHcp) leg += '<span><span style="display:inline-block;width:10px;height:10px;background:#ffd966;border:1px solid #b8960c;border-radius:2px;margin-right:3px;vertical-align:middle"></span> HCP applied</span>';
+    if (showHcp && HCPc) leg += '<span><span style="display:inline-block;width:10px;height:10px;background:#ffd966;border:1px solid #b8960c;border-radius:2px;margin-right:3px;vertical-align:middle"></span> HCP applied</span>';
     if (showCap) leg += `<span style="${showHcp?'margin-left:10px':''}"><span style="display:inline-block;width:10px;height:10px;background:#fff;border:1px solid #999;border-bottom:3px solid #ea580c;border-radius:2px;margin-right:3px;vertical-align:middle"></span> Capped</span>`;
     leg += '<span style="margin-left:12px"><span style="display:inline-block;width:10px;height:10px;background:#cde7f5;border:1px solid #4a7bc4;border-radius:2px;margin-right:3px;vertical-align:middle"></span> Gross</span>';
     leg += '<span style="margin-left:8px"><span style="display:inline-block;width:10px;height:10px;background:#e3d7f5;border:1px solid #7c3aed;border-radius:2px;margin-right:3px;vertical-align:middle"></span> Net</span>';
+    if (players.some(p=>p.captainHoles)) leg += '<span style="margin-left:12px"><span style="display:inline-block;width:10px;height:10px;background:#FF0000;border:1px solid #cc0000;border-radius:2px;margin-right:3px;vertical-align:middle"></span> Captain</span>';
+    if (players.some(p=>p.partnerHoles)) leg += '<span style="margin-left:12px"><span style="display:inline-block;width:10px;height:10px;background:#22c55e;border:1px solid #16a34a;border-radius:2px;margin-right:3px;vertical-align:middle"></span> Partner</span>';
+    if (players.some(p=>p.bg1)) leg += '<span style="margin-left:12px"><span style="display:inline-block;width:10px;height:10px;background:#FFF4D3;border:1px solid #e6d5a0;border-radius:2px;margin-right:3px;vertical-align:middle"></span> Used Stroke</span>';
+    if (players.some(p=>p.bg2)) leg += '<span style="margin-left:12px"><span style="display:inline-block;width:10px;height:10px;background:#C9D6FA;border:1px solid #9aaeeb;border-radius:2px;margin-right:3px;vertical-align:middle"></span> Used Stroke</span>';
+    if (sc.chHoles) leg += '<span style="margin-left:12px"><span style="display:inline-block;width:10px;height:10px;background:#c7d2fe;border:1px solid #818cf8;border-radius:2px;margin-right:3px;vertical-align:middle"></span> Challenged</span>';
     if (ptLegend) leg += `<span style="margin-left:12px;color:var(--ink-faint)">${ptLegend}</span>`;
-    html += `<tr><td colspan="2" style="text-align:left!important;font-size:.7rem;border:none">${leg}</td><td colspan="22" style="border:none"></td></tr>`;
+    html += `<tr><td colspan="2" style="text-align:left!important;font-size:.7rem;border:none">${leg}</td><td colspan="${nHoles + nSegs + (showTotals ? 2 : 0)}" style="border:none"></td></tr>`;
 
     html += '</tbody>';
     tbl.innerHTML = html;
@@ -1771,6 +1950,17 @@
     currentGameType = key;
     const scName = document.getElementById('sc-gt-name');
     if (scName) scName.textContent = r.title;
+
+    // Show vegas variant bar only when vegas is selected
+    const vb = document.getElementById('vegas-variant-bar');
+    if (vb) {
+      vb.style.display = key === 'vegas' ? 'flex' : 'none';
+    }
+    if (key === 'vegas') {
+      vegasVariant = 'vegas';
+      vb.querySelectorAll('.sh-btn').forEach(b => b.classList.toggle('active', b.dataset.variant === 'vegas'));
+    }
+
     renderScorecard();
   }
 
