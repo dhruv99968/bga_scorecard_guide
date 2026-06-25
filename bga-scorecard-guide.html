@@ -313,8 +313,13 @@
         <a class="snav-link" href="#game-types" onclick="selectGameType('regular_skins')"><i class="bi bi-circle"></i> Regular Skins</a>
         <a class="snav-link" href="#game-types" onclick="selectGameType('calcutta')"><i class="bi bi-bank"></i> Calcutta</a>
         <a class="snav-link" href="#game-types" onclick="selectGameType('ryder')"><i class="bi bi-shield-fill"></i> Ryder Cup</a>
-        <a class="snav-link" href="#game-types" onclick="selectGameType('stableford')"><i class="bi bi-bar-chart-fill"></i> Stableford</a>
+        <a class="snav-link" href="#game-types" onclick="selectGameType('stableford')"><i class="bi bi-bar-chart-fill"></i> Modified Stableford</a>
         <a class="snav-link" href="#game-types" onclick="selectGameType('stroke')"><i class="bi bi-pencil-fill"></i> Stroke Play</a>
+        <a class="snav-link" href="#game-types" onclick="selectGameType('321milo')"><i class="bi bi-1-circle"></i> 321 Milo</a>
+        <a class="snav-link" href="#game-types" onclick="selectGameType('scramble')"><i class="bi bi-people"></i> 2-Man Scramble</a>
+        <a class="snav-link" href="#game-types" onclick="selectGameType('vegas')"><i class="bi bi-suit-spade"></i> Vegas</a>
+        <a class="snav-link" href="#game-types" onclick="selectGameType('horse_race')"><i class="bi bi-trophy"></i> Horse Race</a>
+        <a class="snav-link" href="#game-types" onclick="selectGameType('wolf')"><i class="bi bi-moon-stars"></i> Wolf</a>
       </div>
 
       <span class="snav-label" style="margin-top:6px">Live Scorecard</span>
@@ -423,8 +428,13 @@
             <button class="gt-btn" id="gt-regular_skins" onclick="selectGameType('regular_skins',this)"><i class="bi bi-circle-fill"></i>Regular Skins<span class="gt-sub">Fixed value</span></button>
             <button class="gt-btn" id="gt-calcutta" onclick="selectGameType('calcutta',this)"><i class="bi bi-bank"></i>Calcutta<span class="gt-sub">Auction+Skins</span></button>
             <button class="gt-btn" id="gt-ryder" onclick="selectGameType('ryder',this)"><i class="bi bi-shield-fill"></i>Ryder Cup<span class="gt-sub">Team match</span></button>
-            <button class="gt-btn" id="gt-stableford" onclick="selectGameType('stableford',this)"><i class="bi bi-bar-chart-fill"></i>Stableford<span class="gt-sub">Points only</span></button>
+            <button class="gt-btn" id="gt-stableford" onclick="selectGameType('stableford',this)"><i class="bi bi-bar-chart-fill"></i>Mod. Stableford<span class="gt-sub">Net points + HCP</span></button>
             <button class="gt-btn" id="gt-stroke" onclick="selectGameType('stroke',this)"><i class="bi bi-pencil-fill"></i>Stroke Play<span class="gt-sub">Lowest total</span></button>
+            <button class="gt-btn" id="gt-321milo" onclick="selectGameType('321milo',this)"><i class="bi bi-1-circle-fill"></i>321 Milo<span class="gt-sub">Rank points</span></button>
+            <button class="gt-btn" id="gt-scramble" onclick="selectGameType('scramble',this)"><i class="bi bi-people-fill"></i>2-Man Scramble<span class="gt-sub">Best ball</span></button>
+            <button class="gt-btn" id="gt-vegas" onclick="selectGameType('vegas',this)"><i class="bi bi-suit-spade-fill"></i>Vegas<span class="gt-sub">Team number</span></button>
+            <button class="gt-btn" id="gt-horse_race" onclick="selectGameType('horse_race',this)"><i class="bi bi-trophy-fill"></i>Horse Race<span class="gt-sub">Elimination</span></button>
+            <button class="gt-btn" id="gt-wolf" onclick="selectGameType('wolf',this)"><i class="bi bi-moon-stars-fill"></i>Wolf<span class="gt-sub">Lone wolf</span></button>
           </div>
           <!-- Rules panel -->
           <div id="gt-rules-panel"></div>
@@ -834,54 +844,247 @@
     },
 
     stableford:{
-      title:'Stableford', icon:'bi-bar-chart-fill', color:'#0891b2',
-      desc:'Pure points format — most Stableford points wins. Double Eagle / Albatross = 5, Eagle=4, Birdie=3, Par=2, Bogey=1, Double+=0 (scored on gross). The Net column re-totals after handicap strokes.',
-      activeRows:['Score','Points','Gross total','Net total'],
+      title:'Modified Stableford', icon:'bi-bar-chart-fill', color:'#0891b2',
+      desc:'Modified Stableford — every hole earns you points based on your score versus par, and whoever has the most points wins. A bad hole only costs you 0 points, it never goes negative. The yellow holes just show where a player would normally get a handicap stroke. At the very end, each player’s handicap number is simply added on top of their points to get their final Net total.',
+      activeRows:['Score','Points (gross)','Total'],
       sections:[
-        {title:'Points System',icon:'bi-star-fill',items:[
-          'Double Eagle / Albatross = 5, Eagle = 4, Birdie = 3, Par = 2, Bogey = 1, Double bogey or worse = 0.',
-          'Per-hole points are scored on the gross score vs par.',
-          'The Net column re-totals points after each player\'s handicap strokes are applied to their hardest holes (yellow cells).',
-          'Highest Net total wins the Stableford.'
+        {title:'What is Stableford?',icon:'bi-info-circle-fill',items:[
+          'Instead of counting your strokes, you earn <strong>points</strong> on every hole, based on how good or bad your score was compared to par.',
+          'A bad hole can’t ruin your round — the worst you can get is <strong>0 points</strong>. Then you just move to the next hole.',
+          'Add up your points from all 18 holes. The player with the <strong>most points wins</strong> (it’s the opposite of stroke play, where fewer is better).'
+        ]},
+        {title:'Points per hole (Modified Stableford)',icon:'bi-star-fill',items:[
+          'Albatross = <strong>5</strong> points, Eagle = <strong>4</strong>, Birdie = <strong>3</strong>, Par = <strong>2</strong>, Bogey = <strong>1</strong>, anything worse than Bogey = <strong>0</strong>.',
+          '“Modified” just means this points scale is a little different from the classic one — good holes pay off more.',
+          'Classic Stableford normally uses Bogey 1, Par 2, Birdie 3, Eagle 4. This version keeps that same idea and just adds 5 points for an Albatross.'
+        ]},
+        {title:'About the yellow handicap holes',icon:'bi-flag-fill',items:[
+          'A <span style="background:#ffd966;padding:0 4px;border-radius:3px">yellow</span> hole just marks where a player would normally get a handicap stroke (based on how hard the hole is and the player’s handicap number).',
+          '<strong>But the yellow does not change the points.</strong> Every hole’s points come straight from the player’s actual (gross) score — handicap is not used hole by hole.',
+          'So a yellow hole does not hand out an extra point. It is only there to <strong>show</strong> where a stroke would normally go — it has no effect on the scoring.',
+          'Handicap is used, just not hole by hole. At the end of the round, each player’s <strong>handicap number is simply added on top of their points total</strong> to get their <strong>Net total</strong>. For example, if a player scores 28 points and their handicap is 4, their Net total is <strong>32</strong>.'
         ]}
       ],
-      scorecard:{
-        mode:'stableford',
+      scorecard: {
+        mode:'points',
         course:'Myrtle Beach',
         par:      [4,3,4,3,4,4,3,5,5,3,4,3,4,3,4,3,4,4],
         hcpIndex: [14,6,18,4,16,10,2,8,12,3,17,15,5,13,1,9,7,11],
+        points:{ albatross:5, eagle:4, birdie:3, par:2, bogey:1, bogeyOrWorse:0 },
+        hcpInPoints:false,        // yellow is display-only; per-hole points are scored on gross. Net = Gross + player's hcp (flat add), not per-hole.
         show:{ holeHcp:true },
         labels:{ ...GAME_TYPES.defaults.labels },
-        // Stableford-specific data (matches the BGA Excel Stableford tab).
-        // Per-hole points are gross; strokeNet/pointNet are stored explicitly to match the sheet.
-        sfPlayers:[
-          { name:'Das 1', hcp:3,
-              scores:[5,4,5,4,5,5,4,3,5, 4,4,4,5,4,7,5,6,6], strokeGross:85, strokeNet:85,
-              points:[1,1,1,1,1,1,1,4,2, 1,2,1,1,1,0,0,0,0], pointGross:19, pointNet:22 },
-            { name:'Das 4', hcp:1,
-              scores:[3,3,4,4,5,5,5,5,4, 5,5,4,5,5,8,7,3,5], strokeGross:85, strokeNet:84,
-              points:[3,2,2,1,1,1,0,2,3, 0,1,1,1,0,0,0,3,1], pointGross:22, pointNet:23 },
-            { name:'Das 2', hcp:2,
-              scores:[4,4,3,3,4,4,4,4,3, 3,3,5,5,6,5,4,4,5], strokeGross:73, strokeNet:73,
-              points:[2,1,3,2,2,2,1,3,4, 2,3,0,1,0,1,1,2,1], pointGross:31, pointNet:33 },
-            { name:'Das 3', hcp:4,
-              scores:[4,4,5,6,2,2,5,5,5, 5,4,5,3,3,5,4,5,4], strokeGross:76, strokeNet:76,
-              points:[2,1,1,0,4,4,0,2,2, 0,2,0,3,2,1,1,1,2], pointGross:28, pointNet:32 }
-        ]
+        // Player order/handicaps/scores per the BGA Stableford sheet (Das 1, 4, 2, 3).
+        players:{
+          J:{ name:'Das 1', hcp:3, scores:[5,4,5,4,5,5,4,3,5, 4,4,4,5,4,7,5,6,6] },
+          D:{ name:'Das 4', hcp:1, scores:[3,3,4,4,5,5,5,5,4, 5,5,4,5,5,8,7,3,5] },
+          C:{ name:'Das 2', hcp:2, scores:[4,4,3,3,4,4,4,4,3, 3,3,5,5,6,5,4,4,5] },
+          E:{ name:'Das 3', hcp:4, scores:[4,4,5,6,2,2,5,5,5, 5,4,5,3,3,5,4,5,4] }
+        }
       }
     },
 
     stroke:{
       title:'Stroke Play', icon:'bi-pencil-fill', color:'#0f172a',
-      desc:'Lowest total strokes wins. Shown here with a points row for reference.',
-      activeRows:['Score (TOTAL = result)','Points'],
+      desc:'The classic game and the easiest to understand — just count your shots. Add up every stroke over 18 holes and the lowest total wins. No handicap is used here, so your Gross and Net are the same.',
+      activeRows:['Score (lowest total wins)','Points'],
       sections:[
-        {title:'Rules',icon:'bi-flag-fill',items:['Count every stroke on every hole.','Lowest gross (or net) total wins.','NET = Gross minus handicap allowance.']}
+        {title:'How Stroke Play works',icon:'bi-flag-fill',items:[
+          'This is the simplest game in golf — you just count your shots.',
+          'Write down how many strokes you take on each hole.',
+          'Add up all 18 holes to get your total. The <strong>lowest total wins</strong>.',
+          'On the card, OUT is holes 1–9, IN is holes 10–18, and the two add together to make your Gross total.',
+          'Alongside the stroke total, every hole is also a mini contest for the <strong>points row</strong> — see “How the points row is scored” below for how that’s decided.'
+        ]},
+        {title:'Handicap',icon:'bi-info-circle-fill',items:[
+          'No handicap is used in this game, so there are <strong>no yellow holes</strong> and your <strong>Net total is the same as your Gross total</strong>.',
+          'The player with the fewest strokes wins — handicap never enters the calculation.'
+        ]},
+        {title:'How the points row is scored',icon:'bi-calculator-fill',items:[
+          'Each hole is its own mini-contest: whoever has the <strong>fewest strokes</strong> on that hole wins it.',
+          'The hole winner earns <strong>1 point</strong>; every other player on that hole earns 0.',
+          'If two or more players <strong>tie</strong> for the fewest strokes on a hole, the point is shared — each tied player gets <strong>0.5</strong> instead of a clean 0/1.',
+          'Each hole’s points are added into OUT (holes 1–9) and IN (holes 10–18), and the round total appears in the <strong>Net</strong> column.',
+          'These points are scored on the <strong>gross</strong> score (no handicap), the same as the rest of this card.',
+          'They are for reference only and do not change the result — fewest total strokes still wins the round.'
+        ]}
+      ],
+      scorecard:{
+        mode:'points',
+        course:'Myrtle Beach',
+        par:      [4,3,4,3,4,4,3,5,5,3,4,3,4,3,4,3,4,4],
+        hcpIndex: [14,6,18,4,16,10,2,8,12,3,17,15,5,13,1,9,7,11],
+        show:{ holeHcp:true },
+        labels:{ ...GAME_TYPES.defaults.labels },
+        showHcp:false,            // gross game — no handicap, no yellow
+        showCap:false,            // plain stroke count
+        accent:'#0f172a',
+        pointLegend:'Fewest gross strokes on a hole wins 1 point; a tie for fewest is split 0.5 / 0.5. Lowest stroke total still wins the round — the point row is shown for reference and its total appears in the Net column.',
+        // Explicit scores + points per your scoring system. No handicap → Net stroke total = Gross.
+        sfPlayers:[
+          { name:'Das 1', hcp:3,
+            scores:[5,4,5,4,5,5,4,3,5, 4,4,4,5,4,7,5,6,6],
+            points:[0,0,0,0,0,0,0.5,1,0, 0,0,0.5,0,0,0,0,0,0], pointGross:'' },
+          { name:'Das 4', hcp:1,
+            scores:[3,3,4,4,5,5,5,5,4, 5,5,4,5,5,8,7,3,5],
+            points:[1,1,0,0,0,0,0,0,0, 0,0,0.5,0,0,0,0,1,0], pointGross:'' },
+          { name:'Das 2', hcp:2,
+            scores:[4,4,3,3,4,4,4,4,3, 3,3,5,5,6,5,4,4,5],
+            points:[0,0,1,1,0,0,0.5,0,1, 1,1,0,0,0,0.5,0.5,0,0], pointGross:'' },
+          { name:'Das 3', hcp:4,
+            scores:[4,4,5,6,2,2,5,5,5, 5,4,5,3,3,5,4,5,4],
+            points:[0,0,0,0,1,1,0,0,0, 0,0,0,1,1,0.5,0.5,0,1], pointGross:'' }
+        ]
+      }
+    },
+
+    "321milo":{
+      title:'321 Milo', icon:'bi-1-circle-fill', color:'#db2777',
+      desc:'Every hole gives out points. Best score gets the most points, worst score gets the least. Add up your points after 18 holes — most points wins.',
+      activeRows:['Score','321 rank points'],
+      sections:[
+        {title:'How Many Points Per Hole?',icon:'bi-sort-numeric-down',items:[
+          '4 players play, so every hole has 4 spots. Each spot is always worth the same points:',
+          '<span class="badge b-green">1st place = 3 points</span> &nbsp; <span class="badge b-blue">2nd place = 2 points</span> &nbsp; <span class="badge b-yellow">3rd place = 1 point</span> &nbsp; <span class="badge b-gray">4th place = 0 points</span>',
+          'Best score on the hole = 3 points. Worst score on the hole = 0 points.',
+          'Every hole gives out 6 points in total (3 + 2 + 1 + 0 = 6), shared between the 4 players.'
+        ]},
+        {title:'What Happens on a Tie?',icon:'bi-people-fill',items:[
+          'Sometimes two or more players get the same score on a hole. That\'s a tie.',
+          '<strong>The rule: add up the points for the tied spots, then split that number evenly.</strong>',
+          '<u>Example:</u> Two players tie for 1st. 1st (3) + 2nd (2) = 5 points. Split between 2 players = <strong>2.5 points each</strong>.',
+          '<u>Example:</u> Three players tie, one player wins clean. The winner gets all 3 points. The other three share 2 + 1 + 0 = 3 points, so <strong>1 point each</strong>.',
+          '<u>Example:</u> All 4 players tie. They share all 6 points equally — <strong>1.5 points each</strong>.'
+        ]},
+        {title:'Why We Use Net Score',icon:'bi-calculator-fill',items:[
+          'We rank players by NET score, not raw score. Net score = your score minus your handicap stroke (if you get one on that hole).',
+          'This makes the game fair, since not everyone is the same skill level.',
+          'The "Hole HCP" row on the scorecard shows the hardest holes first — that\'s where handicap strokes get used first.'
+        ]},
+        {title:'How to Win',icon:'bi-trophy-fill',items:[
+          'Add up your points from all 18 holes. You\'ll see your running total in the "Net" column.',
+          'Most points after 18 holes wins.'
+        ]},
+        {title:'Accelerator',icon:'bi-fire',items:[
+          'Holes 2, 7, and 12 are special bonus holes. They\'re marked in orange on the scorecard.',
+          '<strong>On these holes, the points can double.</strong> This happens when all 4 players click <strong>(O)</strong> — the fairway mark — on a par-3 hole.'
+        ]}
       ],
       scorecard: Object.assign(GAME_TYPES.clone(), {
-        mode:'points',
-        points:{ ...GAME_TYPES.defaults.points },
-        show:{ ...GAME_TYPES.defaults.show },
+        mode:'rankpoints',
+        rankPoints:[3,2,1,0],
+        doubleHoles:[2,7,12],
+        show:{ holeHcp:true },
+        labels:{ ...GAME_TYPES.defaults.labels },
+        pointBg:'#d9d9d9',
+        pointBgAlt:'#ffffff',
+        matchBlocks:true
+      })
+    },
+
+    scramble:{
+      title:'2-Man Scramble', icon:'bi-people-fill', color:'#0d9488',
+      desc:'Two-player teams. Both partners play and the better ball counts as the team score on each hole. Lowest team total wins.',
+      activeRows:['Score','Points'],
+      sections:[
+          {title:'Team Rotation (Every 3 Holes)',icon:'bi-arrow-repeat',items:[
+            'Holes 1-3 &amp; 10-12: <strong>Team A</strong> (Das4 &amp; Das1) vs <strong>Team B</strong> (Das2 &amp; Das3)',
+            'Holes 4-6 &amp; 13-15: <strong>Team A</strong> (Das4 &amp; Das3) vs <strong>Team B</strong> (Das1 &amp; Das2)',
+            'Holes 7-9 &amp; 16-18: <strong>Team A</strong> (Das4 &amp; Das2) vs <strong>Team B</strong> (Das1 &amp; Das3)',
+            'Every 3 holes your partner changes — you play with everyone in your group.'
+          ]},
+         {title:'How the Teams Work',icon:'bi-people-fill',items:[
+            '<strong>Team 1:</strong> Das1 &amp; Das2 &nbsp;|&nbsp; <strong>Team 2:</strong> Das3 &amp; Das4.',
+            'Every hole, both partners tee off. The team picks the <strong>best of the two shots</strong>, and both play their next shot from there.',
+            'This continues until the hole is finished. The team\'s score is what it took using the best ball each time.',
+            'At the end of the hole, whoever had the <strong>lower team score wins the hole</strong>.'
+          ]},
+          {title:'Points per Hole (Team-Based)',icon:'bi-star-fill',items:[
+            '<span class="badge b-green">Team wins the hole</span> → <strong>both players</strong> on the winning team get <strong>1 pt each</strong>. That\'s 2 total points to the team.',
+            '<span class="badge b-blue">Hole is tied</span> → all 4 players get <strong>0.5 pts each</strong>. Both teams get 1 point total.',
+            'This means on every hole, <strong>exactly 2 points are handed out in total</strong> — 1 per team on a tie, or 2 to the winning team on a win.'
+          ]},
+      ],
+      scorecard:{
+        mode:'scramble',
+        course:'Myrtle Beach',
+        par:      [4,3,4,3,4,4,3,5,5,3,4,3,4,3,4,3,4,4],
+        hcpIndex: [14,6,18,4,16,10,2,8,12,3,17,15,5,13,1,9,7,11],
+        show:{ holeHcp:true },
+        labels:{ ...GAME_TYPES.defaults.labels },
+        pointBg:'#d9d9d9',
+        pointBgAlt:'#ffffff',
+        matchBlocks:true,
+        sfPlayers:[
+          { name:'Das4', hcp:3, scores:[5,4,5,4,5,5,4,3,5,4,4,4,3,3,5,4,4,5], points:[0,0.5,0,0.5,0,0,1,1,0,0,0,1,1,1,0.5,0.5,1,0] },
+          { name:'Das1', hcp:1, scores:[5,4,5,3,4,4,5,5,4,4,4,4,5,6,5,4,5,4], points:[0,0.5,0,0.5,1,1,0,0,1,0,0,1,0,0,0.5,0.5,0,1] },
+          { name:'Das2', hcp:2, scores:[4,4,3,3,4,4,4,3,5,3,3,5,5,6,5,4,4,5], points:[1,0.5,1,0.5,1,1,1,1,0,1,1,0,0,0,0.5,0.5,1,0] },
+          { name:'Das3', hcp:4, scores:[4,4,3,4,5,5,5,5,4,3,3,5,3,3,5,4,5,4], points:[1,0.5,1,0.5,0,0,0,0,1,1,1,0,1,1,0.5,0.5,0,1] }
+        ]
+      }
+    },
+
+    vegas:{
+      title:'Vegas', icon:'bi-suit-spade-fill', color:'#9333ea',
+      desc:'Each player scores points hole by hole based on their net score with HCP applied. The player with the most points after 18 holes wins.',
+      activeRows:['Score','Points'],
+      sections:[
+        {title:'How Vegas Scoring Works',icon:'bi-suit-spade-fill',items:[
+          'Points are awarded per hole based on each player\'s <strong>net score</strong> (gross minus HCP stroke on that hole).',
+          'The point values shown are the hole-by-hole results with HCP already factored in.',
+          'The player with the <strong>most total points at the end wins</strong>.'
+        ]}
+      ],
+      scorecard:{
+        mode:'vegas',
+        course:'Myrtle Beach',
+        par:      [4,3,4,3,4,4,3,5,5,3,4,3,4,3,4,3,4,4],
+        hcpIndex: [13,3,9,15,5,1,11,17,7,8,18,2,4,10,14,6,16,12],
+        show:{ holeHcp:true },
+        labels:{ ...GAME_TYPES.defaults.labels },
+        sfPlayers:[
+          { name:'Das 1', hcp:1, scores:[3,4,5,4,5,5,6,4,3,6,4,6,4,6,3,5,4,4], points:[0,0,1,11,29,19,54,0,12,0,21,0,0,0,30,0,0,0] },
+          { name:'Das 2', hcp:2, scores:[4,5,3,5,4,5,5,4,6,4,4,5,5,6,6,5,4,3], points:[0,0,1,0,0,0,0,0,0,0,21,0,0,0,0,19,1,29] },
+          { name:'Das 3', hcp:3, scores:[4,3,6,6,5,4,3,5,4,5,6,4,4,5,4,5,5,6], points:[0,30,0,0,0,0,54,0,12,60,0,32,0,0,0,0,0,0] },
+          { name:'Das 4', hcp:4, scores:[4,5,4,5,3,4,4,5,4,4,6,4,6,5,5,4,5,6], points:[0,30,0,11,29,19,0,0,0,60,0,32,0,0,30,19,1,29] }
+        ]
+      }
+    },
+
+    horse_race:{
+      title:'Horse Race', icon:'bi-trophy-fill', color:'#b45309',
+      desc:'Elimination shoot-out. On each hole the player with the worst net score is knocked out, until one player is left standing.',
+      activeRows:['Score','Points','Elimination'],
+      sections:[
+        {title:'How the Horse Race Works',icon:'bi-flag-fill',items:[
+          'All players begin "in the race".',
+          'After each hole, the player with the <strong>highest (worst) net score</strong> is eliminated (✗).',
+          'On a tie for worst, the player on the harder hole-HCP hole is knocked out (tiebreak).',
+          'The last player standing wins — the Net column shows where each player dropped out.'
+        ]}
+      ],
+      scorecard: Object.assign(GAME_TYPES.clone(), {
+        mode:'horserace',
+        show:{ holeHcp:true },
+        labels:{ ...GAME_TYPES.defaults.labels }
+      })
+    },
+
+    wolf:{
+      title:'Wolf', icon:'bi-moon-stars-fill', color:'#4338ca',
+      desc:'A rotating "Wolf" each hole goes it alone against the other three. Beat them all and the Wolf scores big; lose and everyone else scores.',
+      activeRows:['Score','Wolf points'],
+      sections:[
+        {title:'How Wolf Works',icon:'bi-moon-stars-fill',items:[
+          'The Wolf rotates each hole in player order: Das 1 → 2 → 3 → 4 → repeat (shaded cell marks the Wolf).',
+          'Here the Wolf always plays "Lone Wolf" against the other three on NET score.',
+          'Lone Wolf has the best net on the hole → <span class="badge b-green">Wolf +3</span>. Otherwise each opponent scores <span class="badge b-blue">+1</span>.',
+          'Highest total after 18 holes wins.'
+        ]}
+      ],
+      scorecard: Object.assign(GAME_TYPES.clone(), {
+        mode:'wolf',
+        show:{ holeHcp:true },
         labels:{ ...GAME_TYPES.defaults.labels }
       })
     }
@@ -948,19 +1151,22 @@
   function computePoints(sc) {
     const keys = Object.keys(sc.players);
     const cfg  = sc.points || { albatross:3, eagle:2, birdie:1, par:0.5, bogeyOrWorse:0 };
+    const bogey = (cfg.bogey != null) ? cfg.bogey : cfg.bogeyOrWorse;   // distinct bogey tier (Modified Stableford)
     const score = diff => diff >= 3 ? cfg.albatross
                         : diff === 2 ? cfg.eagle
                         : diff === 1 ? cfg.birdie
                         : diff === 0 ? cfg.par
+                        : diff === -1 ? bogey
                         : cfg.bogeyOrWorse;
-    const pts      = {};   // per-hole NET points (displayed)
+    const pts      = {};   // per-hole points shown
     const grossPts = {};   // per-hole GROSS points (capped score, no handicap)
+    const useHcpInPoints = sc.hcpInPoints !== false;   // when false: points ignore handicap (yellow is display-only)
     keys.forEach(k => { pts[k] = new Array(18).fill(0); grossPts[k] = new Array(18).fill(0); });
     for (let i = 0; i < 18; i++) {
       keys.forEach(k => {
         const p      = sc.players[k];
         const capped = Math.min(p.scores[i], holeCap(sc.par[i]));
-        const net    = netScore(p.scores[i], sc.par[i], hcpStroke(i, p.hcp, sc.hcpIndex));
+        const net    = useHcpInPoints ? netScore(p.scores[i], sc.par[i], hcpStroke(i, p.hcp, sc.hcpIndex)) : capped;
         pts[k][i]      = score(sc.par[i] - net);
         grossPts[k][i] = score(sc.par[i] - capped);
       });
@@ -1056,7 +1262,7 @@
 
   // ── Dedicated Stableford renderer (stroke + point rows, Gross / Net totals) ──
   function renderStablefordCard(sc, tbl) {
-    // Hide skins / ryder control bars — not relevant for Stableford
+    // Hide skins / ryder control bars — not relevant for these cards
     const shBar = document.getElementById('start-hole-bar');
     if (shBar) shBar.style.display = 'none';
     const rfBar = document.getElementById('ryder-format-bar');
@@ -1066,7 +1272,16 @@
     const players = sc.sfPlayers || [];
     const front = Array.from({length:9},(_,i)=>i);
     const back  = Array.from({length:9},(_,i)=>i+9);
+    const allH  = front.concat(back);
     const sumAt = (arr, idx) => idx.reduce((a,i)=>a+arr[i],0);
+    const fmt = v => (v === '' || v == null) ? '' : (Number.isInteger(v) ? v : v.toFixed(1));
+    const showHcp = sc.showHcp !== false;        // when OFF: no yellow, and net = gross (no handicap)
+    const showCap = sc.showCap !== false;        // when OFF: no cap marker (plain gross card)
+    const accent  = sc.accent || '#0891b2';
+    const ptLegend = sc.pointLegend || '';
+    const blockBg      = sc.pointBg     || null;
+    const blockBgAlt   = sc.pointBgAlt  || '#ffffff';
+    const useMatchBlocks = sc.matchBlocks || false;
 
     let html = '<colgroup><col style="width:92px"/><col style="width:92px"/></colgroup><tbody>';
 
@@ -1092,51 +1307,129 @@
     html += '<td class="in-cell"></td><td class="g-cell"></td><td class="n-cell"></td></tr>';
 
     // Player rows: stroke + point
-    players.forEach(p => {
-      const gets = i => hcpStroke(i, p.hcp, HCPc);
-      const sCell = i => {
-        const capped = isCapped(p.scores[i], PARc[i]);
-        let cls = (gets(i) && !capped) ? 'hcp-applied' : '';
-        if (capped) cls += (cls ? ' ' : '') + 'capped';
-        const tip = capped ? ` title="Capped at ${holeCap(PARc[i])} — handicap removed"` : '';
-        return `<td class="${cls}" style="font-weight:800"${tip}>${p.scores[i]}</td>`;
+    players.forEach((p, pIdx) => {
+      // Simple 3-hole alternating block color (same pattern as 321 Milo)
+      const blockColor = i => {
+        if (!blockBg || !useMatchBlocks) return '';
+        // Pairing-based: block 0=p1&p2 gray, block 1=p1&p4 gray, block 2=p1&p3 gray (repeating)
+        const block = Math.floor(i / 3) % 3;
+        const grayIdx = block === 0 ? [0,1] : block === 1 ? [0,3] : [0,2];
+        return grayIdx.includes(pIdx) ? `background:${blockBg};` : `background:${blockBgAlt};`;
       };
+      const sCell = i => {
+        const capped = showCap && isCapped(p.scores[i], PARc[i]);
+        const hasHcp = showHcp && hcpStroke(i, p.hcp, HCPc) && !capped;
+        let cls = hasHcp ? 'hcp-applied' : '';
+        if (capped) cls += (cls ? ' ' : '') + 'capped';
+        const tip = capped ? ` title="Capped at ${holeCap(PARc[i])}"` : '';
+        const bg = hasHcp ? '' : blockColor(i);
+        return `<td class="${cls}" style="${bg}font-weight:800"${tip}>${p.scores[i]}</td>`;
+      };
+
+      // Totals: use explicit overrides when provided, else compute.
+      const pointSum    = sumAt(p.points, allH);
+      const strokeGross = (p.strokeGross != null) ? p.strokeGross : sumAt(p.scores, allH);
+      const strokeNet   = (p.strokeNet != null) ? p.strokeNet
+                         : showHcp ? allH.reduce((a,i)=>a+netScore(p.scores[i], PARc[i], hcpStroke(i, p.hcp, HCPc)), 0)
+                         : sumAt(p.scores, allH);   // no handicap → net = gross
+      const pointGross  = (p.pointGross != null) ? p.pointGross : pointSum;
+      const pointNet    = (p.pointNet   != null) ? p.pointNet   : pointSum;
 
       // stroke row
       html += '<tr>';
-      html += `<td rowspan="2" class="row-label-cell" style="color:#0891b2;padding:2px">${p.name}<br/><span style="font-size:.68rem;font-weight:700;color:var(--ink-muted)">hcp:${p.hcp}</span></td>`;
+      html += `<td rowspan="2" class="row-label-cell" style="color:${accent};padding:2px">${p.name}<br/><span style="font-size:.68rem;font-weight:700;color:var(--ink-muted)">hcp:${p.hcp}</span></td>`;
       html += '<td class="row-sublabel">stroke</td>';
       front.forEach(i => html += sCell(i));
       html += `<td class="out-cell">${sumAt(p.scores,front)}</td>`;
       back.forEach(i => html += sCell(i));
       html += `<td class="in-cell">${sumAt(p.scores,back)}</td>`;
-      html += `<td class="g-cell">${p.strokeGross}</td><td class="n-cell">${p.strokeNet}</td></tr>`;
+      html += `<td class="g-cell">${fmt(strokeGross)}</td><td class="n-cell">${fmt(strokeNet)}</td></tr>`;
 
       // point row
       const ptCell = i => {
         const v = p.points[i];
-        const style = v>0 ? 'color:#15803d;font-weight:700' : 'color:#9ca3af;font-style:italic';
-        return `<td style="${style}">${v}</td>`;
+        const col = v>0 ? 'color:#15803d;font-weight:700' : 'color:#9ca3af;font-style:italic';
+        return `<td style="${blockColor(i)}${col}">${fmt(v)}</td>`;
       };
       html += '<tr><td class="row-sublabel" style="color:#15803d">point</td>';
       front.forEach(i => html += ptCell(i));
-      html += `<td class="out-cell">${sumAt(p.points,front)}</td>`;
+      html += `<td class="out-cell">${fmt(sumAt(p.points,front))}</td>`;
       back.forEach(i => html += ptCell(i));
-      html += `<td class="in-cell">${sumAt(p.points,back)}</td>`;
-      html += `<td class="g-cell">${p.pointGross}</td><td class="n-cell">${p.pointNet}</td></tr>`;
+      html += `<td class="in-cell">${fmt(sumAt(p.points,back))}</td>`;
+      html += `<td class="g-cell">${fmt(pointGross)}</td><td class="n-cell">${fmt(pointNet)}</td></tr>`;
     });
 
-    // Legend row
-    html += `<tr><td colspan="2" style="text-align:left!important;font-size:.7rem;border:none">
-      <span><span style="display:inline-block;width:10px;height:10px;background:#ffd966;border:1px solid #b8960c;border-radius:2px;margin-right:3px;vertical-align:middle"></span> HCP applied</span>
-      <span style="margin-left:10px"><span style="display:inline-block;width:10px;height:10px;background:#fff;border:1px solid #999;border-bottom:3px solid #ea580c;border-radius:2px;margin-right:3px;vertical-align:middle"></span> Capped</span>
-      <span style="margin-left:12px"><span style="display:inline-block;width:10px;height:10px;background:#cde7f5;border:1px solid #4a7bc4;border-radius:2px;margin-right:3px;vertical-align:middle"></span> Gross</span>
-      <span style="margin-left:8px"><span style="display:inline-block;width:10px;height:10px;background:#e3d7f5;border:1px solid #7c3aed;border-radius:2px;margin-right:3px;vertical-align:middle"></span> Net</span>
-      <span style="margin-left:12px;color:var(--ink-faint)">Albatross 5 &middot; Eagle 4 &middot; Birdie 3 &middot; Par 2 &middot; Bogey 1 &middot; Double+ 0 (gross). Net re-totals after HCP strokes.</span>
-    </td><td colspan="22" style="border:none"></td></tr>`;
+    // Legend row (HCP swatch only when handicap is applied)
+    let leg = '';
+    if (showHcp) leg += '<span><span style="display:inline-block;width:10px;height:10px;background:#ffd966;border:1px solid #b8960c;border-radius:2px;margin-right:3px;vertical-align:middle"></span> HCP applied</span>';
+    if (showCap) leg += `<span style="${showHcp?'margin-left:10px':''}"><span style="display:inline-block;width:10px;height:10px;background:#fff;border:1px solid #999;border-bottom:3px solid #ea580c;border-radius:2px;margin-right:3px;vertical-align:middle"></span> Capped</span>`;
+    leg += '<span style="margin-left:12px"><span style="display:inline-block;width:10px;height:10px;background:#cde7f5;border:1px solid #4a7bc4;border-radius:2px;margin-right:3px;vertical-align:middle"></span> Gross</span>';
+    leg += '<span style="margin-left:8px"><span style="display:inline-block;width:10px;height:10px;background:#e3d7f5;border:1px solid #7c3aed;border-radius:2px;margin-right:3px;vertical-align:middle"></span> Net</span>';
+    if (ptLegend) leg += `<span style="margin-left:12px;color:var(--ink-faint)">${ptLegend}</span>`;
+    html += `<tr><td colspan="2" style="text-align:left!important;font-size:.7rem;border:none">${leg}</td><td colspan="22" style="border:none"></td></tr>`;
 
     html += '</tbody>';
     tbl.innerHTML = html;
+  }
+
+  // Net score for player k on hole i (cap-aware), used by the newer game modes.
+  function netAt(sc, k, i) {
+    return netScore(sc.players[k].scores[i], sc.par[i], hcpStroke(i, sc.players[k].hcp, sc.hcpIndex));
+  }
+
+  // 321 Milo: rank points per hole (ties share the combined points).
+  // Holes listed in sc.doubleHoles award double points (e.g. 2.5 -> 5, 1 -> 2).
+  function computeRankPoints(sc) {
+    const keys = Object.keys(sc.players);
+    const pts  = keys.reduce((a,k)=>{a[k]=new Array(18).fill(0);return a;},{});
+    const scale = sc.rankPoints || [3,2,1,0];
+    for (let i=0;i<18;i++){
+      const mult = (sc.doubleHoles && sc.doubleHoles.includes(i+1)) ? 2 : 1;
+      const arr = keys.map(k=>({k,net:netAt(sc,k,i)})).sort((a,b)=>a.net-b.net);
+      let r=0;
+      while (r<arr.length){
+        let s=r; while (s+1<arr.length && arr[s+1].net===arr[r].net) s++;
+        let sum=0; for(let t=r;t<=s;t++) sum+=(scale[t]||0);
+        const avg=(sum/(s-r+1))*mult;
+        for(let t=r;t<=s;t++) pts[arr[t].k][i]=avg;
+        r=s+1;
+      }
+    }
+    return { points: pts };
+  }
+
+  // Wolf: rotating lone wolf vs the field each hole.
+  function computeWolf(sc) {
+    const keys = Object.keys(sc.players);
+    const pts  = keys.reduce((a,k)=>{a[k]=new Array(18).fill(0);return a;},{});
+    const wolfAt = new Array(18);
+    for (let i=0;i<18;i++){
+      const wolf = keys[i % keys.length];
+      wolfAt[i] = wolf;
+      const wn = netAt(sc, wolf, i);
+      const others = keys.filter(k=>k!==wolf);
+      const bestOther = Math.min(...others.map(k=>netAt(sc,k,i)));
+      if (wn < bestOther) pts[wolf][i] = 3;
+      else others.forEach(k=>pts[k][i] = 1);
+    }
+    return { points: pts, wolfAt };
+  }
+
+  // Horse Race: eliminate the worst net score each hole until one remains.
+  function computeHorseRace(sc) {
+    const keys = Object.keys(sc.players);
+    const eliminatedAt = {};
+    let active = [...keys];
+    for (let i=0;i<18 && active.length>1;i++){
+      let worst = active[0], worstNet = netAt(sc, active[0], i);
+      for (const k of active){
+        const n = netAt(sc,k,i);
+        if (n > worstNet) { worstNet = n; worst = k; }
+      }
+      eliminatedAt[worst] = i+1;
+      active = active.filter(k=>k!==worst);
+    }
+    return { eliminatedAt, winner: active[active.length-1] || null };
   }
 
   function renderScorecard() {
@@ -1148,7 +1441,8 @@
     const sc      = activeCard();
 
     // Stableford uses its own layout (stroke + point rows, Gross & Net totals).
-    if ((sc.mode || '') === 'stableford') { renderStablefordCard(sc, tbl); return; }
+    // Cards with explicit per-hole data (Stableford, Stroke Play) use the dedicated renderer.
+    if (sc.sfPlayers) { renderStablefordCard(sc, tbl); return; }
 
     const L       = sc.labels || {};
     const SHOW    = sc.show    || {};
@@ -1162,13 +1456,18 @@
     const isPoints = mode === 'points';
     const isTeam   = mode === 'teammatch';
     const isRyder  = mode === 'rydermatch';
+    const isRank     = mode === 'rankpoints';   // 321 Milo
+    const isScramble = mode === 'scramble';
+    const isVegas    = mode === 'vegas';
+    const isHorse    = mode === 'horserace';
+    const isWolf     = mode === 'wolf';
     const SKV      = (sc.skins && sc.skins.values) || [];
 
     const s0 = ((startHole || 1) - 1) % 18;
     const skinValAt = i => SKV[((i - s0) % 18 + 18) % 18];
 
     const shBar = document.getElementById('start-hole-bar');
-    if (shBar) shBar.style.display = isSkins ? 'flex' : 'none';
+    if (shBar) shBar.style.display = (isSkins || isRank) ? 'flex' : 'none';
     const b1 = document.getElementById('start-hole-1');
     const b4 = document.getElementById('start-hole-4');
     if (b1) b1.classList.toggle('active', startHole === 1);
@@ -1182,9 +1481,14 @@
     if (rf6) rf6.classList.toggle('active', ryderFormat === '6hole');
 
     const skinRes = isSkins  ? computeSkins(sc, startHole) : null;
-    const ptsRes  = isPoints ? computePoints(sc) : null;
+    const ptsRes  = (isPoints || isScramble || isVegas) ? computePoints(sc) : null;
     const tmRes   = isTeam   ? computeTeamMatch(sc) : null;
     const ryRes   = isRyder  ? computeRyder(sc, ryderFormat) : null;
+    const rankRes  = isRank     ? computeRankPoints(sc) : null;
+    const wolfRes  = isWolf     ? computeWolf(sc) : null;
+    const horseRes = isHorse    ? computeHorseRace(sc) : null;
+    const vegasRes = null;
+    const scrRes   = null;
 
     const front = Array.from({length:9},(_,i)=>i);
     const back  = Array.from({length:9},(_,i)=>i+9);
@@ -1200,9 +1504,11 @@
       html += '<td class="in-cell"></td><td class="g-cell"></td><td class="n-cell"></td></tr>';
     }
 
-    const holeCell = i => (isSkins && (i+1) === startHole)
-      ? `<td style="background:#9575cd;color:#fff;font-weight:800">${i+1}</td>`
-      : `<td>${i+1}</td>`;
+    const holeCell = i => {
+      if ((isSkins || isRank) && (i+1) === startHole) return `<td style="background:#9575cd;color:#fff;font-weight:800">${i+1}</td>`;
+      if (isRank && sc.doubleHoles && sc.doubleHoles.includes(i+1)) return `<td style="background:#f97316;color:#fff;font-weight:800">${i+1}</td>`;
+      return `<td>${i+1}</td>`;
+    };
     html += '<tr class="col-header"><td></td><td class="row-sublabel">'+ (L.hole||'Hole') +'</td>';
     front.forEach(i => html += holeCell(i));
     html += '<th class="out-cell">OUT</th>';
@@ -1230,6 +1536,16 @@
       const matchBg = i => {
         if (!sc.pointBg) return '';
         if (!sc.matchBlocks) return `background:${sc.pointBg};`;
+        if (isRank) {
+          // 321 Milo: team-based pairing, 3-hole blocks, repeating front/back
+          // block 0 (h1-3) & 3 (h10-12): gray = J(Das1),C(Das2)  white = E(Das3),D(Das4)
+          // block 1 (h4-6) & 4 (h13-15): gray = J(Das1),D(Das4)  white = C(Das2),E(Das3)
+          // block 2 (h7-9) & 5 (h16-18): gray = J(Das1),E(Das3)  white = C(Das2),D(Das4)
+          const block = Math.floor(i / 3) % 3;
+          const grayKeys = block === 0 ? ['J','C'] : block === 1 ? ['J','D'] : ['J','E'];
+          const isGray = grayKeys.includes(pk);
+          return `background:${isGray ? sc.pointBg : (sc.pointBgAlt || '#ffffff')};`;
+        }
         const block = Math.floor(i / 3);
         const isMatch = pIdx === 0 || block === (pIdx - 1) || block === (pIdx - 1 + 3);
         return `background:${isMatch ? sc.pointBg : (sc.pointBgAlt || sc.pointBg)};`;
@@ -1258,7 +1574,9 @@
       back.forEach(i => html += strokeCell(i));
       const inG = back.reduce((a,i)=>a+p.scores[i],0);
       const grossTot = outG + inG;
-      const netTot   = allH.reduce((a,i)=>a+netScore(p.scores[i], PARc[i], hcpStroke(i, p.hcp, HCPc)), 0);
+      const netTot   = (sc.hcpInPoints === false)
+                     ? grossTot   // handicap is display-only here, so Net = Gross
+                     : allH.reduce((a,i)=>a+netScore(p.scores[i], PARc[i], hcpStroke(i, p.hcp, HCPc)), 0);
       html += `<td class="in-cell">${inG}</td><td class="g-cell">${grossTot}</td><td class="n-cell">${netTot}</td></tr>`;
 
       if (isSkins) {
@@ -1270,8 +1588,8 @@
         back.forEach(i => html += `<td class="skins-val">${sw[i]}</td>`);
         const inS = back.reduce((a,i)=>a+sw[i],0);
         html += `<td class="in-cell skins-val">${inS}</td><td class="g-cell">${outS+inS}</td><td class="n-cell">${outS+inS}</td></tr>`;
-      } else if (isPoints) {
-        const pv  = ptsRes.points[pk];        // net points (handicap applied)
+      } else if (isPoints || isScramble || isVegas) {
+        const pv  = ptsRes.points[pk];        // net points (per-hole handicap applied, when used)
         const gv  = ptsRes.grossPoints[pk];   // gross points (displayed per hole, like Stableford)
         const fmt = v => Number.isInteger(v) ? v : v.toFixed(1);
         html += '<tr><td class="row-sublabel" style="color:#2563eb">'+ (L.points||'point') +'</td>';
@@ -1280,8 +1598,11 @@
         html += `<td class="out-cell">${fmt(outGp)}</td>`;
         back.forEach(i => html += `<td style="${matchBg(i)}color:${gv[i]>0?'#155724':'#9ca3af'};font-weight:700">${fmt(gv[i])}</td>`);
         const inGp  = back.reduce((a,i)=>a+gv[i],0);
-        const netP  = pv.reduce((a,b)=>a+b,0);
-        html += `<td class="in-cell">${fmt(inGp)}</td><td class="g-cell">${fmt(outGp+inGp)}</td><td class="n-cell">${fmt(netP)}</td></tr>`;
+        const grossP = outGp + inGp;
+        // When hcpInPoints is false (Modified Stableford), the handicap is never applied hole-by-hole.
+        // Instead the player's own handicap number is added once, directly, to the gross total to get Net.
+        const netP  = (sc.hcpInPoints === false) ? (grossP + p.hcp) : pv.reduce((a,b)=>a+b,0);
+        html += `<td class="in-cell">${fmt(inGp)}</td><td class="g-cell">${fmt(grossP)}</td><td class="n-cell">${fmt(netP)}</td></tr>`;
       } else if (isTeam) {
         const mp  = tmRes.playerPts[pk];
         const fmt = v => Number.isInteger(v) ? v : v.toFixed(1);
@@ -1311,6 +1632,47 @@
         const totalP = outP + inP;
         html += `<td class="in-cell">${inP % 1 === 0 ? inP : inP.toFixed(1)}</td>`;
         html += `<td class="g-cell">${totalP % 1 === 0 ? totalP : totalP.toFixed(1)}</td><td class="n-cell">${totalP % 1 === 0 ? totalP : totalP.toFixed(1)}</td></tr>`;
+      } else if (isRank) {
+        const rp = rankRes.points[pk];
+        const fmt = v => Number.isInteger(v) ? v : v.toFixed(1);
+        const cell = i => `<td style="${matchBg(i)}color:${rp[i]>0?'#155724':'#9ca3af'};font-weight:700">${fmt(rp[i])}</td>`;
+        html += '<tr><td class="row-sublabel" style="color:#db2777">Points</td>';
+        front.forEach(i => html += cell(i));
+        const o = front.reduce((a,i)=>a+rp[i],0);
+        html += `<td class="out-cell">${fmt(o)}</td>`;
+        back.forEach(i => html += cell(i));
+        const n = back.reduce((a,i)=>a+rp[i],0);
+        html += `<td class="in-cell">${fmt(n)}</td><td class="g-cell"></td><td class="n-cell">${fmt(o+n)}</td></tr>`;
+      } else if (isWolf) {
+        const wp = wolfRes.points[pk];
+        const fmt = v => Number.isInteger(v) ? v : v.toFixed(1);
+        const cell = i => {
+          const isW = wolfRes.wolfAt[i] === pk;
+          const bg = isW ? 'background:#e0e7ff;' : '';
+          return `<td style="${bg}color:${wp[i]>0?'#155724':'#9ca3af'};font-weight:700">${fmt(wp[i])}</td>`;
+        };
+        html += '<tr><td class="row-sublabel" style="color:#4338ca">wolf</td>';
+        front.forEach(i => html += cell(i));
+        const o = front.reduce((a,i)=>a+wp[i],0);
+        html += `<td class="out-cell">${fmt(o)}</td>`;
+        back.forEach(i => html += cell(i));
+        const n = back.reduce((a,i)=>a+wp[i],0);
+        html += `<td class="in-cell">${fmt(n)}</td><td class="g-cell"></td><td class="n-cell">${fmt(o+n)}</td></tr>`;
+      } else if (isHorse) {
+        const elim = horseRes.eliminatedAt[pk];
+        const isWin = horseRes.winner === pk;
+        const cell = i => {
+          const h = i+1;
+          if (elim && h === elim) return '<td style="background:#fee2e2;color:#dc2626;font-weight:800">✗</td>';
+          if (elim && h >  elim)  return '<td style="color:#cbd5e1">·</td>';
+          return '<td style="color:#16a34a;font-weight:700">✓</td>';
+        };
+        html += '<tr><td class="row-sublabel" style="color:#b45309">race</td>';
+        front.forEach(i => html += cell(i));
+        html += '<td class="out-cell"></td>';
+        back.forEach(i => html += cell(i));
+        const label = isWin ? 'WIN' : (elim ? ('Out H'+elim) : 'in');
+        html += `<td class="in-cell"></td><td class="g-cell"></td><td class="n-cell" style="font-size:.64rem">${label}</td></tr>`;
       }
     });
 
@@ -1341,7 +1703,7 @@
   <span>Cell : <span style="display:inline-block;width:10px;height:10px;background:#ffd966;border:1px solid #b8960c;border-radius:2px;margin-right:3px;vertical-align:middle"></span> HCP applied</span>
   <span style="margin-left:10px"><span style="display:inline-block;width:10px;height:10px;background:#fff;border:1px solid #999;border-bottom:3px solid #ea580c;border-radius:2px;margin-right:3px;vertical-align:middle"></span> Capped (HCP removed)</span>
   <span style="margin-left:12px"><span style="display:inline-block;width:10px;height:10px;background:#cde7f5;border:1px solid #4a7bc4;border-radius:2px;margin-right:3px;vertical-align:middle"></span> Gross</span>
-  <span style="margin-left:8px"><span style="display:inline-block;width:10px;height:10px;background:#e3d7f5;border:1px solid #7c3aed;border-radius:2px;margin-right:3px;vertical-align:middle"></span> Net (gross &minus; HCP strokes)</span>
+  <span style="margin-left:8px"><span style="display:inline-block;width:10px;height:10px;background:#e3d7f5;border:1px solid #7c3aed;border-radius:2px;margin-right:3px;vertical-align:middle"></span> Net ${sc.hcpInPoints === false ? '(= Gross points + player&rsquo;s handicap number, added at the end)' : '(gross &minus; HCP strokes)'}</span>
   ${isRyder ? `
     <span id="ryder_cup_win_color" style="margin-left: 12px;">
       <span style="display:inline-block;width:10px;height:10px;background:#dcfce7;border:1px solid #15803d;border-radius:2px;margin-right:3px;vertical-align:middle"></span> Win Point
@@ -1349,6 +1711,13 @@
   ` : (isSkins) ? `
     <span id="calcutta_start_color" style="margin-left: 12px;">
       <span style="display:inline-block;width:10px;height:10px;background:#9a70cc;border:1px solid #6d28d9;border-radius:2px;margin-right:3px;vertical-align:middle"></span> Starting Hole
+    </span>
+  ` : (isRank) ? `
+    <span id="milo_start_color" style="margin-left: 12px;">
+      <span style="display:inline-block;width:10px;height:10px;background:#9a70cc;border:1px solid #6d28d9;border-radius:2px;margin-right:3px;vertical-align:middle"></span> Starting Hole
+    </span>
+    <span id="milo_double_color" style="margin-left: 12px;">
+      <span style="display:inline-block;width:10px;height:10px;background:#f97316;border:1px solid #c2410c;border-radius:2px;margin-right:3px;vertical-align:middle"></span> Accelerator Applied
     </span>
   ` : ''}
 </td>
@@ -1412,8 +1781,65 @@
     document.getElementById('wt-'+idx).classList.add('active');
   }
 
-  document.addEventListener('DOMContentLoaded', ()=>{
+  // ── Sidebar: mobile toggle ──
+  function toggleSidebar() {
+    const sb = document.getElementById('sidebar');
+    const ov = document.getElementById('mob-overlay');
+    const open = sb.classList.toggle('open');
+    if (ov) ov.classList.toggle('show', open);
+  }
+  function closeSidebar() {
+    const sb = document.getElementById('sidebar');
+    const ov = document.getElementById('mob-overlay');
+    if (sb) sb.classList.remove('open');
+    if (ov) ov.classList.remove('show');
+  }
+
+  // ── Sidebar: search filter ──
+  function filterNav(q) {
+    q = (q || '').trim().toLowerCase();
+    document.querySelectorAll('.snav .snav-link').forEach(l => {
+      l.style.display = (!q || l.textContent.toLowerCase().includes(q)) ? '' : 'none';
+    });
+    document.querySelectorAll('.snav .snav-label').forEach(lb => { lb.style.display = q ? 'none' : ''; });
+  }
+
+  // ── Sidebar: scroll-spy (highlight the section currently in view) ──
+  function mainNavLinks() { return Array.from(document.querySelectorAll('.snav > .snav-link')); }
+  function updateActiveOnScroll() {
+    const links = mainNavLinks();
+    const offset = 90; // navbar height + breathing room
+    let currentId = null;
+    links.forEach(l => {
+      const href = l.getAttribute('href');
+      if (!href || !href.startsWith('#')) return;
+      const el = document.getElementById(href.slice(1));
+      if (el && el.getBoundingClientRect().top - offset <= 0) currentId = href.slice(1);
+    });
+    if (!currentId && links.length) {
+      const h = links[0].getAttribute('href'); currentId = h ? h.slice(1) : null;
+    }
+    links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + currentId));
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
     selectGameType('progskins');
+
+    // clicking any nav link closes the mobile sidebar
+    document.querySelectorAll('.snav .snav-link').forEach(l => {
+      l.addEventListener('click', () => { if (window.innerWidth <= 800) closeSidebar(); });
+    });
+    // clicking a main link highlights it immediately (before smooth-scroll settles)
+    mainNavLinks().forEach(l => {
+      l.addEventListener('click', () => {
+        mainNavLinks().forEach(x => x.classList.remove('active'));
+        l.classList.add('active');
+      });
+    });
+
+    window.addEventListener('scroll', updateActiveOnScroll, { passive: true });
+    window.addEventListener('resize', updateActiveOnScroll);
+    updateActiveOnScroll();
   });
 </script>
 </body>
