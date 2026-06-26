@@ -207,13 +207,9 @@
         .match-result-table tr:nth-child(even) td{background:#fafafa}
 
         /* ── GAME TYPE SELECTOR ── */
-        .gt-selector{display:flex;gap:0;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:14px;flex-wrap:wrap}
-        .gt-btn{flex:1;min-width:120px;padding:10px 8px;border:none;background:#fff;cursor:pointer;font-family:var(--font);font-size:.78rem;font-weight:600;color:var(--ink-muted);border-right:1px solid var(--border);transition:all .18s;display:flex;flex-direction:column;align-items:center;gap:4px}
-        .gt-btn:last-child{border-right:none}
-        .gt-btn i{font-size:18px}
-        .gt-btn:hover{background:var(--green-soft);color:var(--brand)}
-        .gt-btn.active{background:var(--brand);color:#fff}
-        .gt-btn .gt-sub{font-size:.67rem;font-weight:400;opacity:.8}
+        .gt-sel-card{cursor:pointer;border-radius:var(--radius);padding:11px 13px;text-align:left;font-family:var(--font);transition:box-shadow .18s;display:block;width:100%;border-width:1px;border-style:solid}
+        .gt-sel-card.active{box-shadow:0 0 0 2.5px var(--brand)}
+        .gt-sel-card:hover:not(.active){box-shadow:0 0 0 1.5px var(--border);filter:brightness(.97)}
 
         /* ── PLAYER SELECTOR ── */
         .player-selector{display:flex;gap:0;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:12px}
@@ -357,62 +353,76 @@
             <section class="doc-section" id="intro">
                 <div class="section-header">
                     <div class="section-icon"><i class="bi bi-info-circle-fill"></i></div>
-                    <div><h2>Introduction</h2><p class="section-subtitle">What every row on a BGA scorecard tracks.</p></div>
+                    <div><h2>Introduction</h2><p class="section-subtitle">Everything you need to read and understand a BGA scorecard.</p></div>
                 </div>
-                <div class="card">
-                    <p style="font-size:.86rem;color:var(--ink-muted);line-height:1.7;margin-bottom:13px">A <strong>BGA Scorecard</strong> goes beyond raw strokes — it captures every scoring event, side game, team point, and reward event hole by hole.</p>
-                    <div class="steps">
-                        <div class="step"><div class="step-num">1</div><div><h4>HCP & PAR rows</h4><p>Reference rows: PAR = expected strokes per hole; HCP = difficulty index (1 = hardest). These drive net score and handicap-stroke allocation.</p></div></div>
-                        <div class="step"><div class="step-num">2</div><div><h4>Score (Stroke) row</h4><p>Raw gross stroke count per hole per player. Yellow background = HCP stroke applied on that hole (as in your Excel). D9D9D9 grey = standard cells.</p></div></div>
-                        <div class="step"><div class="step-num">3</div><div><h4>Points row</h4><p>Stableford-style points per hole based on net score vs par. Birdie=1, Par=0.5, Bogey/worse=0. Sums across OUT / IN / TOTAL.</p></div></div>
-                        <div class="step"><div class="step-num">4</div><div><h4>Skode & Junk row</h4><p>Symbol-coded side reward events (B=Birdie, E=Eagle, NT=Nearest To Pin, GG=Good Game, N=Net event) recorded hole by hole.</p></div></div>
-                        <div class="step"><div class="step-num">5</div><div><h4>Putts row</h4><p>Number of putts on the green each hole. Drives one-putt side bets and three-putt penalty bets.</p></div></div>
-                        <div class="step"><div class="step-num">6</div><div><h4>Rabbit & Chicken Dots row</h4><p>Tracks which player holds the Rabbit/Chicken Dot after each hole — shows C1/R1 on holes where dot changes hands.</p></div></div>
-                        <div class="step"><div class="step-num">7</div><div><h4>Game Points row</h4><p>Team match-play points per hole for Ryder Cup / Across Foursome. Win=1.0, Halve=0.5, Loss=0.0.</p></div></div>
-                        <div class="step"><div class="step-num">8</div><div><h4>Fairways row</h4><p>1=hit, 0=missed, —=par 3 (no fairway). Used for Fairways in Regulation stats and fairway-hit side bets.</p></div></div>
-                    </div>
-                </div>
-            </section>
 
-            <!-- ═══ LEGENDS ═══ -->
-            <section class="doc-section" id="legends">
-                <div class="section-header">
-                    <div class="section-icon"><i class="bi bi-tag-fill"></i></div>
-                    <div><h2>Legends & Symbols</h2><p class="section-subtitle">Every colour, letter, and icon decoded.</p></div>
-                </div>
-                <div class="card">
-                    <div class="card-title"><i class="bi bi-palette"></i> Excel Colour Coding</div>
-                    <div class="legend-grid">
-                        <div class="legend-item"><div class="legend-sym"><span style="display:inline-block;width:28px;height:20px;background:#ffd966;border:1px solid #b8960c;border-radius:3px"></span></div><div class="legend-info"><strong>Yellow (#FFD966)</strong><span>HCP stroke applied on this hole</span></div></div>
-                        <div class="legend-item"><div class="legend-sym"><span style="display:inline-block;width:28px;height:20px;background:#d9d9d9;border:1px solid #b0b0b0;border-radius:3px"></span></div><div class="legend-info"><strong>Grey (#D9D9D9)</strong><span>Standard stroke / points cell</span></div></div>
-                        <div class="legend-item"><div class="legend-sym"><span style="display:inline-block;width:28px;height:20px;background:#b6d7a8;border:1px solid #6aa84f;border-radius:3px"></span></div><div class="legend-info"><strong>Green (#B6D7A8)</strong><span>OUT / IN / TOTAL summary column</span></div></div>
-                        <div class="legend-item"><div class="legend-sym"><span style="display:inline-block;width:28px;height:20px;background:#e8f0fb;border:1px solid #4a7bc4;border-radius:3px"></span></div><div class="legend-info"><strong>Light Blue</strong><span>PAR row cells</span></div></div>
-                    </div>
-                    <div class="card-title" style="margin-top:14px"><i class="bi bi-circle-half"></i> Score Cell Result Colours</div>
-                    <div class="legend-grid">
-                        <div class="legend-item"><div class="legend-sym"><span class="sc-dot sc-eagle">−2</span></div><div class="legend-info"><strong>Eagle (−2 or better)</strong><span>Yellow circle — 2 under par gross</span></div></div>
-                        <div class="legend-item"><div class="legend-sym"><span class="sc-dot sc-birdie">−1</span></div><div class="legend-info"><strong>Birdie (−1)</strong><span>Green circle — 1 under par gross</span></div></div>
-                        <div class="legend-item"><div class="legend-sym"><span class="sc-dot sc-par">E</span></div><div class="legend-info"><strong>Par (Even)</strong><span>Grey — exactly on par</span></div></div>
-                        <div class="legend-item"><div class="legend-sym"><span class="sc-dot sc-bogey">+1</span></div><div class="legend-info"><strong>Bogey (+1)</strong><span>Light red — 1 over par</span></div></div>
-                        <div class="legend-item"><div class="legend-sym"><span class="sc-dot sc-double">+2</span></div><div class="legend-info"><strong>Double+ (+2 or worse)</strong><span>Dark red — 2+ over par</span></div></div>
-                    </div>
-                    <div class="card-title" style="margin-top:14px"><i class="bi bi-type"></i> Skode & Junk Symbol Letters</div>
-                    <div class="legend-grid">
-                        <div class="legend-item"><div class="legend-sym"><span class="badge b-green">B</span></div><div class="legend-info"><strong>B — Birdie</strong><span>Scored 1 under par (gross)</span></div></div>
-                        <div class="legend-item"><div class="legend-sym"><span class="badge b-yellow">E</span></div><div class="legend-info"><strong>E — Eagle</strong><span>Scored 2 under par (gross)</span></div></div>
-                        <div class="legend-item"><div class="legend-sym"><span class="badge b-blue">N</span></div><div class="legend-info"><strong>N — Net Event</strong><span>Birdie/eagle after HCP stroke</span></div></div>
-                        <div class="legend-item"><div class="legend-sym"><span class="badge b-purple">GG</span></div><div class="legend-info"><strong>GG — Good Game</strong><span>Special organiser recognition</span></div></div>
-                        <div class="legend-item"><div class="legend-sym"><span class="badge b-gray">NT</span></div><div class="legend-info"><strong>NT — Nearest To Pin</strong><span>Closest on par-3 tee shot (Junk)</span></div></div>
-                        <div class="legend-item"><div class="legend-sym"><span class="badge b-gray">★</span></div><div class="legend-info"><strong>★ Made / Missed</strong><span>Green=Made, Red=Missed (Skode row)</span></div></div>
-                    </div>
-                    <div class="card-title" style="margin-top:14px"><i class="bi bi-grid-3x3"></i> Column Summary Cells</div>
-                    <div class="legend-grid">
-                        <div class="legend-item"><div class="legend-sym"><span class="badge" style="background:#d6eac8;color:#1a5c1a">OUT</span></div><div class="legend-info"><strong>OUT</strong><span>Sum of holes 1–9 for that row</span></div></div>
-                        <div class="legend-item"><div class="legend-sym"><span class="badge" style="background:#d6eac8;color:#1a5c1a">IN</span></div><div class="legend-info"><strong>IN</strong><span>Sum of holes 10–18 for that row</span></div></div>
-                        <div class="legend-item"><div class="legend-sym"><span class="badge" style="background:#c3dfb4;color:#0f4d0f">TOTAL</span></div><div class="legend-info"><strong>TOTAL</strong><span>OUT + IN = full round total</span></div></div>
-                        <div class="legend-item"><div class="legend-sym"><span class="badge b-yellow">HCP</span></div><div class="legend-info"><strong>HCP Applied (●)</strong><span>Dot in score cell = stroke received</span></div></div>
+                <!-- What is BGA -->
+                <div class="card" style="background:linear-gradient(135deg,#f0fdf4 0%,#dcfce7 100%);border-color:#bbf7d0">
+                    <div style="display:flex;gap:14px;align-items:flex-start">
+                        <div style="width:44px;height:44px;background:var(--brand);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 10px rgba(21,128,61,.3)">
+                            <i class="bi bi-flag-fill" style="color:#fff;font-size:18px"></i>
+                        </div>
+                        <div>
+                            <div style="font-weight:800;font-size:1.05rem;color:var(--ink);font-family:var(--font-alt);margin-bottom:5px">What is a BGA Scorecard?</div>
+                            <p style="font-size:.85rem;color:var(--ink-muted);line-height:1.75;margin:0">A <strong style="color:var(--ink)">BGA Scorecard</strong> is a complete hole-by-hole record of a golf round — it goes far beyond raw strokes. Every player's gross score, handicap adjustments, side-game points, putts, bonus events, fairways, and team results are all captured in a single structured sheet. This guide explains every row, every symbol, and every game format so you can read — and play — the full BGA experience.</p>
+                        </div>
                     </div>
                 </div>
+
+                <!-- Scorecard Rows -->
+                <div class="card" style="margin-top:13px">
+                    <div class="card-title" style="font-size:.95rem;margin-bottom:14px"><i class="bi bi-table"></i> Scorecard Rows — What Each One Tracks</div>
+                    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:9px">
+
+                        <div style="background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:11px 13px;display:flex;gap:10px;align-items:flex-start">
+                            <div style="width:30px;height:30px;background:#e8f0fb;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="bi bi-bar-chart-steps" style="color:#2563eb;font-size:13px"></i></div>
+                            <div><div style="font-size:.82rem;font-weight:700;color:var(--ink);margin-bottom:2px">PAR &amp; HCP</div><div style="font-size:.75rem;color:var(--ink-muted);line-height:1.5">Reference rows. PAR = expected strokes per hole. HCP = difficulty index (1 = hardest) — drives handicap-stroke allocation.</div></div>
+                        </div>
+
+                        <div style="background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:11px 13px;display:flex;gap:10px;align-items:flex-start">
+                            <div style="width:30px;height:30px;background:#fef9c3;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="bi bi-pencil-fill" style="color:#ca8a04;font-size:13px"></i></div>
+                            <div><div style="font-size:.82rem;font-weight:700;color:var(--ink);margin-bottom:2px">Score (Stroke)</div><div style="font-size:.75rem;color:var(--ink-muted);line-height:1.5">Gross strokes per hole. <span style="background:#ffd966;padding:0 4px;border-radius:2px;font-size:.72rem;font-weight:700">Yellow</span> cell = HCP stroke applied on that hole. Grey = standard.</div></div>
+                        </div>
+
+                        <div style="background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:11px 13px;display:flex;gap:10px;align-items:flex-start">
+                            <div style="width:30px;height:30px;background:var(--green-soft);border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="bi bi-award-fill" style="color:var(--green);font-size:13px"></i></div>
+                            <div><div style="font-size:.82rem;font-weight:700;color:var(--ink);margin-bottom:2px">Points</div><div style="font-size:.75rem;color:var(--ink-muted);line-height:1.5">Game-specific points per hole — Stableford net, skins, match points, Vegas, or rank points depending on the format.</div></div>
+                        </div>
+
+                        <div style="background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:11px 13px;display:flex;gap:10px;align-items:flex-start">
+                            <div style="width:30px;height:30px;background:#fdf4ff;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="bi bi-bullseye" style="color:#9333ea;font-size:13px"></i></div>
+                            <div><div style="font-size:.82rem;font-weight:700;color:var(--ink);margin-bottom:2px">Putts</div><div style="font-size:.75rem;color:var(--ink-muted);line-height:1.5">Number of putts on the green each hole. Used in Ultra Vegas scoring and one-putt / three-putt side bets.</div></div>
+                        </div>
+
+                        <div style="background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:11px 13px;display:flex;gap:10px;align-items:flex-start">
+                            <div style="width:30px;height:30px;background:#fff7ed;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="bi bi-star-fill" style="color:#ea580c;font-size:13px"></i></div>
+                            <div><div style="font-size:.82rem;font-weight:700;color:var(--ink);margin-bottom:2px">Skode &amp; Junk</div><div style="font-size:.75rem;color:var(--ink-muted);line-height:1.5">Symbol-coded bonus events — B (Birdie), E (Eagle), N (Net), NT (Nearest To Pin), GG (Good Game) — recorded hole by hole.</div></div>
+                        </div>
+
+                        <div style="background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:11px 13px;display:flex;gap:10px;align-items:flex-start">
+                            <div style="width:30px;height:30px;background:#fef2f2;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="bi bi-record-circle-fill" style="color:#dc2626;font-size:13px"></i></div>
+                            <div><div style="font-size:.82rem;font-weight:700;color:var(--ink);margin-bottom:2px">Rabbit &amp; Chicken Dots</div><div style="font-size:.75rem;color:var(--ink-muted);line-height:1.5">Tracks who holds the Rabbit (R1) or Chicken (C1) dot after each hole — marked on holes where the dot changes hands.</div></div>
+                        </div>
+
+                        <div style="background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:11px 13px;display:flex;gap:10px;align-items:flex-start">
+                            <div style="width:30px;height:30px;background:#eff6ff;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="bi bi-shield-fill-check" style="color:#2563eb;font-size:13px"></i></div>
+                            <div><div style="font-size:.82rem;font-weight:700;color:var(--ink);margin-bottom:2px">Game Points (Match Play)</div><div style="font-size:.75rem;color:var(--ink-muted);line-height:1.5">Team match-play points for Ryder Cup / Calcutta. Win = 1.0, Halve = 0.5, Loss = 0.0 per hole.</div></div>
+                        </div>
+
+                        <div style="background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:11px 13px;display:flex;gap:10px;align-items:flex-start">
+                            <div style="width:30px;height:30px;background:#f0fdf4;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="bi bi-signpost-split-fill" style="color:var(--green);font-size:13px"></i></div>
+                            <div><div style="font-size:.82rem;font-weight:700;color:var(--ink);margin-bottom:2px">Fairways</div><div style="font-size:.75rem;color:var(--ink-muted);line-height:1.5">1 = hit, 0 = missed, — = par 3 (no fairway). Tracks Fairways in Regulation stats and fairway-hit side bets.</div></div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Quick tip -->
+                <div class="info-box ib-green" style="margin-top:13px">
+                    <i class="bi bi-lightbulb-fill"></i>
+                    <div><h5>How to use this guide</h5><p>Use the <strong>sidebar</strong> to jump to any section. In the <strong>Game Types</strong> section, click any format button to see its full scoring rules and a live example scorecard. The <strong>Legends &amp; Symbols</strong> section decodes every colour and letter.</p></div>
+                </div>
+
             </section>
 
             <!-- ═══ GAME TYPES ═══ -->
@@ -422,25 +432,59 @@
                     <div><h2>Game Types</h2><p class="section-subtitle">Select any game type to see its full scoring rules, active scorecard rows, and how payouts work.</p></div>
                 </div>
                 <div class="card">
-                    <!-- Game type selector buttons -->
-                    <div class="gt-selector" id="gt-selector">
-                        <button class="gt-btn active" id="gt-progskins" onclick="selectGameType('progskins',this)"><i class="bi bi-arrow-up-circle-fill"></i>Progressive Skins<span class="gt-sub">Carry-over</span></button>
-                        <button class="gt-btn" id="gt-regular_skins" onclick="selectGameType('regular_skins',this)"><i class="bi bi-circle-fill"></i>Regular Skins<span class="gt-sub">Fixed value</span></button>
-                        <button class="gt-btn" id="gt-calcutta" onclick="selectGameType('calcutta',this)"><i class="bi bi-bank"></i>Calcutta<span class="gt-sub">Auction+Skins</span></button>
-                        <button class="gt-btn" id="gt-ryder" onclick="selectGameType('ryder',this)"><i class="bi bi-shield-fill"></i>Ryder Cup<span class="gt-sub">Team match</span></button>
-                        <button class="gt-btn" id="gt-stableford" onclick="selectGameType('stableford',this)"><i class="bi bi-bar-chart-fill"></i>Mod. Stableford<span class="gt-sub">Net points + HCP</span></button>
-                        <button class="gt-btn" id="gt-stroke" onclick="selectGameType('stroke',this)"><i class="bi bi-pencil-fill"></i>Stroke Play<span class="gt-sub">Lowest total</span></button>
-                        <button class="gt-btn" id="gt-321milo" onclick="selectGameType('321milo',this)"><i class="bi bi-1-circle-fill"></i>321 Milo<span class="gt-sub">Rank points</span></button>
-                        <button class="gt-btn" id="gt-scramble" onclick="selectGameType('scramble',this)"><i class="bi bi-people-fill"></i>2-Man Scramble<span class="gt-sub">Best ball</span></button>
-                        <button class="gt-btn" id="gt-vegas" onclick="selectGameType('vegas',this)"><i class="bi bi-suit-spade-fill"></i>Vegas<span class="gt-sub">Team number</span></button>
-                        <button class="gt-btn" id="gt-horse_race" onclick="selectGameType('horse_race',this)"><i class="bi bi-trophy-fill"></i>Horse Race<span class="gt-sub">Elimination</span></button>
-                        <button class="gt-btn" id="gt-wolf" onclick="selectGameType('wolf',this)"><i class="bi bi-moon-stars-fill"></i>Wolf<span class="gt-sub">Lone wolf</span></button>
+                    <!-- Game type selector cards -->
+                    <div id="gt-selector" style="margin-bottom:14px">
+                        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
+                            <button class="gt-sel-card active" id="gt-progskins" onclick="selectGameType('progskins',this)" style="border-color:#d1fae5;background:#ecfdf5">
+                                <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px"><div style="width:26px;height:26px;background:var(--brand);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="bi bi-arrow-up-circle-fill" style="color:#fff;font-size:11px"></i></div><span style="font-weight:700;font-size:.83rem;color:#14532d">Progressive Skins</span></div>
+                                <p style="font-size:.74rem;color:var(--brand);line-height:1.5;margin:0">Tied holes carry forward — value grows until one player wins outright. 1–6 escalating skin values per 6-hole cycle.</p>
+                            </button>
+                            <button class="gt-sel-card" id="gt-regular_skins" onclick="selectGameType('regular_skins',this)" style="border-color:#e2e8f0;background:#f8fafc">
+                                <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px"><div style="width:26px;height:26px;background:#374151;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="bi bi-circle-fill" style="color:#fff;font-size:11px"></i></div><span style="font-weight:700;font-size:.83rem;color:#111827">Regular Skins</span></div>
+                                <p style="font-size:.74rem;color:var(--ink-muted);line-height:1.5;margin:0">Fixed 1 skin per hole. Lowest net score wins outright; ties carry to the next hole.</p>
+                            </button>
+                            <button class="gt-sel-card" id="gt-calcutta" onclick="selectGameType('calcutta',this)" style="border-color:#fde68a;background:#fffbeb">
+                                <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px"><div style="width:26px;height:26px;background:#b45309;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="bi bi-bank" style="color:#fff;font-size:11px"></i></div><span style="font-weight:700;font-size:.83rem;color:#78350f">Calcutta</span></div>
+                                <p style="font-size:.74rem;color:#92400e;line-height:1.5;margin:0">Players auctioned before the round, then scored via rotating head-to-head net matches every 3 holes.</p>
+                            </button>
+                            <button class="gt-sel-card" id="gt-ryder" onclick="selectGameType('ryder',this)" style="border-color:#bfdbfe;background:#eff6ff">
+                                <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px"><div style="width:26px;height:26px;background:#1d4ed8;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="bi bi-shield-fill" style="color:#fff;font-size:11px"></i></div><span style="font-weight:700;font-size:.83rem;color:#1e3a8a">Ryder Cup</span></div>
+                                <p style="font-size:.74rem;color:#1d4ed8;line-height:1.5;margin:0">Head-to-head match play. 3 singles matches across 9 holes each. Win=1 pt, Halve=0.5 pt.</p>
+                            </button>
+                            <button class="gt-sel-card" id="gt-stableford" onclick="selectGameType('stableford',this)" style="border-color:#e0e7ff;background:#f5f3ff">
+                                <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px"><div style="width:26px;height:26px;background:#6d28d9;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="bi bi-bar-chart-fill" style="color:#fff;font-size:11px"></i></div><span style="font-weight:700;font-size:.83rem;color:#3b0764">Mod. Stableford</span></div>
+                                <p style="font-size:.74rem;color:#6d28d9;line-height:1.5;margin:0">Points per hole vs par. Net total + HCP bonus at the end. Most points wins.</p>
+                            </button>
+                            <button class="gt-sel-card" id="gt-stroke" onclick="selectGameType('stroke',this)" style="border-color:#e2e8f0;background:#f8fafc">
+                                <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px"><div style="width:26px;height:26px;background:#0f172a;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="bi bi-pencil-fill" style="color:#fff;font-size:11px"></i></div><span style="font-weight:700;font-size:.83rem;color:#0f172a">Stroke Play</span></div>
+                                <p style="font-size:.74rem;color:var(--ink-muted);line-height:1.5;margin:0">Count every shot. Lowest gross total over 18 holes wins. No handicap applied.</p>
+                            </button>
+                            <button class="gt-sel-card" id="gt-321milo" onclick="selectGameType('321milo',this)" style="border-color:#fce7f3;background:#fdf2f8">
+                                <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px"><div style="width:26px;height:26px;background:#db2777;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="bi bi-1-circle-fill" style="color:#fff;font-size:11px"></i></div><span style="font-weight:700;font-size:.83rem;color:#831843">321 Milo</span></div>
+                                <p style="font-size:.74rem;color:#be185d;line-height:1.5;margin:0">Rank all 4 players each hole: 1st=3 pts, 2nd=2 pts, 3rd=1 pt, 4th=0. Most points wins.</p>
+                            </button>
+                            <button class="gt-sel-card" id="gt-scramble" onclick="selectGameType('scramble',this)" style="border-color:#ccfbf1;background:#f0fdfa">
+                                <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px"><div style="width:26px;height:26px;background:#0d9488;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="bi bi-people-fill" style="color:#fff;font-size:11px"></i></div><span style="font-weight:700;font-size:.83rem;color:#134e4a">2-Man Scramble</span></div>
+                                <p style="font-size:.74rem;color:#0d9488;line-height:1.5;margin:0">Two-player teams; the better ball counts as team score each hole. Teams rotate every 3 holes.</p>
+                            </button>
+                            <button class="gt-sel-card" id="gt-vegas" onclick="selectGameType('vegas',this)" style="border-color:#e9d5ff;background:#faf5ff">
+                                <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px"><div style="width:26px;height:26px;background:#9333ea;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="bi bi-suit-spade-fill" style="color:#fff;font-size:11px"></i></div><span style="font-weight:700;font-size:.83rem;color:#581c87">Vegas / Ultra Vegas</span></div>
+                                <p style="font-size:.74rem;color:#7c3aed;line-height:1.5;margin:0">Teams combine net scores into a 2-digit Vegas number; lower number wins the difference. Par Flip &amp; Putts layer available.</p>
+                            </button>
+                            <button class="gt-sel-card" id="gt-horse_race" onclick="selectGameType('horse_race',this)" style="border-color:#fde68a;background:#fef3c7">
+                                <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px"><div style="width:26px;height:26px;background:#b45309;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="bi bi-trophy-fill" style="color:#fff;font-size:11px"></i></div><span style="font-weight:700;font-size:.83rem;color:#78350f">Horse Race</span></div>
+                                <p style="font-size:.74rem;color:#92400e;line-height:1.5;margin:0">27 holes, 3 formats back to back: Hi-Lo (1–9), SIB (10–18), Chapman alternate shot (19–27).</p>
+                            </button>
+                            <button class="gt-sel-card" id="gt-wolf" onclick="selectGameType('wolf',this)" style="border-color:#c7d2fe;background:#eef2ff">
+                                <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px"><div style="width:26px;height:26px;background:#4338ca;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="bi bi-moon-stars-fill" style="color:#fff;font-size:11px"></i></div><span style="font-weight:700;font-size:.83rem;color:#312e81">Wolf</span></div>
+                                <p style="font-size:.74rem;color:#4338ca;line-height:1.5;margin:0">One player per hole acts as the Wolf — picks a partner or goes lone wolf for double stakes.</p>
+                            </button>
+                        </div>
                     </div>
                     <!-- Rules panel -->
                     <div id="gt-rules-panel"></div>
                 </div>
             </section>
-
 
             <!-- ═══ LIVE SCORECARD ═══ -->
             <section class="doc-section" id="live-scorecard">
@@ -480,136 +524,45 @@
                 </div>
             </section>
 
-            <!-- ═══ HOLE WALKTHROUGH ═══ -->
-            <section class="doc-section" id="hole-walkthrough">
+            <!-- ═══ LEGENDS ═══ -->
+            <section class="doc-section" id="legends">
                 <div class="section-header">
-                    <div class="section-icon"><i class="bi bi-123"></i></div>
-                    <div><h2>3-Hole Walkthrough</h2><p class="section-subtitle">Step-by-step scoring for 3 holes from the Myrtle Beach scorecard.</p></div>
+                    <div class="section-icon"><i class="bi bi-tag-fill"></i></div>
+                    <div><h2>Legends & Symbols</h2><p class="section-subtitle">Every colour, letter, and icon decoded.</p></div>
                 </div>
                 <div class="card">
-                    <p style="font-size:.82rem;color:var(--ink-muted);margin-bottom:13px;line-height:1.6">Following <strong>Das2 (HCP 2)</strong> through holes 1, 7, and 15 — showing exactly how each score → points.</p>
-                    <div class="tab-bar">
-                        <button class="tab-btn active" onclick="showHoleTab(0,this)">Hole 1 (Par 4)</button>
-                        <button class="tab-btn" onclick="showHoleTab(1,this)">Hole 7 (Par 3)</button>
-                        <button class="tab-btn" onclick="showHoleTab(2,this)">Hole 15 (Par 4)</button>
+                    <!-- Cell background colours -->
+                    <div class="card-title"><i class="bi bi-palette"></i> Cell Background Colours</div>
+                    <div class="legend-grid">
+                        <div class="legend-item"><div class="legend-sym"><span style="display:inline-block;width:34px;height:22px;background:#ffd966;border:1px solid #b8960c;border-radius:3px"></span></div><div class="legend-info"><strong>Yellow — #FFD966</strong><span>HCP stroke applied on this hole</span></div></div>
+                        <div class="legend-item"><div class="legend-sym"><span style="display:inline-block;width:34px;height:22px;background:#d9d9d9;border:1px solid #b0b0b0;border-radius:3px"></span></div><div class="legend-info"><strong>Grey — #D9D9D9</strong><span>Standard stroke / par score cell</span></div></div>
+                        <div class="legend-item"><div class="legend-sym"><span style="display:inline-block;width:34px;height:22px;background:#ffffff;border:1px solid #c0c8c0;border-radius:3px"></span></div><div class="legend-info"><strong>White — #FFFFFF</strong><span>PAR row &amp; default cells</span></div></div>
+                        <div class="legend-item"><div class="legend-sym"><span style="display:inline-block;width:34px;height:22px;background:#fef9c3;border:1px solid #ca8a04;border-radius:3px"></span></div><div class="legend-info"><strong>Light Yellow — #FEF9C3</strong><span>Eagle or better score</span></div></div>
+                        <div class="legend-item"><div class="legend-sym"><span style="display:inline-block;width:34px;height:22px;background:#d0f0d0;border:1px solid #16a34a;border-radius:50%"></span></div><div class="legend-info"><strong>Green circle — #D0F0D0</strong><span>Birdie score (circle shape)</span></div></div>
+                        <div class="legend-item"><div class="legend-sym"><span style="display:inline-block;width:34px;height:22px;background:#ffc7c7;border:1px solid #dc2626;border-radius:3px"></span></div><div class="legend-info"><strong>Light Red — #FFC7C7</strong><span>Bogey score</span></div></div>
+                        <div class="legend-item"><div class="legend-sym"><span style="display:inline-block;width:34px;height:22px;background:#fca5a5;border:1px solid #991b1b;border-radius:3px"></span></div><div class="legend-info"><strong>Red — #FCA5A5</strong><span>Double bogey or worse</span></div></div>
+                        <div class="legend-item"><div class="legend-sym"><span style="display:inline-block;width:34px;height:22px;background:#dcfce7;border:1px solid #15803d;border-radius:3px"></span></div><div class="legend-info"><strong>Light Green — #DCFCE7</strong><span>Points / skin won cell</span></div></div>
                     </div>
 
-                    <div class="tab-pane active" id="wt-0">
-                        <div class="hole-detail">
-                            <div class="hole-hdr"><div><div style="font-size:.72rem;opacity:.8">Hole</div><div class="hole-num-big">1</div></div><div class="hole-meta-right">HCP Index: 14 · Par: 4<br/>Das2 gross: 4 · HCP: 2</div></div>
-                            <div class="hole-body">
-                                <div class="hole-row"><div class="hole-row-label">Gross Score</div><div class="hole-row-val"><span style="font-size:1.1rem;font-weight:800">4</span> <span class="badge b-gray">Par</span></div></div>
-                                <div class="hole-row"><div class="hole-row-label">HCP Strokes on Hole 1</div><div class="hole-row-val">0 strokes — HCP index 14, player HCP 2 only reaches holes with index ≤ 2</div></div>
-                                <div class="hole-row"><div class="hole-row-label">Net Score</div><div class="hole-row-val">4 − 0 = <strong>4</strong> (even par)</div></div>
-                                <div class="hole-row"><div class="hole-row-label">Points</div><div class="hole-row-val"><strong style="color:var(--blue);font-size:1rem">1.0 pt</strong> <span class="badge b-blue">Par = 1.0</span></div></div>
-                                <div class="hole-row"><div class="hole-row-label">Excel Cell Colour</div><div class="hole-row-val"><span style="background:#d9d9d9;border-radius:3px;padding:2px 8px;font-size:.75rem">Grey — no HCP stroke</span></div></div>
-                            </div>
-                        </div>
-                        <div class="info-box ib-blue"><i class="bi bi-info-circle-fill"></i><div><h5>HCP index 14 → no stroke for HCP-2 player</h5><p>Das2 has handicap 2. Strokes go to the 2 hardest holes (index 1 and 2). Hole 1 has index 14 — Das2 gets no extra stroke here. Gross 4 = net 4 = par = 1.0 pt. Cell stays grey in Excel.</p></div></div>
+                    <!-- Column summary colours -->
+                    <div class="card-title" style="margin-top:16px"><i class="bi bi-grid-3x3"></i> Summary Column Colours</div>
+                    <div class="legend-grid">
+                        <div class="legend-item"><div class="legend-sym"><span style="display:inline-block;width:34px;height:22px;background:#b6d7a8;border:1px solid #6aa84f;border-radius:3px"></span></div><div class="legend-info"><strong>Green — #B6D7A8</strong><span>OUT / IN / TOTAL columns</span></div></div>
+                        <div class="legend-item"><div class="legend-sym"><span style="display:inline-block;width:34px;height:22px;background:#cde7f5;border:1px solid #4a7bc4;border-radius:3px"></span></div><div class="legend-info"><strong>Light Blue — #CDE7F5</strong><span>Gross score summary (G) column</span></div></div>
+                        <div class="legend-item"><div class="legend-sym"><span style="display:inline-block;width:34px;height:22px;background:#e3d7f5;border:1px solid #7c3aed;border-radius:3px"></span></div><div class="legend-info"><strong>Lavender — #E3D7F5</strong><span>Net score summary (N) column</span></div></div>
+                        <div class="legend-item"><div class="legend-sym"><span style="display:inline-block;width:34px;height:22px;background:#f8faf9;border:1px solid #2563eb;border-radius:3px"></span></div><div class="legend-info"><strong>Off-white — #F8FAF9</strong><span>Carry-over indicator row</span></div></div>
                     </div>
 
-                    <div class="tab-pane" id="wt-1">
-                        <div class="hole-detail">
-                            <div class="hole-hdr"><div><div style="font-size:.72rem;opacity:.8">Hole</div><div class="hole-num-big">7</div></div><div class="hole-meta-right">HCP Index: 2 · Par: 3<br/>Das2 gross: 4 · HCP: 2</div></div>
-                            <div class="hole-body">
-                                <div class="hole-row"><div class="hole-row-label">Gross Score</div><div class="hole-row-val"><span style="font-size:1.1rem;font-weight:800">4</span> <span class="badge b-red">Bogey</span></div></div>
-                                <div class="hole-row"><div class="hole-row-label">HCP Strokes on Hole 7</div><div class="hole-row-val">1 stroke — HCP index 2, player HCP 2 → <strong>YELLOW cell!</strong></div></div>
-                                <div class="hole-row"><div class="hole-row-label">Net Score</div><div class="hole-row-val">4 − 1 = <strong>3</strong> (even par on par 3)</div></div>
-                                <div class="hole-row"><div class="hole-row-label">Points</div><div class="hole-row-val"><strong style="color:var(--blue);font-size:1rem">1.0 pt</strong> <span class="badge b-blue">Net Par = 1.0</span></div></div>
-                                <div class="hole-row"><div class="hole-row-label">Excel Cell Colour</div><div class="hole-row-val"><span style="background:#ffd966;border-radius:3px;padding:2px 8px;font-size:.75rem">Yellow — HCP stroke applied</span></div></div>
-                            </div>
-                        </div>
-                        <div class="info-box ib-yellow"><i class="bi bi-exclamation-triangle-fill"></i><div><h5>Yellow = the magic transform</h5><p>Gross 4 on par 3 would normally be a bogey = 0.0 pts. But HCP index 2 means Das2 (HCP 2) gets a stroke here. Net = 3 = par = <strong>1.0 pt</strong>. The yellow background in Excel signals this transformation.</p></div></div>
+                    <!-- Column label badges -->
+                    <div class="card-title" style="margin-top:16px"><i class="bi bi-tag"></i> Column Label Badges</div>
+                    <div class="legend-grid">
+                        <div class="legend-item"><div class="legend-sym"><span class="badge" style="background:#d6eac8;color:#1a5c1a">OUT</span></div><div class="legend-info"><strong>OUT</strong><span>Sum of holes 1–9 for that row</span></div></div>
+                        <div class="legend-item"><div class="legend-sym"><span class="badge" style="background:#d6eac8;color:#1a5c1a">IN</span></div><div class="legend-info"><strong>IN</strong><span>Sum of holes 10–18 for that row</span></div></div>
+                        <div class="legend-item"><div class="legend-sym"><span class="badge" style="background:#c3dfb4;color:#0f4d0f">TOTAL</span></div><div class="legend-info"><strong>TOTAL</strong><span>OUT + IN = full round total</span></div></div>
+                        <div class="legend-item"><div class="legend-sym"><span class="badge b-yellow">HCP ●</span></div><div class="legend-info"><strong>HCP Applied (●)</strong><span>Dot in score cell = stroke received on this hole</span></div></div>
+                        <div class="legend-item"><div class="legend-sym"><span class="badge" style="background:#cde7f5;color:#0c5a72;font-weight:800">G</span></div><div class="legend-info"><strong>G — Gross</strong><span>Player's raw total strokes</span></div></div>
+                        <div class="legend-item"><div class="legend-sym"><span class="badge" style="background:#e3d7f5;color:#5b3b8c;font-weight:800">N</span></div><div class="legend-info"><strong>N — Net</strong><span>Gross minus handicap strokes</span></div></div>
                     </div>
-
-                    <div class="tab-pane" id="wt-2">
-                        <div class="hole-detail">
-                            <div class="hole-hdr"><div><div style="font-size:.72rem;opacity:.8">Hole</div><div class="hole-num-big">15</div></div><div class="hole-meta-right">HCP Index: 1 · Par: 4<br/>Das2 gross: 5 · HCP: 2</div></div>
-                            <div class="hole-body">
-                                <div class="hole-row"><div class="hole-row-label">Gross Score</div><div class="hole-row-val"><span style="font-size:1.1rem;font-weight:800">5</span> <span class="badge b-red">Bogey gross</span></div></div>
-                                <div class="hole-row"><div class="hole-row-label">HCP Strokes on Hole 15</div><div class="hole-row-val">1 stroke — HCP index 1 (hardest hole!) · YELLOW cell</div></div>
-                                <div class="hole-row"><div class="hole-row-label">Net Score</div><div class="hole-row-val">5 − 1 = <strong>4</strong> (even par)</div></div>
-                                <div class="hole-row"><div class="hole-row-label">Points</div><div class="hole-row-val"><strong style="color:var(--blue);font-size:1rem">0.5 pt</strong> <span class="badge b-blue">Net Par = 0.5</span></div></div>
-                                <div class="hole-row"><div class="hole-row-label">Skode</div><div class="hole-row-val">No Birdie/Eagle — no skode event this hole</div></div>
-                            </div>
-                        </div>
-                        <div class="info-box ib-green"><i class="bi bi-lightbulb-fill"></i><div><h5>Hole 15 = HCP index 1 — hardest hole</h5><p>Every player with any handicap gets a stroke here. Das2's gross 5 (bogey) becomes net 4 (par) = 0.5 pts. The Excel shows 0.5 in the points cell for hole 15, confirming the calculation.</p></div></div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- ═══ POINTS ═══ -->
-            <section class="doc-section" id="points">
-                <div class="section-header">
-                    <div class="section-icon"><i class="bi bi-star-fill"></i></div>
-                    <div><h2>Points System</h2><p class="section-subtitle">How the Pts. row is calculated for every hole.</p></div>
-                </div>
-                <div class="card">
-                    <p style="font-size:.82rem;color:var(--ink-muted);margin-bottom:11px;line-height:1.6">Points are Stableford-based: compare the player's <strong>net score</strong> (gross minus HCP strokes on that hole) against par.</p>
-                    <table class="pts-table">
-                        <tr><th>Net vs Par</th><th>Name</th><th>Points</th><th>Example (Par 4)</th></tr>
-                        <tr><td>3+ under</td><td>Albatross</td><td><strong style="color:#92400e">3.0</strong></td><td>Hole-in-one on par 4</td></tr>
-                        <tr><td>2 under</td><td>Eagle</td><td><strong style="color:#ca8a04">2.0</strong></td><td>Score 2, no HCP stroke</td></tr>
-                        <tr><td>1 under</td><td>Birdie</td><td><strong style="color:var(--green)">1.0</strong></td><td>Score 3, no HCP stroke</td></tr>
-                        <tr><td>Even (Par)</td><td>Par</td><td><strong style="color:var(--blue)">0.5</strong></td><td>Score 4, no HCP stroke</td></tr>
-                        <tr><td>1 over</td><td>Bogey</td><td><strong style="color:var(--ink-faint)">0.0</strong></td><td>Score 5, no HCP stroke</td></tr>
-                        <tr><td>2+ over</td><td>Double+</td><td><strong style="color:var(--red)">0.0</strong></td><td>Score 6+, no HCP stroke</td></tr>
-                    </table>
-                    <div class="info-box ib-yellow">
-                        <i class="bi bi-exclamation-triangle-fill"></i>
-                        <div><h5>Yellow cell = HCP stroke applied</h5><p>From your Excel: a <strong>yellow background</strong> (FFD966) on a stroke cell means the player received a handicap stroke on that hole. Their net score = gross − 1. So a 5 on par 4 with 1 HCP stroke = net 4 = Par = 0.5 pts (not 0.0 for bogey).</p></div>
-                    </div>
-                    <div class="info-box ib-blue">
-                        <i class="bi bi-info-circle-fill"></i>
-                        <div><h5>Which holes get HCP strokes?</h5><p>Holes are ranked by HCP Index (1=hardest). A player with HCP 3 gets one stroke on HCP-index holes 1, 2, and 3. In your Excel, Hole HCP row shows index 3 is Hole 16 (back 9), index 2 is Hole 7, index 1 is Hole 16 — those yellow cells for each player confirm where they received strokes.</p></div>
-                    </div>
-                    <div class="info-box ib-red">
-                        <i class="bi bi-shield-exclamation"></i>
-                        <div><h5>Score Cap Rule</h5><p>Each hole has a maximum score: <strong>double par</strong> on par 3 (6) and par 4 (8), and a flat <strong>8</strong> on par 5. When a player's score hits the cap, the <strong>handicap stroke on that hole is removed</strong> — so the net score equals the cap. Capped cells are marked with an orange underline on the scorecard.</p></div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- ═══ SKINS ═══ -->
-            <section class="doc-section" id="skins">
-                <div class="section-header">
-                    <div class="section-icon"><i class="bi bi-currency-dollar"></i></div>
-                    <div><h2>Skins</h2><p class="section-subtitle">Progressive vs Regular — how carry-over works hole by hole.</p></div>
-                </div>
-                <div class="card">
-                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:14px">
-                        <div style="background:var(--green-soft);border:1px solid #bbf7d0;border-radius:var(--radius);padding:13px">
-                            <div style="font-weight:700;font-size:.86rem;color:var(--brand);margin-bottom:7px"><i class="bi bi-arrow-up-circle-fill"></i> Progressive Skins</div>
-                            <div style="font-size:.78rem;color:var(--ink-muted);line-height:1.6">Tied hole → value <strong>carries forward</strong> to next hole. Skins accumulate until someone wins outright. Big payouts possible on late holes.</div>
-                        </div>
-                        <div style="background:#f8fafc;border:1px solid var(--border);border-radius:var(--radius);padding:13px">
-                            <div style="font-weight:700;font-size:.86rem;color:var(--ink);margin-bottom:7px"><i class="bi bi-dash-circle"></i> Regular Skins</div>
-                            <div style="font-size:.78rem;color:var(--ink-muted);line-height:1.6">Tied hole → skin is <strong>lost</strong> (no carryover). Each hole has a fixed value = total pot ÷ 18. Simpler but no drama.</div>
-                        </div>
-                    </div>
-                    <div class="card-title"><i class="bi bi-diagram-3"></i> Progressive Carry-over Example</div>
-                    <div class="skin-timeline">
-                        <div class="skin-hole tied"><div class="skin-hole-num">1</div><div style="flex:1"><strong>Hole 1</strong> — Tied (two players both net 4)</div><div class="skin-val carried">↑ ₹100 carries</div></div>
-                        <div class="skin-hole carried"><div class="skin-hole-num">2</div><div style="flex:1"><strong>Hole 2</strong> — Tied again</div><div class="skin-val carried">↑ ₹200 carries</div></div>
-                        <div class="skin-hole won"><div class="skin-hole-num">3</div><div style="flex:1"><strong>Hole 3</strong> — Das2 wins outright (net 3 vs others net 4+)</div><div class="skin-val won">✓ Wins ₹300!</div></div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- ═══ PUTTS ═══ -->
-            <section class="doc-section" id="putts">
-                <div class="section-header">
-                    <div class="section-icon"><i class="bi bi-bullseye"></i></div>
-                    <div><h2>Putts</h2><p class="section-subtitle">Green-putting count tracked hole by hole.</p></div>
-                </div>
-                <div class="card">
-                    <table class="pts-table">
-                        <tr><th>Putts</th><th>Meaning</th><th>Bet relevance</th></tr>
-                        <tr><td><strong>0</strong></td><td>Chip-in or holed from off green</td><td>Special reward event</td></tr>
-                        <tr><td><strong>1</strong></td><td>Single putt — excellent green play</td><td>One-putt side bet wins</td></tr>
-                        <tr><td><strong>2</strong></td><td>Standard two-putt</td><td>No bet implication typically</td></tr>
-                        <tr><td><strong>3+</strong></td><td>Three-putt — penalty territory</td><td>Three-putt penalty bets</td></tr>
-                    </table>
                 </div>
             </section>
 
@@ -617,29 +570,87 @@
             <section class="doc-section" id="skode-junk">
                 <div class="section-header">
                     <div class="section-icon"><i class="bi bi-trophy-fill"></i></div>
-                    <div><h2>Skode & Junk</h2><p class="section-subtitle">Side reward events — recorded after each hole score is saved.</p></div>
+                    <div><h2>Skode &amp; Junk</h2><p class="section-subtitle">Full reference — every event, short code, hole restriction and key rule.</p></div>
                 </div>
-                <div class="card">
-                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:13px">
-                        <div style="background:var(--green-soft);border:1px solid #bbf7d0;border-radius:var(--radius);padding:13px">
-                            <div style="font-weight:700;font-size:.86rem;color:var(--brand);margin-bottom:6px"><i class="bi bi-star-fill"></i> SKODE</div>
-                            <div style="font-size:.78rem;color:var(--ink-muted);line-height:1.6">Score-based: <strong>Birdie (B)</strong>, <strong>Eagle (E)</strong>, <strong>Net Birdie (N)</strong>, <strong>Good Game (GG)</strong>. Pool winner = most Skode events in the round.</div>
-                        </div>
-                        <div style="background:var(--accent-light);border:1px solid #fde68a;border-radius:var(--radius);padding:13px">
-                            <div style="font-weight:700;font-size:.86rem;color:#92400e;margin-bottom:6px"><i class="bi bi-gem"></i> JUNK</div>
-                            <div style="font-size:.78rem;color:var(--ink-muted);line-height:1.6">Physical: <strong>Nearest To Pin (NT)</strong>, <strong>Longest Drive (LD)</strong>, <strong>Sandy</strong> (bunker par), <strong>Greenie</strong> (par-3 on green in 1). Won per hole.</div>
-                        </div>
-                    </div>
+
+                <!-- Legend pills -->
+                <div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px">
+                    <span style="display:inline-flex;align-items:center;gap:5px;background:#0e7490;color:#fff;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:99px"><i class="bi bi-circle-fill" style="font-size:7px"></i> Score Junk — auto earned</span>
+                    <span style="display:inline-flex;align-items:center;gap:5px;background:#15803d;color:#fff;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:99px"><i class="bi bi-circle-fill" style="font-size:7px"></i> Positive Junk</span>
+                    <span style="display:inline-flex;align-items:center;gap:5px;background:#dc2626;color:#fff;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:99px"><i class="bi bi-circle-fill" style="font-size:7px"></i> Negative Junk</span>
+                    <span style="display:inline-flex;align-items:center;gap:5px;background:#7c3aed;color:#fff;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:99px"><i class="bi bi-circle-fill" style="font-size:7px"></i> Skode</span>
+                    <span style="display:inline-flex;align-items:center;gap:5px;background:#374151;color:#fff;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:99px"><i class="bi bi-1-circle-fill" style="font-size:9px"></i> Once/Game</span>
+                    <span style="display:inline-flex;align-items:center;gap:5px;background:#b45309;color:#fff;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:99px"><i class="bi bi-person-fill" style="font-size:9px"></i> Self-Call</span>
+                </div>
+
+                <!-- SCORE-BASED JUNKS -->
+                <div class="card" style="margin-bottom:12px">
+                    <div class="card-title" style="color:#0e7490"><i class="bi bi-bullseye"></i> Score-Based Junks — Auto Earned</div>
                     <table class="pts-table">
-                        <tr><th>Symbol</th><th>Event</th><th>Type</th><th>Trigger</th></tr>
-                        <tr><td><span class="badge b-green">B</span></td><td>Birdie</td><td>Skode</td><td>1 under par (gross)</td></tr>
-                        <tr><td><span class="badge b-yellow">E</span></td><td>Eagle</td><td>Skode</td><td>2 under par (gross)</td></tr>
-                        <tr><td><span class="badge b-blue">N</span></td><td>Net Event</td><td>Skode</td><td>1 under par after HCP stroke</td></tr>
-                        <tr><td><span class="badge b-purple">GG</span></td><td>Good Game</td><td>Skode</td><td>Organiser assigned</td></tr>
-                        <tr><td><span class="badge b-gray">NT</span></td><td>Nearest To Pin</td><td>Junk</td><td>Closest to hole on par-3</td></tr>
-                        <tr><td><i class="bi bi-flag-fill" style="color:var(--brand)"></i></td><td>Longest Drive</td><td>Junk</td><td>Furthest tee shot in fairway</td></tr>
+                        <tr><th>Code</th><th>Name</th><th>Score Requirement</th><th>Rule</th></tr>
+                        <tr><td><span class="badge" style="background:#e0f2fe;color:#0e7490;font-weight:800">H1</span></td><td>Hole-in-One</td><td>1 shot, any hole</td><td>Auto earned — one shot hole.</td></tr>
+                        <tr><td><span class="badge" style="background:#e0f2fe;color:#0e7490;font-weight:800">AL</span></td><td>Albatross</td><td>−3 (three under par)</td><td>Auto earned — three under par on the hole.</td></tr>
+                        <tr><td><span class="badge" style="background:#e0f2fe;color:#0e7490;font-weight:800">E</span></td><td>Eagle</td><td>−2 (two under par)</td><td>Auto earned — two strokes under par on the hole.</td></tr>
+                        <tr><td><span class="badge" style="background:#e0f2fe;color:#0e7490;font-weight:800">B</span></td><td>Birdie</td><td>−1 (one under par)</td><td>Auto earned — one stroke under par on the hole.</td></tr>
+                        <tr><td><span class="badge" style="background:#e0f2fe;color:#0e7490;font-weight:800">Bg</span></td><td>Bogey</td><td>+1 (one over par)</td><td>Auto earned — one stroke over par on the hole.</td></tr>
+                        <tr><td><span class="badge" style="background:#e0f2fe;color:#0e7490;font-weight:800">DB</span></td><td>Double Bogey</td><td>+2 (two over par)</td><td>Auto earned — two strokes over par on the hole.</td></tr>
                     </table>
-                    <div class="info-box ib-yellow"><i class="bi bi-exclamation-triangle-fill"></i><div><h5>Add bets before scores!</h5><p>Skode & Junk events only generate payout amounts if bets are configured <strong>before scores are entered</strong>.</p></div></div>
+                </div>
+
+                <!-- REGULAR JUNKS -->
+                <div class="card" style="margin-bottom:12px">
+                    <div class="card-title" style="color:#15803d"><i class="bi bi-gem"></i> Regular Junks</div>
+                    <table class="pts-table">
+                        <tr><th>Code</th><th>Name</th><th>Type</th><th>Hole Restriction</th><th>Once/Game</th><th>Self-Call</th><th>Key Rule</th></tr>
+                        <tr><td><span class="badge" style="background:#dcfce7;color:#15803d;font-weight:800">AQ</span></td><td>Aquamole</td><td style="color:#15803d">Positive</td><td>—</td><td style="color:#374151;font-weight:700">Yes</td><td>Yes</td><td>Once per game only.</td></tr>
+                        <tr><td><span class="badge" style="background:#dcfce7;color:#15803d;font-weight:800">AN</span></td><td>Aqua-Newt</td><td style="color:#15803d">Positive</td><td>—</td><td style="color:#374151;font-weight:700">Yes</td><td>Yes</td><td>Player can earn once per game only.</td></tr>
+                        <tr><td><span class="badge" style="background:#dcfce7;color:#15803d;font-weight:800">B!</span></td><td>BAM</td><td style="color:#15803d">Positive</td><td>NOT Hole 18</td><td>No</td><td>Yes</td><td>Must have made Twofer on this hole. Disabled on last hole (18).</td></tr>
+                        <tr><td><span class="badge" style="background:#dcfce7;color:#15803d;font-weight:800">BR</span></td><td>Bundle-Rooskie</td><td style="color:#15803d">Positive</td><td>Holes 1–17</td><td>No</td><td>Auto</td><td>Player must have made Newt &amp; Twofer on holes 1–17. Called player must miss both.</td></tr>
+                        <tr><td><span class="badge" style="background:#dcfce7;color:#15803d;font-weight:800">BZ</span></td><td>Buzzsaw</td><td style="color:#15803d">Positive</td><td>—</td><td>No</td><td style="color:#b45309;font-weight:700">Self</td><td>Progressive — keep calling each hole until one is missed, then gone for game. Stealable on H18.</td></tr>
+                        <tr><td><span class="badge" style="background:#fecaca;color:#dc2626;font-weight:800">C</span></td><td>Captain</td><td style="color:#dc2626">Negative</td><td>—</td><td>No</td><td style="color:#b45309;font-weight:700">Self</td><td>Negative junk — called by / on player.</td></tr>
+                        <tr><td><span class="badge" style="background:#dcfce7;color:#15803d;font-weight:800">CP</span></td><td>Chippie</td><td style="color:#15803d">Positive</td><td>—</td><td>No</td><td>Yes / Auto</td><td>Auto earned via Kramie skode → Chippie junk.</td></tr>
+                        <tr><td><span class="badge" style="background:#dcfce7;color:#15803d;font-weight:800">CTP</span></td><td>CTP</td><td style="color:#15803d">Positive</td><td>Par 3 only</td><td>No</td><td>No</td><td>Closest to pin. Par 3 holes only.</td></tr>
+                        <tr><td><span class="badge" style="background:#dcfce7;color:#15803d;font-weight:800">F</span></td><td>Flaggie</td><td style="color:#15803d">Positive</td><td>Par 3 only</td><td>No</td><td>Yes</td><td>Par 3 holes only.</td></tr>
+                        <tr><td><span class="badge" style="background:#dcfce7;color:#15803d;font-weight:800">G</span></td><td>Greenie</td><td style="color:#15803d">Positive</td><td>Par 3 only</td><td>No</td><td>Yes</td><td>Par 3 + score must equal par. Validation required.</td></tr>
+                        <tr><td><span class="badge" style="background:#fecaca;color:#dc2626;font-weight:800">GG</span></td><td>Georgie</td><td style="color:#dc2626">Negative</td><td>Holes 1–17</td><td style="color:#374151;font-weight:700">Yes</td><td>Auto</td><td>Auto applied if player fails to call Newt or Twofer by end of Hole 17.</td></tr>
+                        <tr><td><span class="badge" style="background:#dcfce7;color:#15803d;font-weight:800">JW</span></td><td>Jeweler</td><td style="color:#15803d">Positive</td><td>Holes 1–17 only</td><td style="color:#374151;font-weight:700">Yes</td><td>Auto</td><td>Auto earned when both Newt &amp; Twofer made same hole (H1–17). Cannot earn on H18.</td></tr>
+                        <tr><td><span class="badge" style="background:#dcfce7;color:#15803d;font-weight:800">J</span></td><td>Judy</td><td style="color:#15803d">Positive</td><td>—</td><td>No</td><td>Yes</td><td>Score must equal par. Validation required.</td></tr>
+                        <tr><td><span class="badge" style="background:#dcfce7;color:#15803d;font-weight:800">K</span></td><td>Keck</td><td style="color:#15803d">Positive</td><td>Par 3 only</td><td>No</td><td>No</td><td>Par 3 + score must equal par.</td></tr>
+                        <tr><td><span class="badge" style="background:#dcfce7;color:#15803d;font-weight:800">NT</span></td><td>Newt</td><td style="color:#15803d">Positive</td><td>NOT Hole 1</td><td style="color:#374151;font-weight:700">Yes</td><td>Called By</td><td>Cannot call on Hole 1. Auto-called on H18 if never called before.</td></tr>
+                        <tr><td><span class="badge" style="background:#dcfce7;color:#15803d;font-weight:800">P</span></td><td>Polie</td><td style="color:#15803d">Positive</td><td>—</td><td>No</td><td>Yes</td><td>—</td></tr>
+                        <tr><td><span class="badge" style="background:#dcfce7;color:#15803d;font-weight:800">S</span></td><td>Sandie</td><td style="color:#15803d">Positive</td><td>—</td><td>No</td><td>Yes / Auto</td><td>Auto earned via Sand Skode → Sandie junk.</td></tr>
+                        <tr><td><span class="badge" style="background:#dcfce7;color:#15803d;font-weight:800">SK</span></td><td>Schlenker</td><td style="color:#15803d">Positive</td><td>—</td><td style="color:#374151;font-weight:700">Yes</td><td>Yes</td><td>Once per game only.</td></tr>
+                        <tr><td><span class="badge" style="background:#dcfce7;color:#15803d;font-weight:800">SD</span></td><td>Shulu Sand Dance</td><td style="color:#15803d">Positive</td><td>Par 4 or 5 only</td><td>No</td><td>Yes</td><td>Par 4 or 5 + score must equal par.</td></tr>
+                        <tr><td><span class="badge" style="background:#dcfce7;color:#15803d;font-weight:800">SM</span></td><td>Sims</td><td style="color:#15803d">Positive</td><td>Par 3 only</td><td style="color:#374151;font-weight:700">Yes</td><td style="color:#b45309;font-weight:700">Self</td><td>Par 3 only. Self-call — no Called By prompt. Once per game.</td></tr>
+                        <tr><td><span class="badge" style="background:#dcfce7;color:#15803d;font-weight:800">ST</span></td><td>Stacker</td><td style="color:#15803d">Positive</td><td>—</td><td>No</td><td>Yes</td><td>—</td></tr>
+                        <tr><td><span class="badge" style="background:#dcfce7;color:#15803d;font-weight:800">T</span></td><td>Twofer</td><td style="color:#15803d">Positive</td><td>—</td><td style="color:#374151;font-weight:700">Yes</td><td>Called By</td><td>Once per game. Greys out after used. Auto-called on H18 if never called before.</td></tr>
+                        <tr><td><span class="badge" style="background:#dcfce7;color:#15803d;font-weight:800">UJ</span></td><td>Uncle Jack</td><td style="color:#15803d">Positive</td><td>—</td><td style="color:#374151;font-weight:700">Yes</td><td>Called By</td><td>Must have Newt already made. Once per game. 1 player can win per hole.</td></tr>
+                        <tr><td><span class="badge" style="background:#dcfce7;color:#15803d;font-weight:800">WB</span></td><td>Wham-Boozler</td><td style="color:#15803d">Positive</td><td>—</td><td style="color:#374151;font-weight:700">Yes</td><td>Yes</td><td>Once per game.</td></tr>
+                    </table>
+                </div>
+
+                <!-- SKODES -->
+                <div class="card" style="margin-bottom:12px">
+                    <div class="card-title" style="color:#7c3aed"><i class="bi bi-star-fill"></i> Skodes</div>
+                    <table class="pts-table">
+                        <tr><th>Code</th><th>Name</th><th>Type</th><th>Auto Earned</th><th>+Regular Skode</th><th>Key Rule</th></tr>
+                        <tr><td><span class="badge" style="background:#ede9fe;color:#7c3aed;font-weight:800">SS</span></td><td>Sand Skode</td><td style="color:#7c3aed">Positive</td><td>No</td><td style="color:#15803d;font-weight:700">Yes +1</td><td>Self-call — no Called By prompt. Also triggers Sandie junk + Regular Skode +1.</td></tr>
+                        <tr><td><span class="badge" style="background:#ede9fe;color:#7c3aed;font-weight:800">KM</span></td><td>Kramie</td><td style="color:#7c3aed">Positive</td><td>No</td><td style="color:#15803d;font-weight:700">Yes +1</td><td>Regular Skode +1 when earned. Also adds bonus Chippie junk.</td></tr>
+                        <tr><td><span class="badge" style="background:#ede9fe;color:#7c3aed;font-weight:800">FN</span></td><td>Fennell</td><td style="color:#7c3aed">Positive</td><td>No</td><td style="color:#15803d;font-weight:700">Yes +1</td><td>Self-call — no Called By prompt. Regular Skode +1. Stealable on H18.</td></tr>
+                        <tr><td><span class="badge" style="background:#fecaca;color:#dc2626;font-weight:800">N</span></td><td>Negative Skode</td><td style="color:#dc2626">Negative</td><td style="color:#dc2626;font-weight:700">Yes — H9 &amp; H18</td><td>No</td><td>Auto on Hole 9 &amp; Hole 18 if NO skode earned that hole. Does NOT reduce Regular count.</td></tr>
+                        <tr><td><span class="badge" style="background:#ede9fe;color:#7c3aed;font-weight:800">RS</span></td><td>Regular Skode</td><td style="color:#7c3aed">Counter</td><td>No</td><td>—</td><td>Cumulative counter. Goes +1 whenever any named skode is earned. Can NEVER go negative.</td></tr>
+                    </table>
+                </div>
+
+                <!-- Key notes -->
+                <div class="card">
+                    <div class="card-title"><i class="bi bi-info-circle-fill"></i> Key Rules &amp; Validation</div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+                        <div class="info-box ib-blue" style="margin:0"><i class="bi bi-geo-alt-fill"></i><div><h5>Hole restrictions</h5><p>Par 3 only: Flaggie, CTP, Greenie, Sims, Keck.<br/>Par 4 or 5 only: Shulu Sand Dance.<br/>NOT Hole 18: BAM. &nbsp;NOT Hole 1: Newt.</p></div></div>
+                        <div class="info-box ib-yellow" style="margin:0"><i class="bi bi-check2-circle"></i><div><h5>Score = Par required</h5><p>Judy, Greenie, Shulu Sand Dance, Keck — score must equal par. App validates before awarding.</p></div></div>
+                        <div class="info-box ib-green" style="margin:0"><i class="bi bi-arrow-repeat"></i><div><h5>Auto-call on Hole 18</h5><p>Newt &amp; Twofer auto-apply on Hole 18 if never called before. Jeweler auto-earns when both Newt &amp; Twofer made same hole (H1–17).</p></div></div>
+                        <div class="info-box ib-red" style="margin:0"><i class="bi bi-exclamation-triangle-fill"></i><div><h5>Georgie &amp; Negative Skode</h5><p>Georgie auto-penalty if Newt/Twofer not called by H17. Negative Skode auto-triggers at end of H9 &amp; H18 with no skode that hole.</p></div></div>
+                    </div>
                 </div>
             </section>
 
@@ -664,41 +675,97 @@
                 </div>
             </section>
 
-            <!-- ═══ GAME POINTS ═══ -->
-            <section class="doc-section" id="game-pts">
+            <!-- ═══ DOTS GAME ═══ -->
+            <section class="doc-section" id="dots-game">
                 <div class="section-header">
-                    <div class="section-icon"><i class="bi bi-people-fill"></i></div>
-                    <div><h2>Game Points (Team Match)</h2><p class="section-subtitle">Ryder Cup / Across Foursome match-play results per hole.</p></div>
+                    <div class="section-icon"><i class="bi bi-circle-fill"></i></div>
+                    <div><h2>Dots Game</h2><p class="section-subtitle">Earn or lose dots each hole — tally up and settle at the end of the round.</p></div>
                 </div>
-                <div class="card">
-                    <table class="pts-table">
-                        <tr><th>Hole result</th><th>Team 1 Points</th><th>Team 2 Points</th></tr>
-                        <tr><td>Team 1 wins outright</td><td><span class="badge b-green">1.0</span></td><td><span class="badge b-gray">0.0</span></td></tr>
-                        <tr><td>Hole halved (tie)</td><td><span class="badge b-blue">0.5</span></td><td><span class="badge b-blue">0.5</span></td></tr>
-                        <tr><td>Team 2 wins outright</td><td><span class="badge b-gray">0.0</span></td><td><span class="badge b-green">1.0</span></td></tr>
-                    </table>
-                    <div class="info-box ib-green"><i class="bi bi-lightbulb-fill"></i><div><h5>Match Bonus (from your Excel)</h5><p>Your Excel adds <strong>3 bonus points per match win</strong>. Max team points = total Stableford points + 3. E.g., "2.5 + 3 = 5.5" shown in the match section. 6 matches total (M1–M6) across 18 holes.</p></div></div>
+
+                <div class="card" style="margin-bottom:12px">
+                    <p style="font-size:.82rem;color:var(--ink-muted);line-height:1.65;margin-bottom:14px">Each hole has opportunities to earn or lose <strong>dots</strong> (points) based on various accomplishments or mistakes. At the end of the round, players tally their dots and settle up. Each category is typically worth <strong>1 dot</strong>.</p>
+
+                    <!-- Good dots -->
+                    <div class="card-title" style="color:#15803d;margin-bottom:10px"><i class="bi bi-check-circle-fill"></i> Good Dots — Earn</div>
+                    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-bottom:16px">
+                        <div style="border:1px solid #bbf7d0;border-radius:var(--radius);padding:11px 13px;background:#f0fdf4">
+                            <div style="display:flex;align-items:center;gap:7px;margin-bottom:4px"><div style="width:22px;height:22px;background:#15803d;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="bi bi-flag-fill" style="color:#fff;font-size:10px"></i></div><span style="font-weight:700;font-size:.82rem;color:#14532d">GIR — Green in Regulation</span></div>
+                            <p style="font-size:.74rem;color:#15803d;line-height:1.5;margin:0">Hit the green in regulation (par − 2 shots). E.g., on in 2 on a par 4.</p>
+                        </div>
+                        <div style="border:1px solid #bbf7d0;border-radius:var(--radius);padding:11px 13px;background:#f0fdf4">
+                            <div style="display:flex;align-items:center;gap:7px;margin-bottom:4px"><div style="width:22px;height:22px;background:#15803d;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="bi bi-bullseye" style="color:#fff;font-size:10px"></i></div><span style="font-weight:700;font-size:.82rem;color:#14532d">One-Putt</span></div>
+                            <p style="font-size:.74rem;color:#15803d;line-height:1.5;margin:0">Sink the ball with just one putt on the green.</p>
+                        </div>
+                        <div style="border:1px solid #bbf7d0;border-radius:var(--radius);padding:11px 13px;background:#f0fdf4">
+                            <div style="display:flex;align-items:center;gap:7px;margin-bottom:4px"><div style="width:22px;height:22px;background:#15803d;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="bi bi-star-fill" style="color:#fff;font-size:10px"></i></div><span style="font-weight:700;font-size:.82rem;color:#14532d">Birdie</span></div>
+                            <p style="font-size:.74rem;color:#15803d;line-height:1.5;margin:0">Score one stroke under par on the hole.</p>
+                        </div>
+                        <div style="border:1px solid #bbf7d0;border-radius:var(--radius);padding:11px 13px;background:#f0fdf4">
+                            <div style="display:flex;align-items:center;gap:7px;margin-bottom:4px"><div style="width:22px;height:22px;background:#15803d;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="bi bi-brilliance" style="color:#fff;font-size:10px"></i></div><span style="font-weight:700;font-size:.82rem;color:#14532d">Sandie</span></div>
+                            <p style="font-size:.74rem;color:#15803d;line-height:1.5;margin:0">Up-and-down for par or better from a greenside bunker.</p>
+                        </div>
+                        <div style="border:1px solid #bbf7d0;border-radius:var(--radius);padding:11px 13px;background:#f0fdf4">
+                            <div style="display:flex;align-items:center;gap:7px;margin-bottom:4px"><div style="width:22px;height:22px;background:#15803d;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="bi bi-bullseye" style="color:#fff;font-size:10px"></i></div><span style="font-weight:700;font-size:.82rem;color:#14532d">Chip-in</span></div>
+                            <p style="font-size:.74rem;color:#15803d;line-height:1.5;margin:0">Hole a shot from off the green.</p>
+                        </div>
+                        <div style="border:1px solid #bbf7d0;border-radius:var(--radius);padding:11px 13px;background:#f0fdf4">
+                            <div style="display:flex;align-items:center;gap:7px;margin-bottom:4px"><div style="width:22px;height:22px;background:#15803d;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="bi bi-trophy-fill" style="color:#fff;font-size:10px"></i></div><span style="font-weight:700;font-size:.82rem;color:#14532d">Longest Drive</span></div>
+                            <p style="font-size:.74rem;color:#15803d;line-height:1.5;margin:0">Longest tee shot that lands in the fairway on a designated hole.</p>
+                        </div>
+                        <div style="border:1px solid #bbf7d0;border-radius:var(--radius);padding:11px 13px;background:#f0fdf4">
+                            <div style="display:flex;align-items:center;gap:7px;margin-bottom:4px"><div style="width:22px;height:22px;background:#15803d;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="bi bi-geo-alt-fill" style="color:#fff;font-size:10px"></i></div><span style="font-weight:700;font-size:.82rem;color:#14532d">KP — Closest to Pin</span></div>
+                            <p style="font-size:.74rem;color:#15803d;line-height:1.5;margin:0">Closest tee shot to the hole on par 3s.</p>
+                        </div>
+                    </div>
+
+                    <!-- Bad dots -->
+                    <div class="card-title" style="color:#dc2626;margin-bottom:10px"><i class="bi bi-x-circle-fill"></i> Bad Dots — Lose</div>
+                    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-bottom:14px">
+                        <div style="border:1px solid #fecaca;border-radius:var(--radius);padding:11px 13px;background:#fff5f5">
+                            <div style="display:flex;align-items:center;gap:7px;margin-bottom:4px"><div style="width:22px;height:22px;background:#dc2626;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="bi bi-dash-circle-fill" style="color:#fff;font-size:10px"></i></div><span style="font-weight:700;font-size:.82rem;color:#991b1b">3-Putt (Snake)</span></div>
+                            <p style="font-size:.74rem;color:#dc2626;line-height:1.5;margin:0">Three putts on one green — loses you a dot (or gives one dot to everyone else).</p>
+                        </div>
+                        <div style="border:1px solid #fecaca;border-radius:var(--radius);padding:11px 13px;background:#fff5f5">
+                            <div style="display:flex;align-items:center;gap:7px;margin-bottom:4px"><div style="width:22px;height:22px;background:#dc2626;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="bi bi-droplet-fill" style="color:#fff;font-size:10px"></i></div><span style="font-weight:700;font-size:.82rem;color:#991b1b">Water Ball</span></div>
+                            <p style="font-size:.74rem;color:#dc2626;line-height:1.5;margin:0">Tee shot or approach lands in a water hazard — lose a dot.</p>
+                        </div>
+                        <div style="border:1px solid #fecaca;border-radius:var(--radius);padding:11px 13px;background:#fff5f5">
+                            <div style="display:flex;align-items:center;gap:7px;margin-bottom:4px"><div style="width:22px;height:22px;background:#dc2626;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="bi bi-signpost-fill" style="color:#fff;font-size:10px"></i></div><span style="font-weight:700;font-size:.82rem;color:#991b1b">OB / Lost Ball</span></div>
+                            <p style="font-size:.74rem;color:#dc2626;line-height:1.5;margin:0">Out of bounds or lost ball — lose a dot, same as water penalty.</p>
+                        </div>
+                    </div>
+
+                    <div class="info-box ib-blue"><i class="bi bi-info-circle-fill"></i><div><h5>How settling works</h5><p>At the end of the round, players compare dot totals. The difference between each player's net dots determines who pays whom and how much. Each dot is worth an agreed stake amount set before the round.</p></div></div>
                 </div>
             </section>
 
-            <!-- ═══ FAIRWAYS ═══ -->
-            <section class="doc-section" id="fairways">
+            <!-- ═══ SCORE CAP ═══ -->
+            <section class="doc-section" id="score-cap">
                 <div class="section-header">
-                    <div class="section-icon"><i class="bi bi-arrow-right-circle-fill"></i></div>
-                    <div><h2>Fairways</h2><p class="section-subtitle">Tee shot accuracy tracked for stats and side bets.</p></div>
+                    <div class="section-icon"><i class="bi bi-slash-circle-fill"></i></div>
+                    <div><h2>Score Cap (Capped)</h2><p class="section-subtitle">Maximum score allowed per hole — removes HCP stroke when triggered.</p></div>
                 </div>
-                .card">
-                <div class="legend-grid">
-                    <div class="legend-item"><div class="legend-sym"><span class="badge b-green">1</span></div><div class="legend-info"><strong>Hit</strong><span>Tee shot landed in fairway</span></div></div>
-                    <div class="legend-item"><div class="legend-sym"><span class="badge b-red">0</span></div><div class="legend-info"><strong>Missed</strong><span>Tee shot missed the fairway</span></div></div>
-                    <div class="legend-item"><div class="legend-sym" style="color:var(--ink-faint)">—</div><div class="legend-info"><strong>N/A</strong><span>Par-3 hole — no fairway to track</span></div></div>
+                <div class="card">
+                    <p style="font-size:.82rem;color:var(--ink-muted);line-height:1.65;margin-bottom:14px">To keep pace of play and prevent runaway scores, each hole has a <strong>maximum gross score</strong>. When a player reaches the cap, their score is locked at that value and any HCP stroke on that hole is <strong>removed</strong> — so their net score equals the cap.</p>
+
+                    <div class="card-title" style="margin-bottom:10px"><i class="bi bi-table"></i> Cap Values by Par</div>
+                    <table class="pts-table" style="margin-bottom:14px">
+                        <tr><th>Hole Par</th><th>Score Cap</th><th>Cap = Double Par?</th><th>Net when capped</th></tr>
+                        <tr><td><span class="badge b-blue">Par 3</span></td><td><strong>6</strong></td><td>Yes — double par</td><td>6 (HCP stroke removed)</td></tr>
+                        <tr><td><span class="badge b-blue">Par 4</span></td><td><strong>8</strong></td><td>Yes — double par</td><td>8 (HCP stroke removed)</td></tr>
+                        <tr><td><span class="badge b-blue">Par 5</span></td><td><strong>8</strong></td><td>No — flat cap of 8</td><td>8 (HCP stroke removed)</td></tr>
+                    </table>
+
+                    <div class="card-title" style="margin-bottom:10px"><i class="bi bi-eye-fill"></i> Scorecard Display</div>
+                    <p style="font-size:.82rem;color:var(--ink-muted);line-height:1.65;margin-bottom:10px">Capped cells are shown with an <strong style="color:#ea580c">orange underline</strong> in the scorecard. Hovering or tapping the cell shows a tooltip: <em>"Capped at X — handicap removed"</em>.</p>
+
+                    <div class="info-box ib-yellow"><i class="bi bi-exclamation-triangle-fill"></i><div><h5>Example</h5><p>Das1 scores <strong>9</strong> on a par 4 (cap = 8) with a HCP stroke on that hole. Score is capped at <strong>8</strong> and the HCP stroke is removed → net score = 8 = double bogey = 0 pts. Cell shows 8 with an orange underline.</p></div></div>
                 </div>
-        </div>
-        </section>
+            </section>
 
 
-</div><!-- /content -->
-</main>
+        </div><!-- /content -->
+    </main>
 </div><!-- /app -->
 
 <script>
@@ -1035,10 +1102,41 @@
         desc:'Each player scores points hole by hole based on their net score with HCP applied. The player with the most points after 18 holes wins.',
         activeRows:['Score','Points'],
         sections:[
-          {title:'How Vegas Scoring Works',icon:'bi-suit-spade-fill',items:[
-            'Points are awarded per hole based on each player\'s <strong>net score</strong> (gross minus HCP stroke on that hole).',
-            'The point values shown are the hole-by-hole results with HCP already factored in.',
-            'The player with the <strong>most total points at the end wins</strong>.'
+          {title:'Team Rotation (Every 3 Holes)',icon:'bi-arrow-repeat',items:[
+            'Holes 1–3 &amp; 10–12: <strong>Das 1 &amp; Das 2</strong> vs <strong>Das 3 &amp; Das 4</strong>',
+            'Holes 4–6 &amp; 13–15: <strong>Das 1 &amp; Das 4</strong> vs <strong>Das 2 &amp; Das 3</strong>',
+            'Holes 7–9 &amp; 16–18: <strong>Das 1 &amp; Das 3</strong> vs <strong>Das 2 &amp; Das 4</strong>',
+            'The <span style="display:inline-block;width:12px;height:12px;background:#d9d9d9;border:1px solid #bbb;border-radius:2px;vertical-align:middle"></span> <strong>grey</strong> and <span style="display:inline-block;width:12px;height:12px;background:#fff;border:1px solid #bbb;border-radius:2px;vertical-align:middle"></span> <strong>white</strong> background blocks on the Points row mark each 3-hole segment — a new block means new teams.'
+          ]},
+          {title:'Step 1 — Minimum Number (Net Score)',icon:'bi-dash-circle',items:[
+            'Each player\'s <strong>minimum number</strong> for a hole = their <strong>gross score</strong>, reduced by 1 if they have a <span style="background:#ffd966;padding:0 4px;border-radius:3px">yellow HCP cell</span> on that hole.',
+            '<strong>No yellow cell</strong> → minimum = gross stroke as played.',
+            '<strong>Yellow cell</strong> → minimum = gross stroke − 1 (one HCP stroke deducted).',
+            'Example: gross 5 with no yellow → minimum <strong>5</strong>. Gross 6 with yellow → minimum <strong>5</strong>.'
+          ]},
+          {title:'Step 2 — Team Vegas Number',icon:'bi-123',items:[
+            'Each team combines its two players\' minimum numbers into a single <strong>two-digit Vegas number</strong>.',
+            'Put the <strong>lower minimum first</strong> and the <strong>higher minimum second</strong>.',
+            'Example: minimums 4 and 4 → Vegas number <strong>44</strong>. Minimums 3 and 5 → Vegas number <strong>35</strong>.',
+            'Do this for both teams to get two Vegas numbers to compare.'
+          ]},
+          {title:'Step 3 — Points (Subtract & Award)',icon:'bi-calculator-fill',items:[
+            'Subtract the two teams\' Vegas numbers. The team with the <strong>lower Vegas number wins</strong> the hole.',
+            'Both players on the winning team each earn points equal to the <strong>positive difference</strong> between the two numbers.',
+            'If both Vegas numbers are <strong>equal</strong>, the hole is halved — no points awarded to either team.'
+          ]},
+          {title:'Step 4 — Par Flip Rule',icon:'bi-arrow-left-right',items:[
+            'Before finalising points, check whether <strong>any player\'s gross stroke = hole par</strong>, or whether <strong>any player\'s minimum number = hole par</strong> (this happens when a player scores one above par on a <span style="background:#ffd966;padding:0 3px;border-radius:2px">yellow HCP</span> hole — the HCP deduction brings their minimum down to par).',
+            'If <strong>any player</strong> on either team meets this condition → <strong>swap the two digits of the HIGHER Vegas number</strong> (the bigger of the two team numbers). E.g. 46 → 64, 45 → 54.',
+            '<strong>The outcome depends on which team the par-maker is on:</strong><br/>• Par-maker is on the <strong>lower team</strong> → the <em>opposing</em> (higher) team\'s number gets flipped → par-maker\'s own team wins the hole.<br/>• Par-maker is on the <strong>higher team</strong> → their <em>own</em> number gets flipped even higher → par-maker\'s own team loses more.',
+            'After the flip, subtract the two numbers — the team with the <strong>lower original (unflipped)</strong> Vegas number always wins.',
+            'If <strong>no player</strong> has gross = par or minimum = par → <strong>no flip</strong> — subtract as-is.'
+          ]},
+          {title:'Hole-by-Hole Examples',icon:'bi-list-ol',cards:[
+            '<div style="border:1px solid #e5e7eb;border-radius:10px;overflow:hidden"><div style="background:#f3f4f6;padding:7px 12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px"><strong style="font-size:.85rem">Hole 4 · Par 3 · H4–H6 · Das 1+Das 4 vs Das 2+Das 3</strong><span style="background:#6c757d;color:#fff;padding:2px 8px;border-radius:10px;font-size:.75em">No Flip</span></div><div style="display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #e5e7eb"><div style="padding:8px 12px;border-right:1px solid #e5e7eb"><div style="font-size:.7rem;font-weight:700;color:#6c757d;margin-bottom:3px">TEAM A · Das 1 + Das 4</div><div style="font-size:.78rem">Das 1: gross <strong>4</strong> → min <strong>4</strong></div><div style="font-size:.78rem">Das 4: gross <strong>5</strong> → min <strong>5</strong></div><div style="margin-top:5px;font-size:.82rem"><strong>Vegas: 45</strong> <span style="color:#16a34a;font-size:.85em">(lower — wins)</span></div></div><div style="padding:8px 12px"><div style="font-size:.7rem;font-weight:700;color:#6c757d;margin-bottom:3px">TEAM B · Das 2 + Das 3</div><div style="font-size:.78rem">Das 2: gross <strong>5</strong> → min <strong>5</strong></div><div style="font-size:.78rem">Das 3: gross <strong>6</strong> → min <strong>6</strong></div><div style="margin-top:5px;font-size:.82rem"><strong>Vegas: 56</strong> <span style="color:#6c757d;font-size:.85em">(higher)</span></div></div></div><div style="padding:8px 12px;background:#f0fdf4;font-size:.8rem">No player has gross = par (3) or min = par → <strong>no flip</strong>. 56 − 45 = <strong>11 pts each for Das 1 &amp; Das 4</strong></div></div>',
+            '<div style="border:1px solid #e5e7eb;border-radius:10px;overflow:hidden"><div style="background:#f5f3ff;padding:7px 12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px"><strong style="font-size:.85rem">Hole 2 · Par 3 · H1–H3 · Das 1+Das 2 vs Das 3+Das 4</strong><span style="background:#9333ea;color:#fff;padding:2px 8px;border-radius:10px;font-size:.75em">Flip — par-maker on LOWER team</span></div><div style="display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #e5e7eb"><div style="padding:8px 12px;border-right:1px solid #e5e7eb"><div style="font-size:.7rem;font-weight:700;color:#6c757d;margin-bottom:3px">TEAM A · Das 1 + Das 2 (higher)</div><div style="font-size:.78rem">Das 1: gross <strong>4</strong> → min <strong>4</strong></div><div style="font-size:.78rem">Das 2: gross <strong>5</strong> → min <strong>5</strong></div><div style="margin-top:5px;font-size:.82rem"><strong>Vegas: 45</strong> → flipped → <strong style="color:#dc2626">54</strong></div></div><div style="padding:8px 12px"><div style="font-size:.7rem;font-weight:700;color:#6c757d;margin-bottom:3px">TEAM B · Das 3 + Das 4 (lower)</div><div style="font-size:.78rem">Das 3: gross <strong>3</strong>=par <span style="background:#ffd966;padding:0 3px;border-radius:2px;font-size:.85em">HCP</span> → min <strong>2</strong></div><div style="font-size:.78rem">Das 4: gross <strong>5</strong> <span style="background:#ffd966;padding:0 3px;border-radius:2px;font-size:.85em">HCP</span> → min <strong>4</strong></div><div style="margin-top:5px;font-size:.82rem"><strong style="color:#16a34a">Vegas: 24</strong> <span style="color:#16a34a;font-size:.85em">(lower — par-maker\'s team)</span></div></div></div><div style="padding:6px 12px;background:#fdf4ff;font-size:.78rem;border-bottom:1px solid #e5e7eb">Das 3 gross = 3 = par · Das 3 on Team B (<strong>lower team</strong>) → flip opposing Team A: 45 → <strong>54</strong></div><div style="padding:8px 12px;background:#f0fdf4;font-size:.8rem">54 − 24 = <strong>30 pts each for Das 3 &amp; Das 4</strong> — par-maker\'s own team wins</div></div>',
+            '<div style="border:1px solid #e5e7eb;border-radius:10px;overflow:hidden"><div style="background:#f5f3ff;padding:7px 12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px"><strong style="font-size:.85rem">Hole 3 · Par 4 · H1–H3 · Das 1+Das 2 vs Das 3+Das 4</strong><span style="background:#9333ea;color:#fff;padding:2px 8px;border-radius:10px;font-size:.75em">Flip — par-maker on HIGHER team</span></div><div style="display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #e5e7eb"><div style="padding:8px 12px;border-right:1px solid #e5e7eb"><div style="font-size:.7rem;font-weight:700;color:#6c757d;margin-bottom:3px">TEAM A · Das 1 + Das 2 (lower)</div><div style="font-size:.78rem">Das 1: gross <strong>5</strong> → min <strong>5</strong></div><div style="font-size:.78rem">Das 2: gross <strong>3</strong> → min <strong>3</strong></div><div style="margin-top:5px;font-size:.82rem"><strong style="color:#16a34a">Vegas: 35</strong> <span style="color:#16a34a;font-size:.85em">(lower — wins)</span></div></div><div style="padding:8px 12px"><div style="font-size:.7rem;font-weight:700;color:#6c757d;margin-bottom:3px">TEAM B · Das 3 + Das 4 (higher)</div><div style="font-size:.78rem">Das 3: gross <strong>6</strong> → min <strong>6</strong></div><div style="font-size:.78rem">Das 4: gross <strong>4</strong>=par → min <strong>4</strong></div><div style="margin-top:5px;font-size:.82rem"><strong>Vegas: 46</strong> → flipped → <strong style="color:#dc2626">64</strong></div></div></div><div style="padding:6px 12px;background:#fdf4ff;font-size:.78rem;border-bottom:1px solid #e5e7eb">Das 4 gross = 4 = par · Das 4 on Team B (<strong>higher team</strong>) → flip own Team B: 46 → <strong>64</strong></div><div style="padding:8px 12px;background:#fff7ed;font-size:.8rem">64 − 35 = <strong>29 pts each for Das 1 &amp; Das 2</strong> — par-maker\'s own team loses more</div></div>',
+            '<div style="border:1px solid #e5e7eb;border-radius:10px;overflow:hidden"><div style="background:#f5f3ff;padding:7px 12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px"><strong style="font-size:.85rem">Hole 5 · Par 4 · H4–H6 · Das 1+Das 4 vs Das 2+Das 3</strong><span style="background:#9333ea;color:#fff;padding:2px 8px;border-radius:10px;font-size:.75em">Flip — par-maker on HIGHER team</span></div><div style="display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #e5e7eb"><div style="padding:8px 12px;border-right:1px solid #e5e7eb"><div style="font-size:.7rem;font-weight:700;color:#6c757d;margin-bottom:3px">TEAM A · Das 1 + Das 4 (lower)</div><div style="font-size:.78rem">Das 1: gross <strong>5</strong> → min <strong>5</strong></div><div style="font-size:.78rem">Das 4: gross <strong>3</strong> → min <strong>3</strong></div><div style="margin-top:5px;font-size:.82rem"><strong style="color:#16a34a">Vegas: 35</strong> <span style="color:#16a34a;font-size:.85em">(lower — wins)</span></div></div><div style="padding:8px 12px"><div style="font-size:.7rem;font-weight:700;color:#6c757d;margin-bottom:3px">TEAM B · Das 2 + Das 3 (higher)</div><div style="font-size:.78rem">Das 2: gross <strong>4</strong>=par → min <strong>4</strong></div><div style="font-size:.78rem">Das 3: gross <strong>5</strong> → min <strong>5</strong></div><div style="margin-top:5px;font-size:.82rem"><strong>Vegas: 45</strong> → flipped → <strong style="color:#dc2626">54</strong></div></div></div><div style="padding:6px 12px;background:#fdf4ff;font-size:.78rem;border-bottom:1px solid #e5e7eb">Das 2 gross = 4 = par · Das 2 on Team B (<strong>higher team</strong>) → flip own Team B: 45 → <strong>54</strong></div><div style="padding:8px 12px;background:#fff7ed;font-size:.8rem">54 − 35 = <strong>19 pts each for Das 1 &amp; Das 4</strong> — par-maker\'s own team loses more</div></div>'
           ]}
         ],
         scorecard:{
@@ -1046,29 +1144,83 @@
           course:'Myrtle Beach',
           par:      [4,3,4,3,4,4,3,5,5,3,4,3,4,3,4,3,4,4],
           hcpIndex: [13,3,9,15,5,1,11,17,7,8,18,2,4,10,14,6,16,12],
+          effectiveHcpIndex: [14,1,12,3,10,8,2,17,11,6,18,4,9,7,15,5,16,13],
           show:{ holeHcp:true },
           labels:{ ...GAME_TYPES.defaults.labels },
           pointBg:'#d9d9d9',
           pointBgAlt:'#ffffff',
           matchBlocks:true,
           sfPlayers:[
-            { name:'Das 1', hcp:1, scores:[3,4,5,4,5,5,6,4,3,6,4,6,4,6,3,5,4,4], points:[0,0,1,11,29,19,54,0,12,0,21,0,0,0,30,0,0,0] },
-            { name:'Das 2', hcp:2, scores:[4,5,3,5,4,5,5,4,6,4,4,5,5,6,6,5,4,3], points:[0,0,1,0,0,0,0,0,0,0,21,0,0,0,0,19,1,29] },
-            { name:'Das 3', hcp:3, scores:[4,3,6,6,5,4,3,5,4,5,6,4,4,5,4,5,5,6], points:[0,30,0,0,0,0,54,0,12,60,0,32,0,0,0,0,0,0] },
-            { name:'Das 4', hcp:4, scores:[4,5,4,5,3,4,4,5,4,4,6,4,6,5,5,4,5,6], points:[0,30,0,11,29,19,0,0,0,60,0,32,0,0,30,19,1,29] }
+            //  H:  1  2  3  4  5  6  7  8  9  10 11 12 13 14 15 16 17 18
+            { name:'Das 1', hcp:1,
+              hcpHoles:[0, 0, 0, 0, 0, 1, 0, 0, 0,  0, 0, 0, 0, 0, 0, 0, 0, 0],
+              scores:  [3, 4, 5, 4, 5, 5, 6, 4, 3,  6, 4, 6, 4, 6, 3, 5, 4, 4],
+              points:  [10, 0,29,11,19, 0,18, 0,12,  0,22, 0, 0, 0,29, 0, 0, 0] },
+            { name:'Das 2', hcp:2,
+              hcpHoles:[0, 0, 0, 0, 0, 1, 0, 0, 0,  0, 0, 1, 0, 0, 0, 0, 0, 0],
+              scores:  [4, 5, 3, 5, 4, 5, 5, 4, 6,  4, 4, 5, 5, 6, 6, 5, 4, 3],
+              points:  [10, 0,29, 0, 0, 0, 0, 0, 0,  0,22, 0, 0, 0, 0,10, 0,28] },
+            { name:'Das 3', hcp:3,
+              hcpHoles:[0, 1, 0, 0, 0, 1, 0, 0, 0,  0, 0, 1, 0, 0, 0, 0, 0, 0],
+              scores:  [4, 3, 6, 6, 5, 4, 3, 5, 4,  5, 6, 4, 4, 5, 4, 5, 5, 6],
+              points:  [0,30, 0, 0, 0, 0,18, 0,12,  1, 0,31, 0, 0, 0, 0, 0, 0] },
+            { name:'Das 4', hcp:4,
+              hcpHoles:[0, 1, 0, 0, 0, 1, 0, 0, 0,  0, 0, 1, 1, 0, 0, 0, 0, 0],
+              scores:  [4, 5, 4, 5, 3, 4, 4, 5, 4,  4, 6, 4, 6, 5, 5, 4, 5, 6],
+              points:  [0,30, 0,11,19, 0, 0, 0, 0,  1, 0,31, 0, 0,29,10, 0,28] }
           ]
         }
       },
 
       ultra_vegas:{
         title:'Ultra Vegas', icon:'bi-suit-club-fill', color:'#7c3aed',
-        desc:'Enhanced Vegas format using the base course handicap. Each player scores points hole by hole based on their net score.',
+        desc:'Enhanced Vegas combining <strong>strokes</strong> and <strong>putts</strong> into two separate Vegas numbers each hole. Each team\'s two players form a 2-digit <em>stroke</em> Vegas number (lower minimum first) and a 2-digit <em>putts</em> Vegas number (lower putts first). Stroke difference D_s and putts difference D_p are calculated independently — <strong>same team wins both → D_s + D_p</strong>; <strong>different teams win → |D_s − D_p|</strong> (larger margin wins). Par Flip and 1-Putt Flip rules apply separately on each layer.<br/><br/><em>Example — Hole 17 (Par 3): Das4+Das3 vs Das1+Das2. Strokes: Team A mins 3+4=<strong>34</strong>, Team B mins 5+3=<strong>35</strong>. Both teams have par-makers (Das4 &amp; Das2 gross=3=par) → no flip. D_s=35−34=<strong>1</strong>, Team A wins. Putts: Team A 2+2=<strong>22</strong>, Team B 1+2=<strong>12</strong>. Das1 (Team B) 1-putt → flip Team A: 22→<strong>22</strong> (palindrome). D_p=22−12=<strong>10</strong>, Team B wins. Different winners → |10−1|=<strong>9 pts</strong> each for Das1 &amp; Das2.</em>',
         activeRows:['Score','Putts','Points'],
         sections:[
-          {title:'How Ultra Vegas Scoring Works',icon:'bi-suit-club-fill',items:[
-            'Points are awarded per hole based on each player\'s <strong>net score</strong> (gross minus HCP stroke on that hole).',
-            'The point values shown are the hole-by-hole results with HCP already factored in.',
-            'The player with the <strong>most total points at the end wins</strong>.'
+          {title:'Team Rotation (Every 3 Holes)',icon:'bi-arrow-repeat',items:[
+            'Holes 1–3 &amp; 10–12: <strong>Das 2 &amp; Das 3</strong> vs <strong>Das 4 &amp; Das 1</strong>',
+            'Holes 4–6 &amp; 13–15: <strong>Das 4 &amp; Das 2</strong> vs <strong>Das 1 &amp; Das 3</strong>',
+            'Holes 7–9 &amp; 16–18: <strong>Das 4 &amp; Das 3</strong> vs <strong>Das 1 &amp; Das 2</strong>',
+            'The <span style="display:inline-block;width:12px;height:12px;background:#d9d9d9;border:1px solid #bbb;border-radius:2px;vertical-align:middle"></span> <strong>grey</strong> and <span style="display:inline-block;width:12px;height:12px;background:#fff;border:1px solid #bbb;border-radius:2px;vertical-align:middle"></span> <strong>white</strong> background blocks on the Points row mark each 3-hole segment — a new block means new teams.'
+          ]},
+          {title:'Step 1 — Minimum Number (Net Score)',icon:'bi-dash-circle',items:[
+            'Same rule as Vegas: each player\'s <strong>minimum number</strong> = their <strong>gross score</strong>, reduced by 1 if they have a <span style="background:#ffd966;padding:0 4px;border-radius:3px">yellow HCP cell</span> on that hole.',
+            '<strong>No yellow cell</strong> → minimum = gross stroke as played.',
+            '<strong>Yellow cell</strong> → minimum = gross stroke − 1 (one HCP stroke deducted).',
+            'Example: gross 6 with yellow → minimum <strong>5</strong>. Gross 5 with no yellow → minimum <strong>5</strong>.'
+          ]},
+          {title:'Step 2 — Team Stroke Vegas Number',icon:'bi-123',items:[
+            'Same as Vegas: combine each team\'s two players\' minimum numbers into a <strong>two-digit Vegas number</strong>.',
+            'Put the <strong>lower minimum first</strong>, the <strong>higher minimum second</strong>.',
+            'Example: minimums 3 and 5 → Vegas number <strong>35</strong>. Minimums 4 and 4 → <strong>44</strong>.',
+            'Build the stroke Vegas number for both teams.'
+          ]},
+          {title:'Step 3 — Par Flip Rule (Strokes)',icon:'bi-arrow-left-right',items:[
+            'Before finalising stroke points, check whether <strong>any player\'s gross stroke = hole par</strong>, or whether <strong>any player\'s minimum number = hole par</strong> (this happens when a player scores one above par on a <span style="background:#ffd966;padding:0 3px;border-radius:2px">yellow HCP</span> hole — the HCP deduction brings their minimum down to par).',
+            'If <strong>only one team</strong> has a par-maker → <strong>swap the two digits of the HIGHER stroke Vegas number</strong> (the bigger of the two team numbers). E.g. 67 → 76, 45 → 54.',
+            '<strong>Which number gets flipped depends on which team the par-maker is on:</strong><br/>• Par-maker is on the <strong>lower team</strong> → the <em>opposing</em> (higher) team\'s number gets flipped → par-maker\'s own team wins the hole.<br/>• Par-maker is on the <strong>higher team</strong> → their <em>own</em> number gets flipped even higher → par-maker\'s own team loses more.',
+            'If <strong>both teams</strong> have a par-maker → <strong>no flip</strong> — subtract as-is.',
+            'If <strong>neither team</strong> has a par-maker → <strong>no flip</strong> — subtract as-is.'
+          ]},
+          {title:'Step 4 — Putts Vegas Number & 1-Putt Flip',icon:'bi-bullseye',items:[
+            'After strokes, do the same for <strong>putts</strong>: each team combines its two players\' putts into a <strong>two-digit putts Vegas number</strong>.',
+            'Put the <strong>lower putts count first</strong>, the <strong>higher count second</strong> (same lower-first rule as strokes).',
+            'Example: putts 1 and 2 → putts Vegas number <strong>12</strong>. Putts 2 and 3 → <strong>23</strong>.',
+            '<strong>1-Putt Flip Rule</strong>: if any player on a team has exactly <strong>1 putt</strong> on that hole → <strong>swap the two digits</strong> of the <em>opposing team\'s</em> putts Vegas number.',
+            'Example: opposing team putts Vegas is 23 → after flip it becomes <strong>32</strong>. If the opposing team\'s number is a palindrome like 33, the flip does not change it.',
+            'Then subtract the two putts Vegas numbers to get the <strong>putts difference (D_p)</strong>.'
+          ]},
+          {title:'Step 5 — Combined Points & Award',icon:'bi-calculator-fill',items:[
+            'You now have two values: the <strong>stroke difference (D_s)</strong> and the <strong>putts difference (D_p)</strong>.',
+            'Check which team won strokes (lower stroke Vegas number) and which team won putts (lower putts Vegas number).',
+            'If the <strong>same team wins both</strong> strokes and putts → that team earns <strong>D_s + D_p</strong> points. Both players on the winning team each receive that total.',
+            'If <strong>different teams win</strong> (one team wins strokes, the other wins putts) → the team with the <strong>larger difference</strong> wins <strong>|D_s − D_p|</strong> points. If D_s equals D_p, the hole is halved — no points.',
+            'Points always go to the team that wins by more. Both players on that team each receive the same total.'
+          ]},
+          {title:'Hole-by-Hole Examples',icon:'bi-list-ol',cards:[
+            '<div style="border:1px solid #e5e7eb;border-radius:10px;overflow:hidden"><div style="background:#f3f4f6;padding:7px 12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px"><strong style="font-size:.85rem">Hole 5 · Par 3 · H4–H6 · Das 4+Das 2 vs Das 1+Das 3</strong><span style="background:#6c757d;color:#fff;padding:2px 8px;border-radius:10px;font-size:.75em">Both teams have par-maker · No flip</span></div><div style="padding:4px 12px;background:#e0e7ff;font-size:.7rem;font-weight:700;color:#3730a3;letter-spacing:.04em">STROKES</div><div style="display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #e5e7eb"><div style="padding:8px 12px;border-right:1px solid #e5e7eb"><div style="font-size:.7rem;font-weight:700;color:#6c757d;margin-bottom:3px">TEAM A · Das 4 + Das 2</div><div style="font-size:.78rem">Das 4: gross <strong>3</strong> <span style="background:#ffd966;padding:0 3px;border-radius:2px;font-size:.85em">HCP</span> → min <strong>2</strong></div><div style="font-size:.78rem">Das 2: gross <strong>3</strong>=par → min <strong>3</strong></div><div style="margin-top:5px;font-size:.82rem"><strong style="color:#16a34a">Stroke Vegas: 23</strong> <span style="color:#16a34a;font-size:.85em">(lower)</span></div></div><div style="padding:8px 12px"><div style="font-size:.7rem;font-weight:700;color:#6c757d;margin-bottom:3px">TEAM B · Das 1 + Das 3</div><div style="font-size:.78rem">Das 1: gross <strong>4</strong> <span style="background:#ffd966;padding:0 3px;border-radius:2px;font-size:.85em">HCP</span> → min <strong>3</strong></div><div style="font-size:.78rem">Das 3: gross <strong>3</strong>=par → min <strong>3</strong></div><div style="margin-top:5px;font-size:.82rem"><strong>Stroke Vegas: 33</strong> <span style="color:#6c757d;font-size:.85em">(higher)</span></div></div></div><div style="padding:5px 12px;background:#eff6ff;font-size:.78rem;border-bottom:1px solid #e5e7eb">Das 2 (Team A) &amp; Das 3 (Team B) both gross = 3 = par → <strong>both teams → no flip</strong>. D_s = 33 − 23 = <strong>10</strong> · Team A wins strokes</div><div style="padding:4px 12px;background:#e0e7ff;font-size:.7rem;font-weight:700;color:#3730a3;letter-spacing:.04em">PUTTS</div><div style="display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #e5e7eb"><div style="padding:8px 12px;border-right:1px solid #e5e7eb"><div style="font-size:.7rem;font-weight:700;color:#6c757d;margin-bottom:3px">TEAM A PUTTS</div><div style="font-size:.78rem">Das 4: <strong>1</strong> <span style="color:#9333ea;font-weight:700">(1-putt!)</span> · Das 2: 2</div><div style="margin-top:5px;font-size:.82rem"><strong style="color:#16a34a">Putts Vegas: 12</strong> <span style="color:#16a34a;font-size:.85em">(lower)</span></div></div><div style="padding:8px 12px"><div style="font-size:.7rem;font-weight:700;color:#6c757d;margin-bottom:3px">TEAM B PUTTS</div><div style="font-size:.78rem">Das 1: 2 · Das 3: 2</div><div style="margin-top:5px;font-size:.82rem"><strong>Putts Vegas: 22</strong> → Das 4 flip → <strong>22</strong> <span style="color:#6c757d;font-size:.85em">(palindrome)</span></div></div></div><div style="padding:5px 12px;background:#eff6ff;font-size:.78rem;border-bottom:1px solid #e5e7eb">Das 4 (Team A) 1-putt → flip Team B: 22 → <strong>22</strong> (palindrome). D_p = 22 − 12 = <strong>10</strong> · Team A wins putts</div><div style="padding:8px 12px;background:#f0fdf4;font-size:.8rem">Same team wins both → D_s + D_p = 10 + 10 = <strong>20 pts each for Das 4 &amp; Das 2</strong></div></div>',
+            '<div style="border:1px solid #e5e7eb;border-radius:10px;overflow:hidden"><div style="background:#f3f4f6;padding:7px 12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px"><strong style="font-size:.85rem">Hole 6 · Par 4 · H4–H6 · Das 4+Das 2 vs Das 1+Das 3</strong><span style="background:#6c757d;color:#fff;padding:2px 8px;border-radius:10px;font-size:.75em">Both teams have par-maker · No flip</span></div><div style="padding:4px 12px;background:#e0e7ff;font-size:.7rem;font-weight:700;color:#3730a3;letter-spacing:.04em">STROKES</div><div style="display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #e5e7eb"><div style="padding:8px 12px;border-right:1px solid #e5e7eb"><div style="font-size:.7rem;font-weight:700;color:#6c757d;margin-bottom:3px">TEAM A · Das 4 + Das 2</div><div style="font-size:.78rem">Das 4: gross <strong>5</strong> <span style="background:#ffd966;padding:0 3px;border-radius:2px;font-size:.85em">HCP</span> → min <strong>4</strong>=par</div><div style="font-size:.78rem">Das 2: gross <strong>5</strong> (HCP scoring) → min <strong>4</strong>=par</div><div style="margin-top:5px;font-size:.82rem"><strong style="color:#16a34a">Stroke Vegas: 44</strong> <span style="color:#16a34a;font-size:.85em">(lower)</span></div></div><div style="padding:8px 12px"><div style="font-size:.7rem;font-weight:700;color:#6c757d;margin-bottom:3px">TEAM B · Das 1 + Das 3</div><div style="font-size:.78rem">Das 1: gross <strong>5</strong> <span style="background:#ffd966;padding:0 3px;border-radius:2px;font-size:.85em">HCP</span> → min <strong>4</strong>=par</div><div style="font-size:.78rem">Das 3: gross <strong>5</strong> → min <strong>5</strong></div><div style="margin-top:5px;font-size:.82rem"><strong>Stroke Vegas: 45</strong> <span style="color:#6c757d;font-size:.85em">(higher)</span></div></div></div><div style="padding:5px 12px;background:#eff6ff;font-size:.78rem;border-bottom:1px solid #e5e7eb">Das 4 &amp; Das 2 (Team A) and Das 1 (Team B) all have min = 4 = par → <strong>both teams → no flip</strong>. D_s = 45 − 44 = <strong>1</strong> · Team A wins strokes</div><div style="padding:4px 12px;background:#e0e7ff;font-size:.7rem;font-weight:700;color:#3730a3;letter-spacing:.04em">PUTTS</div><div style="display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #e5e7eb"><div style="padding:8px 12px;border-right:1px solid #e5e7eb"><div style="font-size:.7rem;font-weight:700;color:#6c757d;margin-bottom:3px">TEAM A PUTTS</div><div style="font-size:.78rem">Das 4: 2 · Das 2: 2</div><div style="margin-top:5px;font-size:.82rem"><strong>Putts Vegas: 22</strong> → Das 3 flip → <strong>22</strong> <span style="color:#6c757d;font-size:.85em">(palindrome)</span></div></div><div style="padding:8px 12px"><div style="font-size:.7rem;font-weight:700;color:#6c757d;margin-bottom:3px">TEAM B PUTTS</div><div style="font-size:.78rem">Das 1: 2 · Das 3: <strong>1</strong> <span style="color:#9333ea;font-weight:700">(1-putt!)</span></div><div style="margin-top:5px;font-size:.82rem"><strong style="color:#16a34a">Putts Vegas: 12</strong> <span style="color:#16a34a;font-size:.85em">(lower)</span></div></div></div><div style="padding:5px 12px;background:#eff6ff;font-size:.78rem;border-bottom:1px solid #e5e7eb">Das 3 (Team B) 1-putt → flip Team A: 22 → <strong>22</strong> (palindrome). D_p = 22 − 12 = <strong>10</strong> · Team B wins putts</div><div style="padding:8px 12px;background:#fff7ed;font-size:.8rem">Different winners → |D_p − D_s| = |10 − 1| = <strong>9 pts each for Das 1 &amp; Das 3</strong></div></div>',
+            '<div style="border:1px solid #e5e7eb;border-radius:10px;overflow:hidden"><div style="background:#f5f3ff;padding:7px 12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px"><strong style="font-size:.85rem">Hole 7 · Par 5 · H7–H9 · Das 4+Das 3 vs Das 1+Das 2</strong><span style="background:#9333ea;color:#fff;padding:2px 8px;border-radius:10px;font-size:.75em">Flip — par-maker on LOWER team</span></div><div style="padding:4px 12px;background:#e0e7ff;font-size:.7rem;font-weight:700;color:#3730a3;letter-spacing:.04em">STROKES</div><div style="display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #e5e7eb"><div style="padding:8px 12px;border-right:1px solid #e5e7eb"><div style="font-size:.7rem;font-weight:700;color:#6c757d;margin-bottom:3px">TEAM A · Das 4 + Das 3 (lower)</div><div style="font-size:.78rem">Das 4: gross <strong>6</strong> → min <strong>6</strong></div><div style="font-size:.78rem">Das 3: gross <strong>5</strong>=par → min <strong>5</strong></div><div style="margin-top:5px;font-size:.82rem"><strong style="color:#16a34a">Stroke Vegas: 56</strong> <span style="color:#16a34a;font-size:.85em">(lower — par-maker\'s team)</span></div></div><div style="padding:8px 12px"><div style="font-size:.7rem;font-weight:700;color:#6c757d;margin-bottom:3px">TEAM B · Das 1 + Das 2 (higher)</div><div style="font-size:.78rem">Das 1: gross <strong>8</strong> <span style="background:#ffd966;padding:0 3px;border-radius:2px;font-size:.85em">HCP</span> → min <strong>7</strong></div><div style="font-size:.78rem">Das 2: gross <strong>6</strong> → min <strong>6</strong></div><div style="margin-top:5px;font-size:.82rem"><strong>Stroke Vegas: 67</strong> → flipped → <strong style="color:#dc2626">76</strong></div></div></div><div style="padding:5px 12px;background:#eff6ff;font-size:.78rem;border-bottom:1px solid #e5e7eb">Das 3 gross = 5 = par · Das 3 on Team A (<strong>lower team</strong>) → flip opposing Team B: 67 → <strong>76</strong>. D_s = 76 − 56 = <strong>20</strong> · Team A wins strokes</div><div style="padding:4px 12px;background:#e0e7ff;font-size:.7rem;font-weight:700;color:#3730a3;letter-spacing:.04em">PUTTS</div><div style="display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #e5e7eb"><div style="padding:8px 12px;border-right:1px solid #e5e7eb"><div style="font-size:.7rem;font-weight:700;color:#6c757d;margin-bottom:3px">TEAM A PUTTS</div><div style="font-size:.78rem">Das 4: 2 · Das 3: <strong>1</strong> <span style="color:#9333ea;font-weight:700">(1-putt!)</span></div><div style="margin-top:5px;font-size:.82rem"><strong style="color:#16a34a">Putts Vegas: 12</strong> <span style="color:#16a34a;font-size:.85em">(lower)</span></div></div><div style="padding:8px 12px"><div style="font-size:.7rem;font-weight:700;color:#6c757d;margin-bottom:3px">TEAM B PUTTS</div><div style="font-size:.78rem">Das 1: 3 · Das 2: 3</div><div style="margin-top:5px;font-size:.82rem"><strong>Putts Vegas: 33</strong> → Das 3 flip → <strong>33</strong> <span style="color:#6c757d;font-size:.85em">(palindrome)</span></div></div></div><div style="padding:5px 12px;background:#eff6ff;font-size:.78rem;border-bottom:1px solid #e5e7eb">Das 3 (Team A) 1-putt → flip Team B: 33 → <strong>33</strong> (palindrome). D_p = 33 − 12 = <strong>21</strong> · Team A wins putts</div><div style="padding:8px 12px;background:#f0fdf4;font-size:.8rem">Same team wins both → D_s + D_p = 20 + 21 = <strong>41 pts each for Das 4 &amp; Das 3</strong></div></div>'
           ]}
         ],
         scorecard:{
@@ -1076,6 +1228,7 @@
           course:'Myrtle Beach',
           par:      [5,5,3,4,3,4,5,4,3,4,4,4,4,3,4,5,3,5],
           hcpIndex: [13,3,9,15,5,1,11,17,7,8,18,2,4,10,14,6,16,12],
+          effectiveHcpIndex: [14,8,3,16,1,6,12,17,2,11,18,7,9,4,15,10,5,13],
           show:{ holeHcp:true },
           labels:{ ...GAME_TYPES.defaults.labels },
           pointBg:'#d9d9d9',
@@ -1184,6 +1337,31 @@
       const r = GAME_TYPES.types[v];
       const scName = document.getElementById('sc-gt-name');
       if (scName) scName.textContent = r.title;
+
+      // Re-render the rules panel for the selected variant
+      let html = `<div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--border)">
+        <div style="width:38px;height:38px;background:var(--green-soft);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:17px;color:${r.color}"><i class="bi ${r.icon}"></i></div>
+        <div><div style="font-weight:700;font-size:1.02rem;color:var(--ink)">${r.title}</div><div style="font-size:.8rem;color:var(--ink-muted);margin-top:2px">${r.desc}</div></div>
+      </div>`;
+      html += `<div style="margin-bottom:13px"><div style="font-size:.75rem;font-weight:700;color:var(--ink-muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:7px">Active Scorecard Rows</div>
+      <div style="display:flex;flex-wrap:wrap;gap:5px">${r.activeRows.map(row=>`<span class="badge b-green">${row}</span>`).join('')}</div></div>`;
+      const itemC = raw => {
+        const p = raw.replace(/<[^>]*>/g,'').trim();
+        if (/^Example[^a-z]/i.test(p))                                      return {c:'#0891b2',ic:'#0891b2'};
+        if (/^(If only|If both|If neither|If no |If any |If different|If same)/i.test(p)) return {c:'#4f46e5',ic:'#4f46e5'};
+        if (/^Before /i.test(p))                                             return {c:'#b45309',ic:'#b45309'};
+        if (/^Which /i.test(p))                                              return {c:'#dc2626',ic:'#dc2626'};
+        if (/^(Put the|Build |Then subtract|Check which|Points always|Same rule|No yellow|Yellow cell|1-Putt Flip)/i.test(p)) return {c:'#16a34a',ic:'#16a34a'};
+        return {c:'#1e293b',ic:'var(--brand)'};
+      };
+      r.sections.forEach(s=>{
+        html += `<div style="margin-bottom:13px"><div style="font-size:.85rem;font-weight:700;color:var(--brand);margin-bottom:7px;display:flex;align-items:center;gap:5px"><i class="bi ${s.icon}"></i> ${s.title}</div>
+        ${s.cards ? ('<div style="display:flex;flex-direction:column;gap:10px">' + s.cards.join('') + '</div>') : s.items.map(item=>{ const {c,ic}=itemC(item); return '<div style="display:flex;align-items:flex-start;gap:7px;margin-bottom:5px;font-size:.8rem;color:'+c+'"><i class="bi bi-check-circle-fill" style="color:'+ic+';margin-top:2px;flex-shrink:0"></i><span>'+item+'</span></div>'; }).join('')}
+        </div>`;
+      });
+      const panel = document.getElementById('gt-rules-panel');
+      if (panel) panel.innerHTML = html;
+
       renderScorecard();
     }
 
@@ -1361,6 +1539,8 @@
       if (rfBar) rfBar.style.display = 'none';
 
       const PARc = sc.par, HCPc = sc.hcpIndex;
+      // Vegas uses par-3-first HCP allocation; effectiveHcpIndex overrides for yellow-cell logic only
+      const strokeHCPc = sc.effectiveHcpIndex || HCPc;
       const players = sc.sfPlayers || [];
       const nHoles = PARc ? PARc.length : 18;
       const segSize = 9;
@@ -1446,7 +1626,9 @@
         };
         const sCell = i => {
           const capped = showCap && isCapped(p.scores[i], PARc[i]);
-          const hasHcp = HCPc && showHcp && hcpStroke(i, p.hcp, HCPc) && !capped;
+          const hasHcp = p.hcpHoles
+            ? (!!p.hcpHoles[i] && !capped)
+            : (HCPc && showHcp && hcpStroke(i, p.hcp, strokeHCPc) && !capped);
           let cls = hasHcp ? 'hcp-applied' : '';
           if (capped) cls += (cls ? ' ' : '') + 'capped';
           const tip = capped ? ` title="Capped at ${holeCap(PARc[i])}"` : '';
@@ -1924,7 +2106,7 @@
     }
 
     function selectGameType(key, btnEl) {
-      document.querySelectorAll('#gt-selector .gt-btn').forEach(b=>b.classList.remove('active'));
+      document.querySelectorAll('#gt-selector .gt-sel-card').forEach(b=>b.classList.remove('active'));
       const mainBtn = document.getElementById('gt-'+key);
       if (mainBtn) mainBtn.classList.add('active');
 
@@ -1939,9 +2121,18 @@
       html += `<div style="margin-bottom:13px"><div style="font-size:.75rem;font-weight:700;color:var(--ink-muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:7px">Active Scorecard Rows</div>
       <div style="display:flex;flex-wrap:wrap;gap:5px">${r.activeRows.map(row=>`<span class="badge b-green">${row}</span>`).join('')}</div></div>`;
 
+      const itemC2 = raw => {
+        const p = raw.replace(/<[^>]*>/g,'').trim();
+        if (/^Example[^a-z]/i.test(p))                                      return {c:'#0891b2',ic:'#0891b2'};
+        if (/^(If only|If both|If neither|If no |If any |If different|If same)/i.test(p)) return {c:'#4f46e5',ic:'#4f46e5'};
+        if (/^Before /i.test(p))                                             return {c:'#b45309',ic:'#b45309'};
+        if (/^Which /i.test(p))                                              return {c:'#dc2626',ic:'#dc2626'};
+        if (/^(Put the|Build |Then subtract|Check which|Points always|Same rule|No yellow|Yellow cell|1-Putt Flip)/i.test(p)) return {c:'#16a34a',ic:'#16a34a'};
+        return {c:'#1e293b',ic:'var(--brand)'};
+      };
       r.sections.forEach(s=>{
         html += `<div style="margin-bottom:13px"><div style="font-size:.85rem;font-weight:700;color:var(--brand);margin-bottom:7px;display:flex;align-items:center;gap:5px"><i class="bi ${s.icon}"></i> ${s.title}</div>
-        ${s.items.map(item=>`<div style="display:flex;align-items:flex-start;gap:7px;margin-bottom:5px;font-size:.8rem;color:var(--ink-muted)"><i class="bi bi-check-circle-fill" style="color:var(--brand);margin-top:2px;flex-shrink:0"></i><span>${item}</span></div>`).join('')}
+        ${s.cards ? ('<div style="display:flex;flex-direction:column;gap:10px">' + s.cards.join('') + '</div>') : s.items.map(item=>{ const {c,ic}=itemC2(item); return '<div style="display:flex;align-items:flex-start;gap:7px;margin-bottom:5px;font-size:.8rem;color:'+c+'"><i class="bi bi-check-circle-fill" style="color:'+ic+';margin-top:2px;flex-shrink:0"></i><span>'+item+'</span></div>'; }).join('')}
         </div>`;
       });
 
