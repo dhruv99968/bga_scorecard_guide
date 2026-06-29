@@ -65,7 +65,8 @@
 
         /* ── MAIN ── */
         .main{margin-left:var(--sidebar-w);flex:1;min-width:0}
-        .content{padding:26px 34px;max-width:980px}
+<!--        .content{padding:26px 34px;max-width:980px}-->
+        .content{padding:26px 34px;max-width:100%}
 
         /* ── HERO ── */
         .hero{background:linear-gradient(135deg,var(--brand-dark) 0%,var(--brand) 60%,#34d399 100%);padding:44px 38px;position:relative;overflow:hidden}
@@ -161,6 +162,22 @@
         .par-row td{color:#c2410c;font-weight:700}
         .hcp-row td{color:var(--ink-muted)}
         .out-cell, .in-cell, .total-cell { background:#b6d7a8!important; font-weight:800; color:var(--ink)!important; width:45px!important; }
+        /* ── RABBIT & CHICKEN compact side-by-side blocks ── */
+        .rc-blocks{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0 14px}
+        .rc-block{flex:0 0 auto}
+        .rc-mini{border-collapse:collapse;font-family:var(--font-mono);font-size:.74rem}
+        .rc-mini th,.rc-mini td{border:1px solid #b7b7b7;width:30px;height:22px;text-align:center;padding:0;background:#fff}
+        .rc-mini thead th{font-weight:800;color:#fff;height:24px}
+        .rc-h-green thead th{background:#6aa84f}
+        .rc-h-orange thead th{background:#e69138}
+        .rc-h-purple thead th{background:#8e7cc3}
+        .rc-mini .rc-note td{font-size:.66rem;font-weight:700;color:#9aa3ab;border-bottom:2px solid #d6d6d6}
+        .rc-mini tr:last-child .rc-note td{border-bottom:1px solid #b7b7b7}
+        .rc-red{color:#ee0011!important}
+        .rc-blue{color:#3655b3!important}
+        .rc-green{color:#699430!important}
+        .rc-mini .rc-name{background:#fff;font-family:var(--font);font-weight:700;font-size:.78rem;color:var(--ink);width:62px;padding:0 8px;border-right:2px solid #777;vertical-align:middle;white-space:nowrap}
+        .rc-mini thead th.rc-corner{background:#fff;border-right:2px solid #777;width:62px}
         /* Stableford Gross / Net summary columns */
         .g-cell{background:#cde7f5!important;font-weight:800;color:#0c5a72!important;width:46px!important}
         .n-cell{background:#e3d7f5!important;font-weight:800;color:#5b3b8c!important;width:46px!important}
@@ -281,7 +298,9 @@
 </head>
 <body>
 <nav class="navbar">
-    <div class="brand"><div class="brand-icon"><i class="bi bi-flag-fill"></i></div>BGA Scorecard Guide</div>
+    <div class="brand"><div class="brand-icon">
+        <i class="bi bi-flag-fill"></i>
+    </div>BGA Scorecard Guide</div>
     <span class="nav-badge">Interactive Docs</span>
     <button class="mob-toggle" onclick="toggleSidebar()"><i class="bi bi-list"></i></button>
 </nav>
@@ -300,7 +319,6 @@
         <nav class="snav" id="sidenav">
             <span class="snav-label">Overview</span>
             <a class="snav-link" href="#intro"><i class="bi bi-info-circle"></i> Introduction</a>
-            <a class="snav-link" href="#legends"><i class="bi bi-tag"></i> Legends & Symbols</a>
 
             <span class="snav-label" style="margin-top:6px">Game Types</span>
             <a class="snav-link" href="#game-types"><i class="bi bi-controller"></i> All Game Types</a>
@@ -320,16 +338,13 @@
 
             <span class="snav-label" style="margin-top:6px">Live Scorecard</span>
             <a class="snav-link" href="#live-scorecard"><i class="bi bi-table"></i> View / Edit Scorecard</a>
-            <a class="snav-link" href="#hole-walkthrough"><i class="bi bi-123"></i> 3-Hole Walkthrough</a>
 
             <span class="snav-label" style="margin-top:6px">Scoring</span>
-            <a class="snav-link" href="#points"><i class="bi bi-star"></i> Points System</a>
-            <a class="snav-link" href="#skins"><i class="bi bi-currency-dollar"></i> Skins</a>
-            <a class="snav-link" href="#putts"><i class="bi bi-bullseye"></i> Putts</a>
+            <a class="snav-link" href="#legends"><i class="bi bi-tag"></i> Legends & Symbols</a>
             <a class="snav-link" href="#skode-junk"><i class="bi bi-trophy"></i> Skode & Junk</a>
-            <a class="snav-link" href="#rabbit-chicken"><i class="bi bi-dot"></i> Rabbit & Chicken Dots</a>
-            <a class="snav-link" href="#game-pts"><i class="bi bi-people"></i> Game Points (Team)</a>
-            <a class="snav-link" href="#fairways"><i class="bi bi-arrow-right-circle"></i> Fairways</a>
+            <a class="snav-link" href="#rabbit-chicken"><i class="bi bi-dot"></i> Rabbit & Chicken</a>
+            <a class="snav-link" href="#dots-game"><i class="bi bi-circle-fill"></i> Dots Game</a>
+            <a class="snav-link" href="#score-cap"><i class="bi bi-slash-circle-fill"></i> Score Cap (Capped)</a>
         </nav>
     </aside>
 
@@ -341,9 +356,9 @@
             <p>Every symbol, row, and number on a BGA scorecard — decoded. Includes a live Excel-style editable scorecard for all game types.</p>
             <div class="hero-pills">
                 <div class="hero-pill"><i class="bi bi-trophy"></i> All Game Types</div>
-                <div class="hero-pill"><i class="bi bi-pencil-square"></i> Edit & View Mode</div>
-                <div class="hero-pill"><i class="bi bi-lightning"></i> Live Recalculation</div>
-                <div class="hero-pill"><i class="bi bi-book"></i> Hole Walkthrough</div>
+                <div class="hero-pill"><i class="bi bi-tag"></i> Legends & Symbols</div>
+                <div class="hero-pill"><i class="bi bi-dot"></i> Rabbit & Chicken</div>
+                <div class="hero-pill"><i class="bi bi-stars"></i> Skode & Junk</div>
             </div>
         </div>
 
@@ -401,7 +416,7 @@
 
                         <div style="background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:11px 13px;display:flex;gap:10px;align-items:flex-start">
                             <div style="width:30px;height:30px;background:#fef2f2;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="bi bi-record-circle-fill" style="color:#dc2626;font-size:13px"></i></div>
-                            <div><div style="font-size:.82rem;font-weight:700;color:var(--ink);margin-bottom:2px">Rabbit &amp; Chicken Dots</div><div style="font-size:.75rem;color:var(--ink-muted);line-height:1.5">Tracks who holds the Rabbit (R1) or Chicken (C1) dot after each hole — marked on holes where the dot changes hands.</div></div>
+                            <div><div style="font-size:.82rem;font-weight:700;color:var(--ink);margin-bottom:2px">Rabbit &amp; Chicken</div><div style="font-size:.75rem;color:var(--ink-muted);line-height:1.5">Tracks who holds the Rabbit (R1) or Chicken (C1) dot after each hole — marked on holes where the dot changes hands.</div></div>
                         </div>
 
                         <div style="background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:11px 13px;display:flex;gap:10px;align-items:flex-start">
@@ -658,20 +673,128 @@
             <section class="doc-section" id="rabbit-chicken">
                 <div class="section-header">
                     <div class="section-icon"><i class="bi bi-dot"></i></div>
-                    <div><h2>Rabbit & Chicken Dots</h2><p class="section-subtitle">Two popular side games tracked in their own row.</p></div>
+                    <div><h2>Rabbit &amp; Chicken</h2><p class="section-subtitle">Two popular side games tracked hole-by-hole — scored in separate 6-hole matches.</p></div>
                 </div>
-                <div class="card">
-                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:11px">
+
+                <!-- Rules summary table -->
+                <div class="card" style="margin-bottom:12px">
+                    <div class="card-title" style="margin-bottom:10px"><i class="bi bi-table"></i> Match Structure</div>
+                    <table class="pts-table" style="margin-bottom:14px;max-width:420px">
+                        <thead><tr><th>Game</th><th>Match Length</th></tr></thead>
+                        <tbody>
+                        <tr><td><span class="badge b-purple" style="background:#f5f3ff;color:#6d28d9">🐰 Rabbit</span></td><td><strong>One game every 6 holes</strong> — so 3 separate Rabbit games in a round (holes 1–6, 7–12, 13–18).</td></tr>
+                        <tr><td><span class="badge b-yellow">🐔 Chicken</span></td><td><strong>Pays out every 3 holes</strong> — inside each block you settle up twice (holes 1–3, then 4–6).</td></tr>
+                        </tbody>
+                    </table>
+
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:12px">
                         <div style="background:#fdf4ff;border:1px solid #e9d5ff;border-radius:var(--radius);padding:13px">
-                            <div style="font-weight:700;font-size:.86rem;color:#7c3aed;margin-bottom:7px">RABBIT</div>
-                            <div style="font-size:.78rem;color:var(--ink-muted);line-height:1.65"><strong>Goal:</strong> Hold the Rabbit when the round ends.<br/><br/><strong>Win:</strong> Low score on any hole catches the Rabbit. Must defend it on the next hole. Tied hole = Rabbit is freed.<br/><br/><strong>Payout:</strong> Holder at end of 9/18 holes wins the pot.</div>
+                            <div style="font-weight:700;font-size:.86rem;color:#7c3aed;margin-bottom:7px">🐰 RABBIT</div>
+                            <div style="font-size:.78rem;color:var(--ink-muted);line-height:1.65">
+                                The Rabbit is the <strong>good</strong> one — you <em>want</em> to be holding it.<br/><br/>
+                                <strong>Win it:</strong> On each hole, the player with the lowest net score wins that hole — and with it, both the Rabbit (<code>1R</code>) and the Chicken (<code>1C</code>) for that hole.<br/><br/>
+                                <strong>Keep it:</strong> Once it's yours, you hold it until someone beats your score on a later hole and takes it. Hang on all the way to hole 6 — whoever holds the Rabbit on the 6th hole keeps it for good, and that block is finally theirs.<br/><br/>
+                                <strong>Tie:</strong> If two or more players tie for the lowest score, nobody wins it — the Rabbit "runs free" until someone wins a hole on their own.<br/><br/>
+                                <strong>Win the money:</strong> Whoever is holding the Rabbit after hole 6 of a block wins that block's money.
+                            </div>
                         </div>
                         <div style="background:#fefce8;border:1px solid #fde68a;border-radius:var(--radius);padding:13px">
-                            <div style="font-weight:700;font-size:.86rem;color:#ca8a04;margin-bottom:7px">CHICKEN DOTS</div>
-                            <div style="font-size:.78rem;color:var(--ink-muted);line-height:1.65"><strong>Goal:</strong> Avoid holding the Dot at the end.<br/><br/><strong>Gets dot:</strong> Highest score on hole gets the Chicken Dot. Moves each hole to whoever scored highest.<br/><br/><strong>Payout:</strong> Holder at end <em>owes</em> the pot to the rest.</div>
+                            <div style="font-weight:700;font-size:.86rem;color:#ca8a04;margin-bottom:7px">🐔 CHICKEN</div>
+                            <div style="font-size:.78rem;color:var(--ink-muted);line-height:1.65">
+                                The Chicken works the <strong>same way</strong> as the Rabbit — won by the <strong>lowest net score</strong> on a hole.<br/><br/>
+                                <strong>Win it:</strong> The hole winner (lowest net score) wins the Chicken too, right alongside the Rabbit.<br/><br/>
+                                <strong>It keeps moving:</strong> Each hole it goes to whoever has the lowest score on that hole.<br/><br/>
+                                <strong>Tie:</strong> Same as the Rabbit — if two or more players tie for the lowest score, nobody wins the Chicken on that hole; it stays loose until someone wins a hole on their own.<br/><br/>
+                                <strong>Settle up:</strong> Unlike the Rabbit, the Chicken pays out twice per block — whoever is holding it at the end of each 3-hole stretch (after holes 1–3, then 4–6) wins that pot.
+                            </div>
                         </div>
                     </div>
-                    <div class="info-box ib-blue" style="margin-top:12px"><i class="bi bi-info-circle-fill"></i><div><h5>Scorecard row</h5><p><code>C1, R1</code> (etc.) appear on holes where the dot changed hands. A dash (—) means no change. This row only shows when these side games are configured for the foursome.</p></div></div>
+                    <div class="info-box ib-blue"><i class="bi bi-info-circle-fill"></i><div><h5>How to read the marks on the scorecard</h5><p>The small marks under each score are the Rabbit and Chicken — and the <strong>colour</strong> tells you what happened on that hole:</p>
+                        <p style="margin-top:7px;line-height:1.9">
+                            <span class="rc-blue" style="font-weight:700">1C,1R</span> &nbsp;<strong>(blue)</strong> — you won the hole, so you <strong>take</strong> 1 Rabbit and 1 Chicken.<br/>
+                            <span class="rc-red" style="font-weight:700">1C,1R</span> &nbsp;<strong>(red)</strong> — your Rabbit and Chicken are <strong>cancelled</strong>: someone else won the hole and took them off you.<br/>
+                            <span class="rc-green" style="font-weight:700">1C,1R</span> &nbsp;<strong>(green)</strong> — <strong>locked in</strong>: this is a settle-up hole (the 3rd or 6th), and you're still holding them, so 1 Rabbit and 1 Chicken are <strong>finally yours</strong>.<br/>
+                            A dash <strong>—</strong> means nothing changed on that hole.
+                        </p></div></div>
+                </div>
+
+                <!-- 6/6/6 Scorecard -->
+                <div class="card">
+                    <div class="card-title" style="margin-bottom:12px"><i class="bi bi-grid-3x3-gap-fill"></i> Example Scorecard — Rabbit (three 6-hole blocks) &amp; Chicken (every 3 holes)</div>
+
+                    <!-- Side-by-side 6/6/6 blocks -->
+                    <div class="rc-blocks">
+                        <div class="rc-block">
+                            <table class="rc-mini rc-h-green">
+                                <thead><tr><th class="rc-corner"></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead>
+                                <tbody>
+                                <tr class="rc-row"><td class="rc-name" rowspan="2">Das 1</td><td>6</td><td>4</td><td>4</td><td>5</td><td>2</td><td>4</td></tr>
+                                <tr class="rc-note"><td>-</td><td>-</td><td>-</td><td>-</td><td><span class="rc-blue">1C</span>,<span class="rc-red">1R</span></td><td><span class="rc-green">1C</span></td></tr>
+                                <tr class="rc-row"><td class="rc-name" rowspan="2">Das 2</td><td>5</td><td>6</td><td>3</td><td>7</td><td>3</td><td>4</td></tr>
+                                <tr class="rc-note"><td>-</td><td>-</td><td><span class="rc-green">1C</span>,<span class="rc-blue">1R</span></td><td><span class="rc-blue">1R</span></td><td>-</td><td>-</td></tr>
+                                <tr class="rc-row"><td class="rc-name" rowspan="2">Das 3</td><td>5</td><td>4</td><td>4</td><td>4</td><td>3</td><td>4</td></tr>
+                                <tr class="rc-note"><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr>
+                                <tr class="rc-row"><td class="rc-name" rowspan="2">Das 4</td><td>6</td><td>4</td><td>4</td><td>4</td><td>3</td><td>5</td></tr>
+                                <tr class="rc-note"><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="rc-block">
+                            <table class="rc-mini rc-h-orange">
+                                <thead><tr><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th></tr></thead>
+                                <tbody>
+                                <tr class="rc-row"><td>6</td><td>4</td><td>3</td><td>5</td><td>3</td><td>3</td></tr>
+                                <tr class="rc-note"><td>-</td><td>-</td><td>-</td><td>-</td><td><span class="rc-red">1C</span>,<span class="rc-red">1R</span></td><td><span class="rc-green">1C</span>,<span class="rc-red">1R</span></td></tr>
+                                <tr class="rc-row"><td>7</td><td>5</td><td>3</td><td>7</td><td>5</td><td>5</td></tr>
+                                <tr class="rc-note"><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr>
+                                <tr class="rc-row"><td>6</td><td>4</td><td>4</td><td>5</td><td>4</td><td>4</td></tr>
+                                <tr class="rc-note"><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr>
+                                <tr class="rc-row"><td>5</td><td>4</td><td>4</td><td>4</td><td>5</td><td>4</td></tr>
+                                <tr class="rc-note"><td><span class="rc-blue">1C</span>,<span class="rc-blue">1R</span></td><td><span class="rc-blue">1C</span>,<span class="rc-blue">1R</span></td><td><span class="rc-green">1C</span>,<span class="rc-blue">1R</span></td><td><span class="rc-blue">1C</span>,<span class="rc-blue">2R</span></td><td><span class="rc-blue">1R</span></td><td>-</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="rc-block">
+                            <table class="rc-mini rc-h-purple">
+                                <thead><tr><th>13</th><th>14</th><th>15</th><th>16</th><th>17</th><th>18</th></tr></thead>
+                                <tbody>
+                                <tr class="rc-row"><td>4</td><td>3</td><td>5</td><td>6</td><td>3</td><td>7</td></tr>
+                                <tr class="rc-note"><td><span class="rc-blue">1C</span>,<span class="rc-blue">1R</span></td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr>
+                                <tr class="rc-row"><td>6</td><td>2</td><td>5</td><td>5</td><td>5</td><td>6</td></tr>
+                                <tr class="rc-note"><td>-</td><td><span class="rc-red">1C</span>,<span class="rc-red">1R</span></td><td>-</td><td>-</td><td>-</td><td>-</td></tr>
+                                <tr class="rc-row"><td>5</td><td>3</td><td>4</td><td>5</td><td>3</td><td>5</td></tr>
+                                <tr class="rc-note"><td>-</td><td>-</td><td><span class="rc-green">1C</span>,<span class="rc-blue">1R</span></td><td><span class="rc-blue">1R</span></td><td><span class="rc-blue">1R</span></td><td><span class="rc-green">1R</span></td></tr>
+                                <tr class="rc-row"><td>5</td><td>3</td><td>5</td><td>6</td><td>4</td><td>5</td></tr>
+                                <tr class="rc-note"><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+
+                    <!-- Summary Table -->
+                    <div style="margin-top:6px">
+                        <div style="font-size:.72rem;font-weight:700;color:var(--ink-muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px;display:flex;align-items:center;gap:5px"><i class="bi bi-trophy-fill" style="color:var(--brand);font-size:12px"></i> Round Summary</div>
+                        <div class="excel-wrap" style="margin:0;max-width:320px">
+                            <table class="excel-table" style="min-width:220px;table-layout:auto">
+                                <thead>
+                                <tr class="col-header">
+                                    <th style="width:70px;background:#fff;border-right:2px solid #999"></th>
+                                    <th style="background:#fff;color:var(--ink);width:52px">Ch.</th>
+                                    <th style="background:#fff;color:var(--ink);width:52px">Rb.</th>
+                                    <th style="background:#fff;color:var(--ink);width:52px">$</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr><td class="row-label-cell">Das 1</td><td style="background:#fff;font-weight:700">2</td><td style="background:#fff;font-weight:700">0</td><td style="background:#fff;font-weight:800">$2</td></tr>
+                                <tr><td class="row-label-cell">Das 2</td><td style="background:#fff;font-weight:700">1</td><td style="background:#fff;font-weight:700">0</td><td style="background:#fff;font-weight:800">$1</td></tr>
+                                <tr><td class="row-label-cell">Das 3</td><td style="background:#fff;font-weight:700">1</td><td style="background:#fff;font-weight:700">1</td><td style="background:#fff;font-weight:800">$3</td></tr>
+                                <tr><td class="row-label-cell">Das 4</td><td style="background:#fff;font-weight:700">1</td><td style="background:#fff;font-weight:700">0</td><td style="background:#fff;font-weight:800">$1</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div style="font-size:.73rem;color:var(--ink-muted);margin-top:7px;line-height:1.55"><strong>Ch.</strong> = Chickens won &nbsp;|&nbsp; <strong>Rb.</strong> = Rabbits won &nbsp;|&nbsp; <strong>$</strong> = money won, at <strong>1 Rabbit = $2</strong> and <strong>1 Chicken = $1</strong> &nbsp;(<code>$ = Rb&#215;2 + Ch&#215;1</code>)</div>
+                    </div>
                 </div>
             </section>
 
@@ -796,11 +919,32 @@
     GAME_TYPES.types = {
       progskins:{
         title:'Progressive Skins', icon:'bi-arrow-up-circle-fill', color:'var(--brand)',
-        desc:'Tied holes carry forward — unclaimed skins accumulate until someone wins outright. Creates explosive late-round payouts.',
+        desc:'Tied holes carry forward — unclaimed skins pile up until someone wins outright. Because each hole is worth more than the last in a 1-6 cycle, carried skins land on ever-bigger holes, creating explosive late-round payouts.',
         activeRows:['Score','Skins (carry on tie)','Carry forward'],
         sections:[
-          {title:'How Skins Work',icon:'bi-trophy-fill',items:['Lowest NET score on a hole wins that skin.','If two+ players tie, NO skin is awarded — value carries to next hole.','Skins accumulate across tied holes until one player wins outright.']},
-          {title:'Skin Value',icon:'bi-bullseye',items:['Each hole has a value set by its place in a repeating 6-hole cycle: holes 1-6 are worth 1,2,3,4,5,6, then it restarts.','Holes 7 and 13 reset to 1; holes 6, 12 and 18 are worth the full 6.','Top "Skins" row shows the sequence: 1 2 3 4 5 6 1 2 3 4 5 6 1 2 3 4 5 6.','Tied holes carry forward (tracked in the "Carry forwarded sum" row).']}
+          {title:'How Skins Work',icon:'bi-trophy-fill',items:[
+            'Each hole has its own skin value (see below), won by the <strong>lowest net score</strong>.',
+            'You must win <strong>outright</strong> — if two or more players tie for low, no skin is awarded and the value carries to the next hole.',
+            'Skins keep stacking across tied holes until one player finally wins a hole on their own.',
+            'Net score = your gross score minus any handicap strokes you receive on that hole.'
+          ]},
+          {title:'Skin Value — The 1-6 Cycle',icon:'bi-bullseye',items:[
+            'Skin values climb in a repeating 6-hole cycle: holes 1-6 are worth <strong>1, 2, 3, 4, 5, 6</strong>, then it restarts.',
+            'Holes 7 and 13 reset to 1; holes <strong>6, 12 and 18</strong> are each worth the full <strong>6</strong>.',
+            'The top <em>"Skins"</em> row shows the full sequence: <code>1 2 3 4 5 6 1 2 3 4 5 6 1 2 3 4 5 6</code>.',
+            'Later holes in each block are worth more by design — so the closing holes carry the biggest base value.'
+          ]},
+          {title:'Ties Carry Forward',icon:'bi-arrow-right-circle',items:[
+            'When a hole is tied, its skins are <strong>not lost</strong> — they roll onto the next hole.',
+            'Because hole values are already rising, carried skins stack on top of an even bigger base, so the pot can balloon quickly.',
+            '<strong>Example:</strong> holes 4 (worth 4) and 5 (worth 5) are both tied, carrying 9 skins onto hole 6 (worth 6). Whoever wins hole 6 outright scoops all <strong>15</strong> skins.',
+            'The <em>"Carry forward"</em> row tracks how many skins are riding on the next hole.'
+          ]},
+          {title:'Winning & Payout',icon:'bi-cash-coin',items:[
+            'At the end of the round, add up each player\'s total skins won.',
+            'Settle at an agreed value per skin — e.g. <span class="badge b-green">$1 per skin</span>.',
+            'A late carry-over landing on a high-value hole can swing the entire game on a single putt — that\'s the thrill of Progressive Skins.'
+          ]}
         ],
         scorecard: Object.assign(GAME_TYPES.clone(), {
           mode:'skins',
@@ -812,10 +956,31 @@
 
       regular_skins:{
         title:'Regular Skins', icon:'bi-circle-fill', color:'#374151',
-        desc:'Fixed value per hole. Every hole is worth a single skin, and tied holes carry that skin forward.',
+        desc:'Every hole is worth exactly one skin. Win a hole outright with the lowest net score and you take that skin; tie the hole and the skin carries forward, making the next hole worth more. The round often comes down to who scoops the built-up skins.',
         activeRows:['Score','Skins (1/hole)','Carry forward'],
         sections:[
-          {title:'How Skins Work',icon:'bi-trophy',items:['Lowest NET score wins that hole.','Every hole is worth a fixed 1 skin (no 1-6 escalation).','Tied holes carry their skin forward onto the next hole.']}
+          {title:'How Skins Work',icon:'bi-trophy',items:[
+            'Each hole is its own mini-contest worth <strong>1 skin</strong>.',
+            'The player with the <strong>lowest net score</strong> on a hole wins that hole\'s skin.',
+            'You must win <strong>outright</strong> — if two or more players tie for the low score, nobody takes the skin that hole.',
+            'Net score = your gross score minus any handicap strokes you receive on that hole.'
+          ]},
+          {title:'Fixed Value — 1 Skin Per Hole',icon:'bi-bullseye',items:[
+            'Unlike Progressive Skins, every hole is worth the same: <strong>1 skin</strong>, from hole 1 to hole 18.',
+            'There is no 1-2-3-4-5-6 escalation — a skin on hole 1 counts the same as a skin on hole 18.',
+            'The top <em>"Skins (1/hole)"</em> row shows this steady value across all 18 holes.'
+          ]},
+          {title:'Ties Carry Forward',icon:'bi-arrow-right-circle',items:[
+            'When a hole is tied, its skin is <strong>not lost</strong> — it rolls over onto the next hole.',
+            'That next hole is now worth the carried skin <strong>plus</strong> its own, so a run of ties can stack several skins onto one hole.',
+            '<strong>Example:</strong> holes 4 and 5 are both tied, so 2 skins carry to hole 6. Whoever wins hole 6 outright scoops all <strong>3</strong> skins (the 2 carried + hole 6\'s own).',
+            'The <em>"Carry forward"</em> row tracks how many skins are riding on the next hole.'
+          ]},
+          {title:'Winning & Payout',icon:'bi-cash-coin',items:[
+            'At the end of the round, add up each player\'s total skins won.',
+            'Settle at an agreed value per skin — e.g. <span class="badge b-green">$1 per skin</span>: win 5 skins and you collect from the group accordingly.',
+            'One or two holes often decide the whole game when a big carry-over finally lands.'
+          ]}
         ],
         scorecard: Object.assign(GAME_TYPES.clone(), {
           mode:'skins',
