@@ -26,7 +26,7 @@
           --font:'Plus Jakarta Sans',sans-serif;
           --font-alt:'Space Grotesk',sans-serif;
           --font-mono:'JetBrains Mono',monospace;
-          --sidebar-w:262px;--navbar-h:56px;
+          --sidebar-w:262px;--navbar-h:84px;
         }
         html{scroll-behavior:smooth;font-size:14px}
         body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.6}
@@ -298,10 +298,7 @@
 </head>
 <body>
 <nav class="navbar">
-    <div class="brand"><div class="brand-icon">
-        <i class="bi bi-flag-fill"></i>
-    </div>BGA Scorecard Guide</div>
-    <span class="nav-badge">Interactive Docs</span>
+    <div class="brand"><div class="brand-icon" style="background:transparent;width:auto;height:auto;border-radius:0;overflow:visible"><img src="https://bgaapp.com/images/BGA-Logo-3-%201.png" alt="BGA Golf World" style="height:66px;width:auto;display:block;object-fit:contain"></div><div style="display:flex;flex-direction:row;align-items:center;gap:11px;line-height:1.1"><span style="font-size:1.4rem">BGA Scorecard Guide</span><span class="nav-badge" style="font-size:.8rem;padding:3px 11px">Interactive Docs</span></div></div>
     <button class="mob-toggle" onclick="toggleSidebar()"><i class="bi bi-list"></i></button>
 </nav>
 <div id="mob-overlay" class="mob-overlay" onclick="toggleSidebar()"></div>
