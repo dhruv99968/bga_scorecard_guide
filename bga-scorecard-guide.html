@@ -337,11 +337,12 @@
             <a class="snav-link" href="#live-scorecard"><i class="bi bi-table"></i> View / Edit Scorecard</a>
 
             <span class="snav-label" style="margin-top:6px">Scoring</span>
-            <a class="snav-link" href="#legends"><i class="bi bi-tag"></i> Legends & Symbols</a>
             <a class="snav-link" href="#skode-junk"><i class="bi bi-trophy"></i> Skode & Junk</a>
             <a class="snav-link" href="#rabbit-chicken"><i class="bi bi-dot"></i> Rabbit & Chicken</a>
             <a class="snav-link" href="#dots-game"><i class="bi bi-circle-fill"></i> Dots Game</a>
             <a class="snav-link" href="#score-cap"><i class="bi bi-slash-circle-fill"></i> Score Cap (Capped)</a>
+            <a class="snav-link" href="#fairway-symbols"><i class="bi bi-signpost-split-fill"></i> Fairway Symbols</a>
+            <a class="snav-link" href="#legends"><i class="bi bi-tag"></i> Legends & Symbols</a>
         </nav>
     </aside>
 
@@ -388,42 +389,42 @@
 
                         <div style="background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:11px 13px;display:flex;gap:10px;align-items:flex-start">
                             <div style="width:30px;height:30px;background:#e8f0fb;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="bi bi-bar-chart-steps" style="color:#2563eb;font-size:13px"></i></div>
-                            <div><div style="font-size:.82rem;font-weight:700;color:var(--ink);margin-bottom:2px">PAR &amp; HCP</div><div style="font-size:.75rem;color:var(--ink-muted);line-height:1.5">Reference rows. PAR = expected strokes per hole. HCP = difficulty index (1 = hardest) — drives handicap-stroke allocation.</div></div>
+                            <div><div style="font-size:.82rem;font-weight:700;color:var(--ink);margin-bottom:2px">PAR &amp; HCP</div><div style="font-size:.75rem;color:var(--ink-muted);line-height:1.6"><strong>PAR</strong> = how many strokes a good golfer should take on that hole. <strong>HCP</strong> = the hole's difficulty number (1 = hardest, 18 = easiest). The HCP number decides which holes you get a bonus stroke on, based on your handicap.</div></div>
                         </div>
 
                         <div style="background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:11px 13px;display:flex;gap:10px;align-items:flex-start">
                             <div style="width:30px;height:30px;background:#fef9c3;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="bi bi-pencil-fill" style="color:#ca8a04;font-size:13px"></i></div>
-                            <div><div style="font-size:.82rem;font-weight:700;color:var(--ink);margin-bottom:2px">Score (Stroke)</div><div style="font-size:.75rem;color:var(--ink-muted);line-height:1.5">Gross strokes per hole. <span style="background:#ffd966;padding:0 4px;border-radius:2px;font-size:.72rem;font-weight:700">Yellow</span> cell = HCP stroke applied on that hole. Grey = standard.</div></div>
+                            <div><div style="font-size:.82rem;font-weight:700;color:var(--ink);margin-bottom:2px">Score (Stroke)</div><div style="font-size:.75rem;color:var(--ink-muted);line-height:1.6">How many strokes you actually took on that hole. A <span style="background:#ffd966;padding:0 4px;border-radius:2px;font-size:.72rem;font-weight:700">yellow</span> cell means you received a handicap bonus stroke on that hole. A grey cell means no bonus stroke.</div></div>
                         </div>
 
                         <div style="background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:11px 13px;display:flex;gap:10px;align-items:flex-start">
                             <div style="width:30px;height:30px;background:var(--green-soft);border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="bi bi-award-fill" style="color:var(--green);font-size:13px"></i></div>
-                            <div><div style="font-size:.82rem;font-weight:700;color:var(--ink);margin-bottom:2px">Points</div><div style="font-size:.75rem;color:var(--ink-muted);line-height:1.5">Game-specific points per hole — Stableford net, skins, match points, Vegas, or rank points depending on the format.</div></div>
+                            <div><div style="font-size:.82rem;font-weight:700;color:var(--ink);margin-bottom:2px">Points</div><div style="font-size:.75rem;color:var(--ink-muted);line-height:1.6">The points you earned on that hole. Different game types give points in different ways — for example, Stableford gives points for scoring under par, while Skins gives a point for winning the hole outright.</div></div>
                         </div>
 
                         <div style="background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:11px 13px;display:flex;gap:10px;align-items:flex-start">
                             <div style="width:30px;height:30px;background:#fdf4ff;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="bi bi-bullseye" style="color:#9333ea;font-size:13px"></i></div>
-                            <div><div style="font-size:.82rem;font-weight:700;color:var(--ink);margin-bottom:2px">Putts</div><div style="font-size:.75rem;color:var(--ink-muted);line-height:1.5">Number of putts on the green each hole. Used in Ultra Vegas scoring and one-putt / three-putt side bets.</div></div>
+                            <div><div style="font-size:.82rem;font-weight:700;color:var(--ink);margin-bottom:2px">Putts</div><div style="font-size:.75rem;color:var(--ink-muted);line-height:1.6">How many times you hit the ball while standing on the green (putting). For example, if you needed 2 putts to hole out, this shows 2. Used in some game types and side bets like one-putt bonuses.</div></div>
                         </div>
 
                         <div style="background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:11px 13px;display:flex;gap:10px;align-items:flex-start">
                             <div style="width:30px;height:30px;background:#fff7ed;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="bi bi-star-fill" style="color:#ea580c;font-size:13px"></i></div>
-                            <div><div style="font-size:.82rem;font-weight:700;color:var(--ink);margin-bottom:2px">Skode &amp; Junk</div><div style="font-size:.75rem;color:var(--ink-muted);line-height:1.5">Symbol-coded bonus events — B (Birdie), E (Eagle), N (Net), NT (Nearest To Pin), GG (Good Game) — recorded hole by hole.</div></div>
+                            <div><div style="font-size:.82rem;font-weight:700;color:var(--ink);margin-bottom:2px">Skode &amp; Junk</div><div style="font-size:.75rem;color:var(--ink-muted);line-height:1.6">Bonus rewards earned on each hole for doing something special — like making a Birdie, holing out from a bunker, or being closest to the pin. Each event is shown with a short code (B = Birdie, E = Eagle, S = Sandie, etc.).</div></div>
                         </div>
 
                         <div style="background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:11px 13px;display:flex;gap:10px;align-items:flex-start">
                             <div style="width:30px;height:30px;background:#fef2f2;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="bi bi-record-circle-fill" style="color:#dc2626;font-size:13px"></i></div>
-                            <div><div style="font-size:.82rem;font-weight:700;color:var(--ink);margin-bottom:2px">Rabbit &amp; Chicken</div><div style="font-size:.75rem;color:var(--ink-muted);line-height:1.5">Tracks who holds the Rabbit (R1) or Chicken (C1) dot after each hole — marked on holes where the dot changes hands.</div></div>
+                            <div><div style="font-size:.82rem;font-weight:700;color:var(--ink);margin-bottom:2px">Rabbit &amp; Chicken</div><div style="font-size:.75rem;color:var(--ink-muted);line-height:1.6">A side game where players pass around the Rabbit and Chicken by winning holes. This row shows who took or lost the Rabbit (R) or Chicken (C) on each hole — only marked when it changes hands.</div></div>
                         </div>
 
                         <div style="background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:11px 13px;display:flex;gap:10px;align-items:flex-start">
                             <div style="width:30px;height:30px;background:#eff6ff;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="bi bi-shield-fill-check" style="color:#2563eb;font-size:13px"></i></div>
-                            <div><div style="font-size:.82rem;font-weight:700;color:var(--ink);margin-bottom:2px">Game Points (Match Play)</div><div style="font-size:.75rem;color:var(--ink-muted);line-height:1.5">Team match-play points for Ryder Cup / Calcutta. Win = 1.0, Halve = 0.5, Loss = 0.0 per hole.</div></div>
+                            <div><div style="font-size:.82rem;font-weight:700;color:var(--ink);margin-bottom:2px">Game Points (Match Play)</div><div style="font-size:.75rem;color:var(--ink-muted);line-height:1.6">Used in team vs team games like Ryder Cup. Shows the points your team earned on each hole — <strong>1 point</strong> for winning the hole, <strong>0.5 points</strong> for a tie, and <strong>0 points</strong> for losing it.</div></div>
                         </div>
 
                         <div style="background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:11px 13px;display:flex;gap:10px;align-items:flex-start">
                             <div style="width:30px;height:30px;background:#f0fdf4;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="bi bi-signpost-split-fill" style="color:var(--green);font-size:13px"></i></div>
-                            <div><div style="font-size:.82rem;font-weight:700;color:var(--ink);margin-bottom:2px">Fairways</div><div style="font-size:.75rem;color:var(--ink-muted);line-height:1.5">1 = hit, 0 = missed, — = par 3 (no fairway). Tracks Fairways in Regulation stats and fairway-hit side bets.</div></div>
+                            <div><div style="font-size:.82rem;font-weight:700;color:var(--ink);margin-bottom:2px">Fairways</div><div style="font-size:.75rem;color:var(--ink-muted);line-height:1.6">Did your tee shot land on the fairway? Shows ○ for a hit, or an arrow (↖ ↗ ↘) for a miss. BGA counts fairways on all holes including Par 3s. Used to track your accuracy off the tee.</div></div>
                         </div>
 
                     </div>
@@ -537,52 +538,81 @@
             </section>
 
             <!-- ═══ LEGENDS ═══ -->
-            <section class="doc-section" id="legends">
-                <div class="section-header">
-                    <div class="section-icon"><i class="bi bi-tag-fill"></i></div>
-                    <div><h2>Legends & Symbols</h2><p class="section-subtitle">Every colour, letter, and icon decoded.</p></div>
-                </div>
-                <div class="card">
-                    <!-- Cell background colours -->
-                    <div class="card-title"><i class="bi bi-palette"></i> Cell Background Colours</div>
-                    <div class="legend-grid">
-                        <div class="legend-item"><div class="legend-sym"><span style="display:inline-block;width:34px;height:22px;background:#ffd966;border:1px solid #b8960c;border-radius:3px"></span></div><div class="legend-info"><strong>Yellow — #FFD966</strong><span>HCP stroke applied on this hole</span></div></div>
-                        <div class="legend-item"><div class="legend-sym"><span style="display:inline-block;width:34px;height:22px;background:#d9d9d9;border:1px solid #b0b0b0;border-radius:3px"></span></div><div class="legend-info"><strong>Grey — #D9D9D9</strong><span>Standard stroke / par score cell</span></div></div>
-                        <div class="legend-item"><div class="legend-sym"><span style="display:inline-block;width:34px;height:22px;background:#ffffff;border:1px solid #c0c8c0;border-radius:3px"></span></div><div class="legend-info"><strong>White — #FFFFFF</strong><span>PAR row &amp; default cells</span></div></div>
-                        <div class="legend-item"><div class="legend-sym"><span style="display:inline-block;width:34px;height:22px;background:#fef9c3;border:1px solid #ca8a04;border-radius:3px"></span></div><div class="legend-info"><strong>Light Yellow — #FEF9C3</strong><span>Eagle or better score</span></div></div>
-                        <div class="legend-item"><div class="legend-sym"><span style="display:inline-block;width:34px;height:22px;background:#d0f0d0;border:1px solid #16a34a;border-radius:50%"></span></div><div class="legend-info"><strong>Green circle — #D0F0D0</strong><span>Birdie score (circle shape)</span></div></div>
-                        <div class="legend-item"><div class="legend-sym"><span style="display:inline-block;width:34px;height:22px;background:#ffc7c7;border:1px solid #dc2626;border-radius:3px"></span></div><div class="legend-info"><strong>Light Red — #FFC7C7</strong><span>Bogey score</span></div></div>
-                        <div class="legend-item"><div class="legend-sym"><span style="display:inline-block;width:34px;height:22px;background:#fca5a5;border:1px solid #991b1b;border-radius:3px"></span></div><div class="legend-info"><strong>Red — #FCA5A5</strong><span>Double bogey or worse</span></div></div>
-                        <div class="legend-item"><div class="legend-sym"><span style="display:inline-block;width:34px;height:22px;background:#dcfce7;border:1px solid #15803d;border-radius:3px"></span></div><div class="legend-info"><strong>Light Green — #DCFCE7</strong><span>Points / skin won cell</span></div></div>
-                    </div>
-
-                    <!-- Column summary colours -->
-                    <div class="card-title" style="margin-top:16px"><i class="bi bi-grid-3x3"></i> Summary Column Colours</div>
-                    <div class="legend-grid">
-                        <div class="legend-item"><div class="legend-sym"><span style="display:inline-block;width:34px;height:22px;background:#b6d7a8;border:1px solid #6aa84f;border-radius:3px"></span></div><div class="legend-info"><strong>Green — #B6D7A8</strong><span>OUT / IN / TOTAL columns</span></div></div>
-                        <div class="legend-item"><div class="legend-sym"><span style="display:inline-block;width:34px;height:22px;background:#cde7f5;border:1px solid #4a7bc4;border-radius:3px"></span></div><div class="legend-info"><strong>Light Blue — #CDE7F5</strong><span>Gross score summary (G) column</span></div></div>
-                        <div class="legend-item"><div class="legend-sym"><span style="display:inline-block;width:34px;height:22px;background:#e3d7f5;border:1px solid #7c3aed;border-radius:3px"></span></div><div class="legend-info"><strong>Lavender — #E3D7F5</strong><span>Net score summary (N) column</span></div></div>
-                        <div class="legend-item"><div class="legend-sym"><span style="display:inline-block;width:34px;height:22px;background:#f8faf9;border:1px solid #2563eb;border-radius:3px"></span></div><div class="legend-info"><strong>Off-white — #F8FAF9</strong><span>Carry-over indicator row</span></div></div>
-                    </div>
-
-                    <!-- Column label badges -->
-                    <div class="card-title" style="margin-top:16px"><i class="bi bi-tag"></i> Column Label Badges</div>
-                    <div class="legend-grid">
-                        <div class="legend-item"><div class="legend-sym"><span class="badge" style="background:#d6eac8;color:#1a5c1a">OUT</span></div><div class="legend-info"><strong>OUT</strong><span>Sum of holes 1–9 for that row</span></div></div>
-                        <div class="legend-item"><div class="legend-sym"><span class="badge" style="background:#d6eac8;color:#1a5c1a">IN</span></div><div class="legend-info"><strong>IN</strong><span>Sum of holes 10–18 for that row</span></div></div>
-                        <div class="legend-item"><div class="legend-sym"><span class="badge" style="background:#c3dfb4;color:#0f4d0f">TOTAL</span></div><div class="legend-info"><strong>TOTAL</strong><span>OUT + IN = full round total</span></div></div>
-                        <div class="legend-item"><div class="legend-sym"><span class="badge b-yellow">HCP ●</span></div><div class="legend-info"><strong>HCP Applied (●)</strong><span>Dot in score cell = stroke received on this hole</span></div></div>
-                        <div class="legend-item"><div class="legend-sym"><span class="badge" style="background:#cde7f5;color:#0c5a72;font-weight:800">G</span></div><div class="legend-info"><strong>G — Gross</strong><span>Player's raw total strokes</span></div></div>
-                        <div class="legend-item"><div class="legend-sym"><span class="badge" style="background:#e3d7f5;color:#5b3b8c;font-weight:800">N</span></div><div class="legend-info"><strong>N — Net</strong><span>Gross minus handicap strokes</span></div></div>
-                    </div>
-                </div>
-            </section>
-
             <!-- ═══ SKODE & JUNK ═══ -->
             <section class="doc-section" id="skode-junk">
                 <div class="section-header">
                     <div class="section-icon"><i class="bi bi-trophy-fill"></i></div>
                     <div><h2>Skode &amp; Junk</h2><p class="section-subtitle">Full reference — every event, short code, hole restriction and key rule.</p></div>
+                </div>
+
+                <!-- Simple Explanation -->
+                <div class="card" style="background:linear-gradient(135deg,#fdf4ff 0%,#ede9fe 100%);border-color:#e9d5ff;margin-bottom:13px">
+                    <div style="display:flex;gap:14px;align-items:flex-start">
+                        <div style="width:44px;height:44px;background:#7c3aed;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 10px rgba(124,58,237,.25)">
+                            <i class="bi bi-trophy-fill" style="color:#fff;font-size:18px"></i>
+                        </div>
+                        <div>
+                            <div style="font-weight:800;font-size:1.05rem;color:#3b0764;font-family:var(--font-alt);margin-bottom:6px">What is Skode &amp; Junk?</div>
+                            <p style="font-size:.85rem;color:#581c87;line-height:1.75;margin:0">
+                                In a normal golf round you just count your strokes. But in BGA, you can also <strong>earn or lose bonus points</strong> on top of your score — these are called <strong>Junk</strong> and <strong>Skode</strong>.<br><br>
+                                Think of them like <strong>side challenges or bonus rewards</strong> that happen during the round. Every time something special happens — like making a great shot, holing out from a bunker, or being closest to the pin — you earn a junk or skode. Some are automatic, some you have to call yourself, and some can be called by other players on you.<br><br>
+                                At the end of the round, all your junk and skode points are added up and players settle money based on them — on top of the main game.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Junk vs Skode difference -->
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:13px">
+                    <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:var(--radius);padding:14px">
+                        <div style="font-weight:800;font-size:.92rem;color:#14532d;margin-bottom:7px"><i class="bi bi-gem" style="color:#15803d"></i> What is Junk?</div>
+                        <p style="font-size:.8rem;color:#166534;line-height:1.7;margin:0">
+                            <strong>Junk</strong> is a bonus reward you earn for doing something special on a hole. There are many types — some are automatic (like making a Birdie or Eagle), and some you have to <strong>call yourself</strong> before or during the hole.<br><br>
+                            Examples:<br>
+                            🟢 <strong>Birdie (B)</strong> — you scored 1 under par on a hole. Auto-earned.<br>
+                            🟢 <strong>Sandie (S)</strong> — you hit the ball into a sand bunker but still made par or better. You call it yourself.<br>
+                            🟢 <strong>Greenie (G)</strong> — on a par 3, your tee shot lands on the green and you make par. You call it.<br>
+                            🔴 <strong>Captain (C)</strong> — a negative junk. You did something bad and another player calls it on you.
+                        </p>
+                    </div>
+                    <div style="background:#fdf4ff;border:1px solid #e9d5ff;border-radius:var(--radius);padding:14px">
+                        <div style="font-weight:800;font-size:.92rem;color:#3b0764;margin-bottom:7px"><i class="bi bi-star-fill" style="color:#7c3aed"></i> What is Skode?</div>
+                        <p style="font-size:.8rem;color:#581c87;line-height:1.7;margin:0">
+                            <strong>Skode</strong> is a special type of bonus that is <strong>harder to earn</strong> than regular junk. It is like a "super bonus" for doing something really impressive on a hole.<br><br>
+                            Examples:<br>
+                            ⭐ <strong>Sand Skode (SS)</strong> — you hit out of a sand bunker and holed the shot (very rare and impressive!).<br>
+                            ⭐ <strong>Kramie (KM)</strong> — a special shot achievement that also gives you a bonus Chippie junk on top.<br>
+                            ⭐ <strong>Fennell (FN)</strong> — another impressive shot that earns you a skode point.<br><br>
+                            Every time you earn a Skode, your <strong>Regular Skode (RS) counter</strong> goes up by +1. This counter can never go down — it only goes up.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Positive / Negative / Self-Call explained -->
+                <div class="card" style="margin-bottom:13px">
+                    <div class="card-title" style="margin-bottom:12px"><i class="bi bi-question-circle-fill"></i> Simple Rules Everyone Should Know</div>
+                    <div class="steps">
+                        <div class="step">
+                            <div class="step-num">1</div>
+                            <div><h4>Auto Junk — happens by itself</h4><p>Some junks like Birdie, Eagle, Bogey, Double Bogey are <strong>automatically recorded</strong> by the app based on your score. You don't need to do anything — the app adds them for you.</p></div>
+                        </div>
+                        <div class="step">
+                            <div class="step-num">2</div>
+                            <div><h4>Self-Call Junk — you must call it yourself</h4><p>Some junks like Sandie, Greenie, Polie — <strong>you must call them yourself</strong> before or during the hole. If you forget to call it, you lose the chance to earn it. The app will prompt you at the right time.</p></div>
+                        </div>
+                        <div class="step">
+                            <div class="step-num">3</div>
+                            <div><h4>Called By — another player calls it on you</h4><p>Some junks like Newt and Twofer are <strong>called by another player on you</strong>. This means someone else in the group decides to challenge you, and if you succeed you earn the junk — if you fail, the caller earns it instead.</p></div>
+                        </div>
+                        <div class="step">
+                            <div class="step-num">4</div>
+                            <div><h4>Once Per Game — can only happen once</h4><p>Some junks like Newt and Twofer can only be earned <strong>one time per round</strong>. Once you have used it, it is greyed out and cannot be used again for the rest of the 18 holes.</p></div>
+                        </div>
+                        <div class="step">
+                            <div class="step-num">5</div>
+                            <div><h4>Negative Junk — you lose points</h4><p>Not all junk is good! Some like <strong>Georgie (GG)</strong> and <strong>Captain (C)</strong> are <strong>negative</strong> — they take away points from you. Georgie is automatically applied if you never called Newt or Twofer by the end of Hole 17.</p></div>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Legend pills -->
@@ -833,7 +863,7 @@
                             <p style="font-size:.74rem;color:#15803d;line-height:1.5;margin:0">Longest tee shot that lands in the fairway on a designated hole.</p>
                         </div>
                         <div style="border:1px solid #bbf7d0;border-radius:var(--radius);padding:11px 13px;background:#f0fdf4">
-                            <div style="display:flex;align-items:center;gap:7px;margin-bottom:4px"><div style="width:22px;height:22px;background:#15803d;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="bi bi-geo-alt-fill" style="color:#fff;font-size:10px"></i></div><span style="font-weight:700;font-size:.82rem;color:#14532d">KP — Closest to Pin</span></div>
+                            <div style="display:flex;align-items:center;gap:7px;margin-bottom:4px"><div style="width:22px;height:22px;background:#15803d;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="bi bi-geo-alt-fill" style="color:#fff;font-size:10px"></i></div><span style="font-weight:700;font-size:.82rem;color:#14532d">CP — Closest to Pin</span></div>
                             <p style="font-size:.74rem;color:#15803d;line-height:1.5;margin:0">Closest tee shot to the hole on par 3s.</p>
                         </div>
                     </div>
@@ -866,7 +896,12 @@
                     <div><h2>Score Cap (Capped)</h2><p class="section-subtitle">Maximum score allowed per hole — removes HCP stroke when triggered.</p></div>
                 </div>
                 <div class="card">
-                    <p style="font-size:.82rem;color:var(--ink-muted);line-height:1.65;margin-bottom:14px">To keep pace of play and prevent runaway scores, each hole has a <strong>maximum gross score</strong>. When a player reaches the cap, their score is locked at that value and any HCP stroke on that hole is <strong>removed</strong> — so their net score equals the cap.</p>
+                    <p style="font-size:.82rem;color:var(--ink-muted);line-height:1.65;margin-bottom:14px">
+                        Every hole in BGA has a <strong>maximum score limit</strong> — this is called the <strong>Score Cap</strong>.<br><br>
+                        Imagine you are having a very bad hole and you keep hitting the ball again and again. Without a cap, your score could go very high — like 10, 11, or 12 — which slows down the game for everyone and also hurts your total score badly.<br><br>
+                        So BGA sets a <strong>stop limit</strong> for each hole. Once you reach that limit, your score is <strong>frozen</strong> at that number — you do not count any more extra strokes above it.<br><br>
+                        Also, if you had a <strong>handicap stroke</strong> (a bonus stroke) on that hole, it is <strong>removed</strong> when your score is capped. This means your final score on that hole stays exactly at the cap number — no deduction from the handicap stroke.
+                    </p>
 
                     <div class="card-title" style="margin-bottom:10px"><i class="bi bi-table"></i> Cap Values by Par</div>
                     <table class="pts-table" style="margin-bottom:14px">
@@ -883,6 +918,228 @@
                 </div>
             </section>
 
+            <!-- ═══ FAIRWAY SYMBOLS ═══ -->
+            <section class="doc-section" id="fairway-symbols">
+                <div class="section-header">
+                    <div class="section-icon"><i class="bi bi-signpost-split-fill"></i></div>
+                    <div><h2>Fairway Symbols Meaning</h2><p class="section-subtitle">Simple guide to every symbol used to track where your tee shot landed.</p></div>
+                </div>
+
+                <!-- What is a Fairway -->
+                <div class="card" style="background:linear-gradient(135deg,#f0fdf4 0%,#dcfce7 100%);border-color:#bbf7d0;margin-bottom:13px">
+                    <div style="display:flex;gap:14px;align-items:flex-start">
+                        <div style="width:44px;height:44px;background:var(--brand);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 10px rgba(21,128,61,.3)">
+                            <i class="bi bi-signpost-split-fill" style="color:#fff;font-size:18px"></i>
+                        </div>
+                        <div>
+                            <div style="font-weight:800;font-size:1.05rem;color:var(--ink);font-family:var(--font-alt);margin-bottom:5px">What is a Fairway?</div>
+                            <p style="font-size:.85rem;color:var(--ink-muted);line-height:1.75;margin:0">
+                                Every golf hole has three main areas — the <strong style="color:var(--ink)">Tee Box</strong> (where you start and hit your first shot), the <strong style="color:var(--ink)">Fairway</strong> (the flat, short, green grass in the middle), and the <strong style="color:var(--ink)">Green</strong> (where the hole and flag is).<br><br>
+                                The <strong style="color:var(--ink)">Fairway</strong> is simply the <strong style="color:var(--ink)">flat green grass road</strong> that connects the tee box to the green. It is cut very short so the ball sits nicely and is easy to hit.<br><br>
+                                🟢 <strong style="color:#166534">If your ball lands on the fairway</strong> — great! You have a clean, easy lie and your next shot to the green is much simpler.<br>
+                                🔴 <strong style="color:#dc2626">If your ball misses the fairway</strong> — it goes into the rough (long thick grass), trees, sand bunkers, or water. From there, your next shot becomes very difficult.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Why we track it -->
+                <div class="card" style="margin-bottom:13px">
+                    <div class="card-title"><i class="bi bi-bar-chart-line-fill"></i> Why Do We Track Fairways?</div>
+                    <p style="font-size:.82rem;color:var(--ink-muted);line-height:1.7;margin-bottom:10px">In BGA, the scorecard records <strong>where every tee shot lands</strong> using simple symbols. This helps the app:</p>
+                    <div class="steps">
+                        <div class="step">
+                            <div class="step-num">1</div>
+                            <div><h4>Calculate Fairways in Regulation (FIR)</h4><p>A stat that shows how many times out of 18 holes you hit the fairway on your tee shot. The higher the number, the more accurately you are driving the ball.</p></div>
+                        </div>
+                        <div class="step">
+                            <div class="step-num">2</div>
+                            <div><h4>Track Side Bets</h4><p>Some groups bet money on hitting the fairway. The symbol recorded on each hole decides who wins or loses those bets at the end of the round.</p></div>
+                        </div>
+                        <div class="step">
+                            <div class="step-num">3</div>
+                            <div><h4>Review Your Game</h4><p>After the round you can look back at which holes you missed and in which direction — useful for understanding where your swing needs work.</p></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Symbol cards -->
+                <div class="card">
+                    <div class="card-title" style="margin-bottom:14px"><i class="bi bi-tag-fill"></i> The 4 Fairway Symbols — Explained Simply</div>
+
+                    <!-- Left Arrow -->
+                    <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:var(--radius);padding:16px;margin-bottom:10px;display:flex;gap:14px;align-items:flex-start">
+                        <div style="min-width:52px;height:52px;background:#2563eb;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                            <span style="font-size:1.8rem;color:#fff;line-height:1">↖</span>
+                        </div>
+                        <div>
+                            <div style="font-weight:800;font-size:.95rem;color:#1e3a8a;margin-bottom:4px">Left Arrow (↖) — Missed the Fairway on the Left Side</div>
+                            <p style="font-size:.82rem;color:#1e40af;line-height:1.7;margin:0">
+                                You hit your tee shot but the ball flew off to the <strong>left side</strong> and did not land on the fairway. Instead it ended up in the rough grass, trees, or sand bunkers on the left. This is sometimes called a <em>"pull"</em> or a <em>"hook"</em> shot in golf. You will now need to play your next shot from a harder position on the left side.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Circle -->
+                    <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:var(--radius);padding:16px;margin-bottom:10px;display:flex;gap:14px;align-items:flex-start">
+                        <div style="min-width:52px;height:52px;background:var(--brand);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                            <span style="font-size:1.8rem;color:#fff;line-height:1">○</span>
+                        </div>
+                        <div>
+                            <div style="font-weight:800;font-size:.95rem;color:#14532d;margin-bottom:4px">Circle (○) — Hit the Fairway! Great Shot!</div>
+                            <p style="font-size:.82rem;color:#166534;line-height:1.7;margin:0">
+                                Your tee shot landed <strong>right on the fairway</strong> — exactly where you wanted it! This is the best result for your first shot. The ball is sitting on short, flat grass, which makes your next shot to the green much easier. This hole is counted as a <em>"Fairway in Regulation"</em> and adds to your FIR stat. Hitting more circles means you are driving the ball very accurately.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Right Arrow -->
+                    <div style="background:#fff7ed;border:1px solid #fed7aa;border-radius:var(--radius);padding:16px;margin-bottom:10px;display:flex;gap:14px;align-items:flex-start">
+                        <div style="min-width:52px;height:52px;background:#ea580c;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                            <span style="font-size:1.8rem;color:#fff;line-height:1">↗</span>
+                        </div>
+                        <div>
+                            <div style="font-weight:800;font-size:.95rem;color:#7c2d12;margin-bottom:4px">Right Arrow (↗) — Missed the Fairway on the Right Side</div>
+                            <p style="font-size:.82rem;color:#9a3412;line-height:1.7;margin:0">
+                                You hit your tee shot but the ball curved off to the <strong>right side</strong> and missed the fairway. It landed in the rough grass, trees, or a bunker on the right. This is sometimes called a <em>"push"</em> or a <em>"slice"</em> in golf. Just like the left arrow, you will now play your next shot from a tougher spot on the right side of the hole.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Down Arrow -->
+                    <div style="background:#fef2f2;border:1px solid #fecaca;border-radius:var(--radius);padding:16px;margin-bottom:4px;display:flex;gap:14px;align-items:flex-start">
+                        <div style="min-width:52px;height:52px;background:#dc2626;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                            <span style="font-size:1.8rem;color:#fff;line-height:1">↘</span>
+                        </div>
+                        <div>
+                            <div style="font-weight:800;font-size:.95rem;color:#7f1d1d;margin-bottom:4px">Down Arrow (↘) — Ball in Big Trouble (OB or Hazard)</div>
+                            <p style="font-size:.82rem;color:#991b1b;line-height:1.7;margin:0">
+                                This is the worst result. Your tee shot went <strong>completely off the hole</strong> — the ball may have gone <strong>out of bounds</strong> (outside the white stakes), into a <strong>water hazard</strong> (lake or pond), or into very thick rough that is nearly unplayable. This symbol means you not only missed the fairway but also likely face a <strong>penalty stroke</strong> and a very difficult recovery shot. It is the golf equivalent of a really bad mistake off the tee.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick reference summary -->
+                <div class="card" style="margin-top:13px">
+                    <div class="card-title" style="margin-bottom:12px"><i class="bi bi-lightning-charge-fill"></i> Quick Summary — At a Glance</div>
+                    <table class="pts-table">
+                        <tr><th>Symbol</th><th>What it means</th><th>Good or Bad?</th><th>Counts as FIR?</th></tr>
+                        <tr>
+                            <td style="font-size:1.2rem;text-align:center">↖</td>
+                            <td>Ball went left of fairway</td>
+                            <td><span class="badge b-yellow">Not great</span></td>
+                            <td><span class="badge b-red">No</span></td>
+                        </tr>
+                        <tr>
+                            <td style="font-size:1.2rem;text-align:center">○</td>
+                            <td>Ball landed on the fairway</td>
+                            <td><span class="badge b-green">Great!</span></td>
+                            <td><span class="badge b-green">Yes ✓</span></td>
+                        </tr>
+                        <tr>
+                            <td style="font-size:1.2rem;text-align:center">↗</td>
+                            <td>Ball went right of fairway</td>
+                            <td><span class="badge b-yellow">Not great</span></td>
+                            <td><span class="badge b-red">No</span></td>
+                        </tr>
+                        <tr>
+                            <td style="font-size:1.2rem;text-align:center">↘</td>
+                            <td>Ball in OB or water hazard</td>
+                            <td><span class="badge b-red">Bad</span></td>
+                            <td><span class="badge b-red">No</span></td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- Par 3 note -->
+                <div class="info-box ib-blue" style="margin-top:13px">
+                    <i class="bi bi-info-circle-fill"></i>
+                    <div>
+                        <h5>What About Par 3 Holes?</h5>
+                        <p>In most golf apps par 3 holes are skipped for fairways — but <strong>BGA counts par 3 fairways too!</strong> On a par 3 you are hitting directly towards the green, so the symbol shows whether your tee shot landed on the green or the fairway area (<strong>○</strong>), or missed to the left (<strong>↖</strong>), right (<strong>↗</strong>), or into trouble (<strong>↘</strong>). These holes <strong>are included</strong> in your Fairways in Regulation total, so every single hole counts.</p>
+                    </div>
+                </div>
+
+                <!-- Double Points Rule -->
+                <div class="card" style="margin-top:13px;border-color:#fde68a;background:linear-gradient(135deg,#fffbeb 0%,#fef9c3 100%)">
+                    <div style="display:flex;gap:14px;align-items:flex-start">
+                        <div style="width:44px;height:44px;background:#b45309;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 10px rgba(180,83,9,.25)">
+                            <i class="bi bi-star-fill" style="color:#fff;font-size:18px"></i>
+                        </div>
+                        <div style="flex:1">
+                            <div style="font-weight:800;font-size:1rem;color:#78350f;font-family:var(--font-alt);margin-bottom:6px">⭐ Special Rule — Par 3 Double Points!</div>
+                            <p style="font-size:.85rem;color:#92400e;line-height:1.75;margin-bottom:12px">
+                                On a <strong>Par 3 hole</strong>, if <strong>every single player</strong> in the group hits the fairway (all players get the <strong>○ circle symbol</strong>), then <strong>all players earn double points</strong> for that hole. This is a special BGA bonus rule that rewards the whole group for great tee shots on par 3s.
+                            </p>
+
+                            <div style="background:#fff;border:1px solid #fde68a;border-radius:var(--radius);padding:13px 15px;margin-bottom:12px">
+                                <div style="font-weight:700;font-size:.82rem;color:#78350f;margin-bottom:8px"><i class="bi bi-person-fill"></i> Simple Example</div>
+                                <div style="font-size:.81rem;color:#92400e;line-height:1.8">
+                                    Imagine 4 players — Das 1, Das 2, Das 3, Das 4 — are playing a Par 3 hole.<br>
+                                    <span style="display:inline-block;margin-top:4px">
+                                        <span style="background:#d1fae5;border-radius:4px;padding:1px 7px;font-weight:700;color:#166534">Das 1 → ○ (hit fairway)</span>&nbsp;
+                                        <span style="background:#d1fae5;border-radius:4px;padding:1px 7px;font-weight:700;color:#166534">Das 2 → ○ (hit fairway)</span>&nbsp;
+                                        <span style="background:#d1fae5;border-radius:4px;padding:1px 7px;font-weight:700;color:#166534">Das 3 → ○ (hit fairway)</span>&nbsp;
+                                        <span style="background:#d1fae5;border-radius:4px;padding:1px 7px;font-weight:700;color:#166534">Das 4 → ○ (hit fairway)</span>
+                                    </span><br><br>
+                                    Since <strong>all 4 players hit the fairway</strong>, every player gets <strong>2× (double) their normal points</strong> for that hole.<br>
+                                    For example, if Das 1 normally earns <strong>2 points</strong> on that hole, they now get <strong>4 points</strong> instead.
+                                </div>
+                            </div>
+
+                            <div style="background:#fef9c3;border:1px solid #fde68a;border-radius:var(--radius);padding:13px 15px">
+                                <div style="font-weight:700;font-size:.82rem;color:#78350f;margin-bottom:8px"><i class="bi bi-exclamation-triangle-fill"></i> What if Even One Player Misses?</div>
+                                <div style="font-size:.81rem;color:#92400e;line-height:1.8">
+                                    If <strong>even one player</strong> in the group gets ↖, ↗, or ↘ (misses the fairway), then <strong>no one gets double points</strong> — the rule only works when <strong>the whole group hits the fairway together</strong>. So every player in the group needs to hit a good tee shot for everyone to benefit!
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══ LEGENDS & SYMBOLS ═══ -->
+            <section class="doc-section" id="legends">
+                <div class="section-header">
+                    <div class="section-icon"><i class="bi bi-tag-fill"></i></div>
+                    <div><h2>Legends &amp; Symbols</h2><p class="section-subtitle">Every colour, letter, and icon decoded.</p></div>
+                </div>
+                <div class="card">
+                    <!-- Cell background colours -->
+                    <div class="card-title"><i class="bi bi-palette"></i> Cell Background Colours</div>
+                    <div class="legend-grid">
+                        <div class="legend-item"><div class="legend-sym"><span style="display:inline-block;width:34px;height:22px;background:#ffd966;border:1px solid #b8960c;border-radius:3px"></span></div><div class="legend-info"><strong>Yellow — #FFD966</strong><span>HCP stroke applied on this hole</span></div></div>
+                        <div class="legend-item"><div class="legend-sym"><span style="display:inline-block;width:34px;height:22px;background:#d9d9d9;border:1px solid #b0b0b0;border-radius:3px"></span></div><div class="legend-info"><strong>Grey — #D9D9D9</strong><span>Standard stroke / par score cell</span></div></div>
+                        <div class="legend-item"><div class="legend-sym"><span style="display:inline-block;width:34px;height:22px;background:#ffffff;border:1px solid #c0c8c0;border-radius:3px"></span></div><div class="legend-info"><strong>White — #FFFFFF</strong><span>PAR row &amp; default cells</span></div></div>
+                        <div class="legend-item"><div class="legend-sym"><span style="display:inline-block;width:34px;height:22px;background:#fef9c3;border:1px solid #ca8a04;border-radius:3px"></span></div><div class="legend-info"><strong>Light Yellow — #FEF9C3</strong><span>Eagle or better score</span></div></div>
+                        <div class="legend-item"><div class="legend-sym"><span style="display:inline-block;width:34px;height:22px;background:#d0f0d0;border:1px solid #16a34a;border-radius:50%"></span></div><div class="legend-info"><strong>Green circle — #D0F0D0</strong><span>Birdie score (circle shape)</span></div></div>
+                        <div class="legend-item"><div class="legend-sym"><span style="display:inline-block;width:34px;height:22px;background:#ffc7c7;border:1px solid #dc2626;border-radius:3px"></span></div><div class="legend-info"><strong>Light Red — #FFC7C7</strong><span>Bogey score</span></div></div>
+                        <div class="legend-item"><div class="legend-sym"><span style="display:inline-block;width:34px;height:22px;background:#fca5a5;border:1px solid #991b1b;border-radius:3px"></span></div><div class="legend-info"><strong>Red — #FCA5A5</strong><span>Double bogey or worse</span></div></div>
+                        <div class="legend-item"><div class="legend-sym"><span style="display:inline-block;width:34px;height:22px;background:#dcfce7;border:1px solid #15803d;border-radius:3px"></span></div><div class="legend-info"><strong>Light Green — #DCFCE7</strong><span>Points / skin won cell</span></div></div>
+                    </div>
+
+                    <!-- Column summary colours -->
+                    <div class="card-title" style="margin-top:16px"><i class="bi bi-grid-3x3"></i> Summary Column Colours</div>
+                    <div class="legend-grid">
+                        <div class="legend-item"><div class="legend-sym"><span style="display:inline-block;width:34px;height:22px;background:#b6d7a8;border:1px solid #6aa84f;border-radius:3px"></span></div><div class="legend-info"><strong>Green — #B6D7A8</strong><span>OUT / IN / TOTAL columns</span></div></div>
+                        <div class="legend-item"><div class="legend-sym"><span style="display:inline-block;width:34px;height:22px;background:#cde7f5;border:1px solid #4a7bc4;border-radius:3px"></span></div><div class="legend-info"><strong>Light Blue — #CDE7F5</strong><span>Gross score summary (G) column</span></div></div>
+                        <div class="legend-item"><div class="legend-sym"><span style="display:inline-block;width:34px;height:22px;background:#e3d7f5;border:1px solid #7c3aed;border-radius:3px"></span></div><div class="legend-info"><strong>Lavender — #E3D7F5</strong><span>Net score summary (N) column</span></div></div>
+                        <div class="legend-item"><div class="legend-sym"><span style="display:inline-block;width:34px;height:22px;background:#f8faf9;border:1px solid #2563eb;border-radius:3px"></span></div><div class="legend-info"><strong>Off-white — #F8FAF9</strong><span>Carry-over indicator row</span></div></div>
+                    </div>
+
+                    <!-- Column label badges -->
+                    <div class="card-title" style="margin-top:16px"><i class="bi bi-tag"></i> Column Label Badges</div>
+                    <div class="legend-grid">
+                        <div class="legend-item"><div class="legend-sym"><span class="badge" style="background:#d6eac8;color:#1a5c1a">OUT</span></div><div class="legend-info"><strong>OUT</strong><span>Sum of holes 1–9 for that row</span></div></div>
+                        <div class="legend-item"><div class="legend-sym"><span class="badge" style="background:#d6eac8;color:#1a5c1a">IN</span></div><div class="legend-info"><strong>IN</strong><span>Sum of holes 10–18 for that row</span></div></div>
+                        <div class="legend-item"><div class="legend-sym"><span class="badge" style="background:#c3dfb4;color:#0f4d0f">TOTAL</span></div><div class="legend-info"><strong>TOTAL</strong><span>OUT + IN = full round total</span></div></div>
+                        <div class="legend-item"><div class="legend-sym"><span class="badge b-yellow">HCP ●</span></div><div class="legend-info"><strong>HCP Applied (●)</strong><span>Dot in score cell = stroke received on this hole</span></div></div>
+                        <div class="legend-item"><div class="legend-sym"><span class="badge" style="background:#cde7f5;color:#0c5a72;font-weight:800">G</span></div><div class="legend-info"><strong>G — Gross</strong><span>Player's raw total strokes</span></div></div>
+                        <div class="legend-item"><div class="legend-sym"><span class="badge" style="background:#e3d7f5;color:#5b3b8c;font-weight:800">N</span></div><div class="legend-info"><strong>N — Net</strong><span>Gross minus handicap strokes</span></div></div>
+                    </div>
+                </div>
+            </section>
 
         </div><!-- /content -->
     </main>
